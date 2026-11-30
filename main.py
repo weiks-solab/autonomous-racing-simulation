@@ -247,6 +247,7 @@ PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
     # 目標 d 與目前不同就加固定值 m。0.5 時預設場景停在前車後方，0.3 會超車但仍有連續換邊與碰撞
     # （見 reports/experiments/2026-11-25_paper_switch_cost）；未調參。
     relative=replace(RELATIVE_OVERTAKING_CONFIG, switch_weight=0.3),
+    mean_only=True,     # True：只用 GP 平均推一條前車軌跡（不抽樣，約快 4 倍）；此時 samples、seed 不使用，ellipse_sigma 須為 0
     samples=25,          # Q：每次決策的前車樣本數（論文 25）
     ellipse_sigma=0.0,   # k：橢圓半軸＝r_col＋k·σ；0 表示只用平均軌跡，尚未調參
     seed=0,              # 抽樣亂數種子，固定後結果可重現

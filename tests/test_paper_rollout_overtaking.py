@@ -82,6 +82,24 @@ class PaperRolloutOvertakingTests(unittest.TestCase):
         # 10 步獨立抽樣：σ_s 約 0.02·√10，25 個樣本的估計誤差寬鬆容許。
         self.assertLess(abs(std_s[-1] - 0.02 * math.sqrt(10)), 0.03)
 
+    def test_mean_only_ignores_sigma_and_keeps_the_random_state(self):
+        # σ>0 的模型：只用平均時仍等於一步平均的遞迴，分散為 0，亂數產生器不前進。
+        model = fake_paper_model(means=(0.25, 0.01, 0.0, 0.0), stds=(0.05, 0.05, 0.0, 0.0))
+        strategy = self.strategy(model, mean_only=True, ellipse_sigma=0.0)
+        state = strategy.rng.bit_generator.state
+        decision = self.run_steps(strategy)
+        rollout = strategy.last_rollout
+        self.assertEqual(rollout.progress.shape, (1, 11))
+        np.testing.assert_allclose(rollout.mean_progress, np.arange(11) * 0.25, atol=1e-12)
+        np.testing.assert_allclose(rollout.mean_d, np.arange(11) * 0.01, atol=1e-12)
+        np.testing.assert_array_equal(rollout.std_d, 0.0)
+        self.assertEqual(strategy.rng.bit_generator.state, state)
+        self.assertTrue(any(text.startswith("paper_gp mean") for text in decision.details))
+        with self.assertRaises(ValueError):   # 沒有分散，不能放大橢圓
+            self.strategy(model, mean_only=True, ellipse_sigma=2.0)
+        with self.assertRaises(ValueError):
+            PaperRolloutOvertakingConfig(relative=self.relative, mean_only=1)
+
     def test_features_use_actual_state_first_then_previous_plan(self):
         model = fake_paper_model(means=(0.25, 0.01, 0.0, 0.0))
         strategy = self.strategy(model, samples=2)

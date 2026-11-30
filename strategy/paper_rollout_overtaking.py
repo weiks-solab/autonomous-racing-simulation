@@ -52,10 +52,14 @@ class PaperRolloutOvertakingConfig:
     ellipse_sigma: float = 2.0   # k：避撞橢圓半軸＝r_col＋k·σ（沿賽道、橫向）；0 表示只用平均軌跡
     seed: int = 0                # 抽樣亂數種子；每台車的策略各自持有一個亂數產生器
     history_margin: float = 0.1  # 歷史多保留的秒數
+    # True：只用 GP 平均推一條軌跡（1 個分身、不抽亂數），σ 全為 0；samples 與 seed 不使用，不能搭配橢圓。
+    mean_only: bool = False
 
     def __post_init__(self) -> None:
         if not isinstance(self.relative, RelativeOvertakingConfig):
             raise ValueError("PaperRolloutOvertakingConfig.relative must be a RelativeOvertakingConfig")
+        if not isinstance(self.mean_only, bool):
+            raise ValueError("PaperRolloutOvertakingConfig.mean_only must be a bool")
         for name, low, high in (("samples", 1, None), ("seed", 0, 2**32 - 1)):
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, int) or value < low
@@ -121,6 +125,8 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         model: PaperGpModel | None = None,
     ) -> None:
         # 在建立策略時才檢查（而非設定檔），關閉 main 的責任約束時，未指派此策略的場景仍可執行。
+        if config.ellipse_sigma > 0.0 and config.mean_only:
+            raise ValueError("paper_rollout_overtake: mean_only gives no spread (σ=0), so ellipse_sigma must be 0")
         if config.ellipse_sigma > 0.0 and config.relative.responsibility is None:
             raise ValueError("paper_rollout_overtake: ellipse_sigma > 0 widens the responsibility radius r_col; "
                              "enable relative.responsibility or set ellipse_sigma=0")
@@ -190,7 +196,8 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         self, vehicle: VehicleObservation, front: VehicleObservation, track: Track,
         now: float, plan: PreviousPlan,
     ) -> tuple[PaperRollout | None, str]:
-        model, samples = self.model, self.paper_config.samples
+        mean_only = self.paper_config.mean_only
+        model, samples = self.model, 1 if mean_only else self.paper_config.samples
         step = model.horizon_seconds
         segment_steps = round(model.segment_seconds / step)
         count = round(self.config.prediction_horizon / step)
@@ -236,7 +243,8 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
                     active[index] = False
                     exit_steps[index], exit_reasons[index] = k, reasons[index]
             # 每步都為全部樣本抽亂數，亂數序列不受哪些樣本退出影響。
-            noise = self.rng.standard_normal((samples, 4))
+            # 只用平均時不抽亂數（Δ＝μ），亂數產生器也不前進。
+            noise = np.zeros((samples, 4)) if mean_only else self.rng.standard_normal((samples, 4))
             # 退出的樣本：等速、等 d、航向誤差與車速不變。
             delta = np.zeros((samples, 4))
             delta[:, 0] = speed * step
@@ -305,7 +313,8 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         if rollout is None:
             return (*details, f"gp=off({self.last_reason})")
         samples = len(rollout.exit_reasons)
-        text = (f"paper_gp Q={samples} +{rollout.node_times[-1]:g}s: ds={rollout.mean_progress[-1]:.2f} "
+        mode = "mean" if self.paper_config.mean_only else f"Q={samples}"
+        text = (f"paper_gp {mode} +{rollout.node_times[-1]:g}s: ds={rollout.mean_progress[-1]:.2f} "
                 f"std_s={rollout.std_s[-1]:.3f} d={rollout.mean_d[-1]:+.2f} std_d={rollout.std_d[-1]:.3f}")
         if rollout.held_count:
             text += f" const_v={rollout.held_count}/{samples}"

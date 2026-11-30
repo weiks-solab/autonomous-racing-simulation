@@ -1,5 +1,14 @@
 # 變更紀錄
 
+## 2026-11-30
+
+### paper_rollout_overtake 新增 mean_only（預設 False，行為不變）
+
+- `PaperRolloutOvertakingConfig.mean_only`：只用 GP 平均推一條前車軌跡，不抽樣；不能搭配橢圓。
+- `main.py` ⑤-4 新增 `mean_only=False`。
+- 新增 1 項測試；全套 473 項，2 項失敗與基線同名。
+- 單場比較見 [只用平均](reports/experiments/2026-11-30_paper_mean_only/README.md)：兩個場景都會超車，推演快約 3.9 倍，碰撞框重疊步數較多。
+
 ## 2026-11-25
 
 ### 進度權重 progress_weight（類別預設 1，既有策略行為不變）

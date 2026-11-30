@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -54,9 +55,15 @@ def run(scene: str, weight: float, overrides: dict[str, float] | None = None) ->
                 })
             return decisions
 
+    # mean_only、samples、ellipse_sigma 屬於 paper 設定；其餘屬於 relative 設定。
+    paper_keys = {"mean_only", "samples", "ellipse_sigma"}
+    paper_overrides = {key: (bool(value) if key == "mean_only" else int(value) if key == "samples" else value)
+                       for key, value in overrides.items() if key in paper_keys}
+    relative_overrides = {key: value for key, value in overrides.items() if key not in paper_keys}
     paper = replace(main.PAPER_ROLLOUT_OVERTAKING_CONFIG,
                     relative=replace(main.PAPER_ROLLOUT_OVERTAKING_CONFIG.relative, switch_weight=weight,
-                                     **overrides))
+                                     **relative_overrides), **paper_overrides)
+    started = time.perf_counter()
     collision_steps = []
     detect = main.find_vehicle_collisions
 
@@ -73,6 +80,7 @@ def run(scene: str, weight: float, overrides: dict[str, float] | None = None) ->
     output = io.StringIO()
     with patch.multiple(main, **patches), patch("main.SimulationVisualizer"), redirect_stdout(output):
         main.run_simulation()
+    wall_seconds = time.perf_counter() - started
     track = track_holder["track"]
     length, gap = track_length(track), None
     previous = None
@@ -91,12 +99,14 @@ def run(scene: str, weight: float, overrides: dict[str, float] | None = None) ->
                                 "progress_weight": paper.relative.progress_weight,
                                 "safety_weight": paper.relative.safety_weight,
                                 "stdout_collision": summary_lines, "collision_steps": sum(collision_steps),
+                                "mean_only": paper.mean_only, "wall_seconds": wall_seconds,
+                                "decision_count": len(records),
                                 "decisions": records}) + "\n",
                     encoding="utf-8")
     first_lead = next((r["t"] for r in records if r["gap"] < -0.6), None)
     targets = [r["target_d"] for r in records]
     print(f"{scene} weight={weight:g} {overrides} progress={paper.relative.progress_weight:g}: first lead {first_lead}, switches "
-          f"{sum(a != b for a, b in zip(targets, targets[1:]))}, collision steps {sum(collision_steps)}, "
+          f"{sum(a != b for a, b in zip(targets, targets[1:]))}, collision steps {sum(collision_steps)}, wall {wall_seconds:.0f} s, "
           f"{summary_lines}")
 
 

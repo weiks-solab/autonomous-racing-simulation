@@ -287,6 +287,7 @@ GP_MODEL_PATHS = {
    - 第一次決策、歷史不足或第 0 步超出 GP 訓練範圍時，退回定速等 d，此時決策與 `relative_overtake` 相同。
    - 後段超出範圍的樣本改為等速等 d 前進。
 6. 每次決策約 0.8 s；21 s 的場景要算數分鐘，建議用 `--replay`。
+   - `mean_only=True` 時只用 GP 平均推一條軌跡、不抽樣，推演約快 4 倍，但沒有 σ，不能開橢圓。
 
 模型載入在 `strategy/paper_gp.py`，策略在 `strategy/paper_rollout_overtaking.py`。
 單場示範見 [paper_rollout_overtake 示範](reports/experiments/2026-11-25_paper_rollout_overtake/README.md)。
