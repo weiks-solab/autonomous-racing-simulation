@@ -8,10 +8,12 @@
 - mean：只回饋 GP 平均（σ 設為 0、1 個樣本）。
 - constant：定速、d 不變（線上 GP 不可用時的退回）。
 
-執行：python reports/experiments/2026-11-25_paper_multistep_offline/evaluate.py
+執行：python reports/experiments/2026-11-25_paper_multistep_offline/evaluate.py [--model 路徑] [--out 目錄]
+預設模型為 main.PAPER_GP_MODEL_PATH，輸出到本目錄。sampled 一律用 25 個樣本，不受 main 的 mean_only 影響。
 需要本機的 close_range_20261124 與 history_gp_20261124 原始資料。
 """
 
+import argparse
 import csv
 from dataclasses import replace
 import importlib.util
@@ -74,7 +76,7 @@ def strategies(model: PaperGpModel) -> dict:
                                    main.MODEL_CONFIG.max_steering_angle, max_deceleration=main.MAX_DECELERATION)
     prediction = BicyclePredictionConfig(main.MODEL_CONFIG, controller, main.OFFSET_PATH_CONFIG)
     configs = {"rear": prediction, "front": prediction}
-    base = main.PAPER_ROLLOUT_OVERTAKING_CONFIG
+    base = replace(main.PAPER_ROLLOUT_OVERTAKING_CONFIG, mean_only=False)
     zero = replace(model, predictors=tuple(ZeroStd(p) for p in model.predictors))
     return {
         "sampled": PaperRolloutOvertakingStrategy(base, prediction, configs, model),
@@ -194,7 +196,7 @@ def summarize(results: list[dict]) -> dict:
     return out
 
 
-def plot(summaries: dict, results: dict) -> None:
+def plot(summaries: dict, results: dict, out_dir: Path = HERE) -> None:
     from matplotlib.figure import Figure
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     surface, ink, muted, grid = "#fcfcfb", "#1f1f1d", "#6b6a63", "#e4e3de"
@@ -241,7 +243,7 @@ def plot(summaries: dict, results: dict) -> None:
     axes[2].legend(loc="upper left", frameon=False, fontsize=8, labelcolor=ink)
     figure.suptitle(f"Close-range test episodes, 0 ≤ gap ≤ 2 m ({len(used)} moments); attacker's future taken "
                     "from the recording", color=ink, fontsize=11)
-    figure.savefig(HERE / "multistep.png", dpi=130, facecolor=surface)
+    figure.savefig(out_dir / "multistep.png", dpi=130, facecolor=surface)
 
 
 def write_rows(name: str, results: list[dict], writer) -> None:
@@ -260,10 +262,10 @@ def write_rows(name: str, results: list[dict], writer) -> None:
         writer.writerow({key: (round(value, 5) if isinstance(value, float) else value) for key, value in row.items()})
 
 
-def main_evaluate() -> None:
+def main_evaluate(model_path: str = main.PAPER_GP_MODEL_PATH, out_dir: Path = HERE) -> None:
     started = time.perf_counter()
     module = train_eval_module()
-    model = PaperGpModel.load(main.PAPER_GP_MODEL_PATH)
+    model = PaperGpModel.load(model_path)
     models = strategies(model)
     speed_summary = json.loads(SPEED_SUMMARY.read_text(encoding="utf-8"))["splits"]
     sets = {}
@@ -287,13 +289,13 @@ def main_evaluate() -> None:
             if (index + 1) % 100 == 0:
                 print(f"  {index + 1}/{len(items)} ({time.perf_counter() - started:.0f} s)", flush=True)
         summaries[name] = summarize(results[name])
-    summary = {"sets": summaries, "model": main.PAPER_GP_MODEL_PATH,
+    summary = {"sets": summaries, "model": model_path,
                "samples": main.PAPER_ROLLOUT_OVERTAKING_CONFIG.samples,
                "seed": main.PAPER_ROLLOUT_OVERTAKING_CONFIG.seed,
                "close_test_episodes": sorted(close_test), "old_heldout_episodes": sorted(heldout),
                "wall_seconds": time.perf_counter() - started}
-    plot(summaries, results)
-    with (HERE / "moments.csv").open("w", newline="", encoding="utf-8") as stream:
+    plot(summaries, results, out_dir)
+    with (out_dir / "moments.csv").open("w", newline="", encoding="utf-8") as stream:
         fields = ["set", "episode", "time_s", "gap_m", "fallback"] + [
             f"{kind}_{tag}" for tag in ("0.5s", "1s")
             for kind in ("actual_d", "sampled_d", "std_d", "mean_d", "constant_d",
@@ -302,9 +304,14 @@ def main_evaluate() -> None:
         writer.writeheader()
         for name in results:
             write_rows(name, results[name], writer)
-    (HERE / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
-    main_evaluate()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", default=main.PAPER_GP_MODEL_PATH, help="論文格式 GP 模型（pkl 或 npz）")
+    parser.add_argument("--out", type=Path, default=HERE, help="輸出目錄")
+    arguments = parser.parse_args()
+    arguments.out.mkdir(parents=True, exist_ok=True)
+    main_evaluate(arguments.model, arguments.out)

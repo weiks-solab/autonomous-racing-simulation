@@ -26,6 +26,13 @@ overlap_rule=True 時，依決策當下兩車中心的縱向差 Δs₀ᶜ 與碰
 以對方中心為圓心，沿賽道切線的半軸 r_col+along、法向的半軸 r_col+across；
     g_k = r_col²·[(Δt_k/(r_col+along_k))² + (Δn_k/(r_col+across_k))²] − r_col² − ℓ(Δs_k)
 Δt、Δn 是兩車中心差在對方位置切線、法向的分量。增量為 0 時與圓形約束相同；責任分配規則不變。
+
+shape="ellipse" 時，基本形狀改為對方車身座標下的橢圓（縱向半軸 a、橫向半軸 b），取代半徑 r_col 的圓：
+    g_k = b²·[(Δt_k/a)² + (Δn_k/b)²] − b² − ℓ(Δs_k)
+Δt、Δn 是兩車中心差在對方車頭方向（預測狀態的 yaw）與其法向的分量；並排時 g≈Δn²−b²。
+用來貼近碰撞框：同一條線上要相距 a，並排只需 b，不像圓形兩方向都用 r_col。
+對方帶有不確定性時，軸向改用其賽道切線，半軸為 a+along、b+across。
+leader 懲罰不分形狀，仍以 r_col 的圓計算。
 """
 
 from dataclasses import dataclass
@@ -40,6 +47,9 @@ from core.vehicle_state import VehicleState
 from strategy.collision_check import PredictedCollision
 
 
+SHAPES = ("circle", "ellipse")
+
+
 @dataclass(frozen=True)
 class ResponsibilityConfig:
     collision_radius: float = 0.6  # r_col：兩車中心的最小距離，m
@@ -47,15 +57,20 @@ class ResponsibilityConfig:
     offset: float = 4.5            # b：決定過渡區位置與後車的額外留距
     leader_soft: bool = False      # True：當下在前的車改為成本懲罰，後車仍為硬約束
     overlap_rule: bool = False     # True：重疊中兩車都負責，脫離後只剩後車；不使用 a、b
+    shape: str = "circle"          # "circle"：半徑 r_col；"ellipse"：對方車身座標下的橢圓
+    ellipse_longitudinal: float = 0.6  # 橢圓沿對方車頭方向的半軸（中心距離），m
+    ellipse_lateral: float = 0.45      # 橢圓橫向半軸（中心距離），m
 
     def __post_init__(self) -> None:
+        if self.shape not in SHAPES:
+            raise ValueError(f"ResponsibilityConfig.shape must be one of {SHAPES} (got {self.shape!r})")
         if not isinstance(self.leader_soft, bool):
             raise ValueError("leader_soft must be a bool")
         if not isinstance(self.overlap_rule, bool):
             raise ValueError("overlap_rule must be a bool")
         if self.leader_soft and self.overlap_rule:
             raise ValueError("leader_soft and overlap_rule cannot both be enabled")
-        require_positive(self, "collision_radius", "slope")
+        require_positive(self, "collision_radius", "slope", "ellipse_longitudinal", "ellipse_lateral")
         require_finite(self, "offset")
 
 
@@ -138,12 +153,29 @@ def responsibility_constraint(
     if not len(own_states) == len(other.states) == len(delta_s):
         raise ValueError("responsibility check requires the same sample times for both vehicles")
     gaps = body_centers(own_states, own_geometry) - body_centers(other.states, other.geometry)
-    if other.uncertainty is None:
+    if config.shape == "ellipse":
+        values = shape_ellipse_clearance(gaps, other, config)
+    elif other.uncertainty is None:
         distance_squared = np.sum(gaps**2, axis=1)
         values = distance_squared - config.collision_radius**2
     else:
         values = ellipse_clearance(gaps, other.uncertainty, config.collision_radius)
     return values - responsibility_bound(delta_s, config) if use_bound else values
+
+
+def shape_ellipse_clearance(
+    gaps: NDArray[np.float64], other: PairPrediction, config: ResponsibilityConfig,
+) -> NDArray[np.float64]:
+    """shape="ellipse"：b²·[(Δt/a)² + (Δn/b)²] − b²；沒有不確定性時軸向沿對方 yaw。"""
+    longitudinal, lateral = config.ellipse_longitudinal, config.ellipse_lateral
+    uncertainty = other.uncertainty
+    if uncertainty is None:
+        angles = np.array([state.yaw for state in other.states], dtype=float)
+        return _scaled_ellipse(gaps, angles, longitudinal, lateral, lateral)
+    if len(uncertainty.tangent) != len(gaps):
+        raise ValueError("uncertainty must give one ellipse per check time")
+    return _scaled_ellipse(gaps, uncertainty.tangent, longitudinal + uncertainty.along,
+                           lateral + uncertainty.across, lateral)
 
 
 def ellipse_clearance(
@@ -153,11 +185,20 @@ def ellipse_clearance(
     gaps = np.asarray(gaps, dtype=float).reshape(-1, 2)
     if len(uncertainty.tangent) != len(gaps):
         raise ValueError("uncertainty must give one ellipse per check time")
-    cos, sin = np.cos(uncertainty.tangent), np.sin(uncertainty.tangent)
+    return _scaled_ellipse(gaps, uncertainty.tangent, radius + uncertainty.along,
+                           radius + uncertainty.across, radius)
+
+
+def _scaled_ellipse(
+    gaps: NDArray[np.float64], angles: ArrayLike, along_axes: ArrayLike, across_axes: ArrayLike,
+    scale: float,
+) -> NDArray[np.float64]:
+    """scale²·[(Δt/along_axes)² + (Δn/across_axes)²] − scale²；Δt、Δn 為 gaps 在 angles 方向與其法向的分量。"""
+    cos, sin = np.cos(angles), np.sin(angles)
     along = gaps[:, 0] * cos + gaps[:, 1] * sin
     across = -gaps[:, 0] * sin + gaps[:, 1] * cos
-    normalized = (along / (radius + uncertainty.along))**2 + (across / (radius + uncertainty.across))**2
-    return radius**2 * normalized - radius**2
+    normalized = (along / along_axes)**2 + (across / across_axes)**2
+    return scale**2 * normalized - scale**2
 
 
 def first_responsibility_violation(
@@ -189,7 +230,7 @@ def leader_penalty(
     other: PairPrediction,
     config: ResponsibilityConfig,
 ) -> float:
-    """前車的未加權懲罰：k≥1 各點中心距離不足 r_col 的量取平方再平均，單位 m²。"""
+    """前車的未加權懲罰：k≥1 各點中心距離不足 r_col 的量取平方再平均，單位 m²；不分 shape 都用圓。"""
     if not len(own_states) == len(other.states) == len(other.delta_s):
         raise ValueError("responsibility check requires the same sample times for both vehicles")
     if len(own_states) < 2:

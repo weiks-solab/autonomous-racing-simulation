@@ -1,0 +1,15 @@
+﻿{
+  "source": "C:\\Users\\kevin\\OneDrive\\Desktop\\project\\racing_sim\\models\\gp\\paper_format_matern_20261201\\model.pkl",
+  "source_sha256": "ec69ad543e79ccc9616021688a0c73ce2d7f4d52863c1ae17eb742fe5c5664a2",
+  "compact": "C:\\Users\\kevin\\OneDrive\\Desktop\\project\\racing_sim\\models\\compact\\paper_gp_matern_v1.npz",
+  "compact_sha256": "2b4564556856d8500137da9da2411dbb62d77f11897f7a30de4a9b6f65596c92",
+  "compact_bytes": 1892765,
+  "checked_rows": 500,
+  "max_prediction_difference": {
+    "front_delta_s": 0.0,
+    "front_delta_d": 0.0,
+    "front_delta_heading_error": 0.0,
+    "front_delta_speed": 0.0
+  },
+  "same_input_ranges": true
+}

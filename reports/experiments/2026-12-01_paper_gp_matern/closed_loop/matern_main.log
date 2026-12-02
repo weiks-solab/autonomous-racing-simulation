@@ -1,0 +1,2 @@
+model: models/compact/paper_gp_matern_v1.npz mean_only: True
+main weight=0.3 {'mean_only': 1.0} progress=2: first lead 11.88, switches 38, collision steps 43, wall 109 s, ['Detected collision pairs: vehicle-1/vehicle-2']

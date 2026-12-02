@@ -1,0 +1,2 @@
+model: models/compact/paper_gp_v1.npz
+demo weight=0.3 {'mean_only': 1.0} progress=2: first lead 11.4, switches 23, collision steps 21, wall 148 s, ['Detected collision pairs: vehicle-1/vehicle-2']

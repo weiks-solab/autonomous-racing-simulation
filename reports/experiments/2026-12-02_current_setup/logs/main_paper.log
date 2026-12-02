@@ -1,0 +1,1 @@
+main paper: {"first_lead_s": 13.1, "final_gap_m": -6.453, "ahead_at_end": true, "collision_steps": 10, "target_switches": 5, "decisions": 350, "no_feasible": 1, "gp_used": 226, "wall_seconds": 251.9}

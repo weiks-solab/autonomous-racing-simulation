@@ -1,12 +1,14 @@
 """Smooth track-relative transitions converted into temporary paths."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 
 import numpy as np
+from numpy.typing import NDArray
 
 from core.track import Track
-from core.track_geometry import TrackPosition, track_length, track_to_world_points
+from core.track_geometry import TrackPosition, track_length, track_to_world_points_unchecked
 from core.validation import require_positive
 
 
@@ -136,13 +138,23 @@ def generate_offset_track(
         base_length,
     )
 
-    distances = np.arange(0.0, config.path_length, config.sample_spacing)
-    distances = np.append(distances, config.path_length)
-    fraction = np.clip((progress + distances) / maneuver.transition_length, 0.0, 1.0)
+    distances = _sample_distances(config.path_length, config.sample_spacing)
+    fraction = ((progress + distances) / maneuver.transition_length).clip(0.0, 1.0)
     offsets = maneuver.start_d + (maneuver.target_d - maneuver.start_d) * (
         3.0 * fraction**2 - 2.0 * fraction**3
     )
-    points = track_to_world_points(
+    # 預測時每 0.02 s 就產生一次，所以跳過已確定成立的檢查：
+    # s、d 由已驗證的位置、動作與設定算出，必為有限值；基準賽道是封閉的，不需範圍檢查。
+    points = track_to_world_points_unchecked(
         current_position.s + distances, offsets, base_track,
     )
-    return Track(centerline=points, closed=False, width=base_track.width)
+    return Track.open_path_from_points(points, base_track.width)
+
+
+@lru_cache(maxsize=32)
+def _sample_distances(path_length: float, sample_spacing: float) -> NDArray[np.float64]:
+    """臨時路徑各點距目前位置的縱向距離；同一設定每次都相同，只算一次（唯讀）。"""
+    distances = np.arange(0.0, path_length, sample_spacing)
+    distances = np.append(distances, path_length)
+    distances.setflags(write=False)
+    return distances

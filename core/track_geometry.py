@@ -75,17 +75,18 @@ def track_length(track: Track) -> float:
 
 def world_to_track(state: VehicleState, track: Track) -> TrackPosition:
     """Project a rear-axle reference point onto the nearest track segment."""
-    starts, vectors, lengths = _segments(track)
+    segments = track.segments
+    starts, vectors, lengths = segments.starts, segments.vectors, segments.lengths
     point = np.array((state.x, state.y), dtype=float)
     offsets = point - starts
-    parameters = np.einsum("ij,ij->i", offsets, vectors) / (lengths * lengths)
-    parameters = np.clip(parameters, 0.0, 1.0)
+    parameters = np.einsum("ij,ij->i", offsets, vectors) / segments.squared_lengths
+    parameters = parameters.clip(0.0, 1.0)
     projections = starts + parameters[:, np.newaxis] * vectors
     differences = point - projections
     squared_distances = np.einsum("ij,ij->i", differences, differences)
-    segment_index = int(np.argmin(squared_distances))
+    segment_index = int(squared_distances.argmin())
 
-    cumulative_lengths = track.segments.cumulative
+    cumulative_lengths = segments.cumulative
     s = float(
         cumulative_lengths[segment_index]
         + parameters[segment_index] * lengths[segment_index]
@@ -94,9 +95,7 @@ def world_to_track(state: VehicleState, track: Track) -> TrackPosition:
     if track.closed:
         s %= total_length
 
-    tangent = vectors[segment_index] / lengths[segment_index]
-    left_normal = np.array((-tangent[1], tangent[0]))
-    d = float(np.dot(differences[segment_index], left_normal))
+    d = float(np.dot(differences[segment_index], segments.left_normals[segment_index]))
     return TrackPosition(s=s, d=d, centerline_index=segment_index)
 
 
@@ -160,19 +159,28 @@ def track_to_world_points(
         raise ValueError("s and d must be matching one-dimensional arrays")
     if not np.all(np.isfinite(distances)) or not np.all(np.isfinite(offsets)):
         raise ValueError("s and d must be finite")
-    starts, vectors, lengths = _segments(track)
-    cumulative = track.segments.cumulative
-    if track.closed:
-        distances = distances % cumulative[-1]
-    elif np.any((distances < 0.0) | (distances > cumulative[-1])):
+    if not track.closed and np.any((distances < 0.0) | (distances > track.segments.cumulative[-1])):
         raise ValueError("s must lie within an open track")
-    indices = np.searchsorted(cumulative, distances, side="right") - 1
-    indices = np.clip(indices, 0, len(lengths) - 1)
-    ratios = (distances - cumulative[indices]) / lengths[indices]
-    tangents = vectors[indices] / lengths[indices, np.newaxis]
-    normals = np.column_stack((-tangents[:, 1], tangents[:, 0]))
-    return (starts[indices] + ratios[:, np.newaxis] * vectors[indices]
-            + offsets[:, np.newaxis] * normals)
+    return track_to_world_points_unchecked(distances, offsets, track)
+
+
+def track_to_world_points_unchecked(
+    s: NDArray[np.float64],
+    d: NDArray[np.float64],
+    track: Track,
+) -> NDArray[np.float64]:
+    """track_to_world_points 去掉輸入檢查的版本，數值完全相同。
+
+    只給已確定輸入合法的內部呼叫使用：s、d 為相同長度的一維有限 float 陣列；開放賽道時 s 在範圍內。
+    """
+    segments = track.segments
+    cumulative = segments.cumulative
+    distances = s % cumulative[-1] if track.closed else s
+    indices = cumulative.searchsorted(distances, side="right") - 1
+    indices = np.minimum(np.maximum(indices, 0), len(segments.lengths) - 1)   # 整數索引，與 clip 相同
+    ratios = (distances - cumulative[indices]) / segments.lengths[indices]
+    return (segments.starts[indices] + ratios[:, np.newaxis] * segments.vectors[indices]
+            + d[:, np.newaxis] * segments.left_normals[indices])
 
 
 def signed_longitudinal_gap(

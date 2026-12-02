@@ -22,7 +22,7 @@ from strategy.collision_check import (
 )
 from strategy.common import (
     RelativeTargetState, accumulated_gap, check_other_ids, check_track_and_time,
-    decision_due, lateral_targets, nearest_vehicle_ahead,
+    check_target_count, decision_due, lateral_targets, nearest_vehicle_ahead,
 )
 from strategy.gp_prediction import GpRoute, predict_gp_trajectory
 from strategy.observations import VehicleObservation
@@ -37,6 +37,8 @@ class RelativeOvertakingConfig:
     candidate_offsets: tuple[float, ...] = (
         -0.6, -0.45, -0.3, -0.15, 0.0, 0.15, 0.3, 0.45, 0.6,
     )
+    # 設定後忽略 candidate_offsets，改依當下路寬在可到達範圍內等距取這麼多個目標（含兩端）。
+    lateral_target_count: int | None = None
     detection_range: float = 6.0
     transition_length: float = 3.0
     decision_period: float = 0.1
@@ -68,6 +70,7 @@ class RelativeOvertakingConfig:
                             "switch_weight", "progress_weight")
         require_finite_values(self, "candidate_offsets")
         require_nonnegative_values(self, "extra_speed_candidate_deltas")
+        check_target_count(self.lateral_target_count)
 
 
 @dataclass(frozen=True)
@@ -166,6 +169,7 @@ class RelativeOvertakingStrategy:
             )
             for target_d in lateral_targets(
                 self.config.candidate_offsets, track, vehicle.geometry, self.config.safety_margin,
+                self.config.lateral_target_count,
             )
             for speed_limit in speed_limits
         )

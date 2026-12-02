@@ -1,0 +1,11 @@
+FAIL: test_strategy_table_switches_between_cost_and_original_attack (tests.test_cost_overtaking_integration.CostOvertakingIntegrationTests)
+FAIL: test_passive_vehicle_is_unchanged_and_defender_actually_moves (tests.test_defending_integration.DefendingIntegrationTests)
+FAIL: test_no_defense_for_ahead_alongside_far_or_unspecified_vehicle (tests.test_defending_strategy.DefendingStrategyTests) 
+FAIL: test_no_defense_for_ahead_alongside_far_or_unspecified_vehicle (tests.test_defending_strategy.DefendingStrategyTests) 
+FAIL: test_lateral_paths_remain_trackable_through_all_four_corners (tests.test_track_switching.TrackSwitchingTests) (offset=-0.6)
+FAIL: test_lateral_paths_remain_trackable_through_all_four_corners (tests.test_track_switching.TrackSwitchingTests) (offset=0.6)
+FAIL: test_blit_processes_events_without_pause_or_repeated_show (tests.test_visualizer.SimulationVisualizerTests) (interval=0.001)
+FAIL: test_blit_processes_events_without_pause_or_repeated_show (tests.test_visualizer.SimulationVisualizerTests) (interval=0.0)
+FAIL: test_realtime_reuses_background_and_rebuilds_after_view_changes (tests.test_visualizer.SimulationVisualizerTests)
+Ran 498 tests in 80.840s
+FAILED (failures=9)

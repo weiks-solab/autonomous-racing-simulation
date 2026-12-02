@@ -38,13 +38,14 @@ def fake_paper_model(means=(0.0, 0.0, 0.0, 0.0), stds=(0.0, 0.0, 0.0, 0.0), **li
     return PaperGpModel.from_training_inputs(predictors, rows)
 
 
-def fitted_bundle(seed: int = 0, samples: int = 30) -> tuple[dict, np.ndarray]:
+def fitted_bundle(seed: int = 0, samples: int = 30,
+                  config: TrainingConfig = TrainingConfig(optimizer_restarts=0)) -> tuple[dict, np.ndarray]:
     """4 個小 GP 以同一批隨機輸入擬合，只為建立可載入的模型。"""
     rng = np.random.default_rng(seed)
     X = rng.normal(size=(samples, len(PAPER_FEATURES)))
     pipelines = {}
     for target in PAPER_TARGETS:
-        pipeline = create_model(X.shape[1], TrainingConfig(optimizer_restarts=0))
+        pipeline = create_model(X.shape[1], config)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")   # 隨機資料的收斂提示不影響檢查
             pipeline.fit(X, rng.normal(size=samples))
@@ -134,6 +135,46 @@ class PaperGpModelTests(unittest.TestCase):
                 PaperGpModel.load(other)
         with self.assertRaises(ValueError):
             PaperGpModel.load(Path(__file__).resolve().parents[2] / "outside.pkl")
+
+    def test_matern_compact_round_trip(self):
+        """Matérn ν=1.5 的精簡檔存 kernel 種類與 ν，重建後預測與原模型一致；RBF 不加新鍵。"""
+        bundle, X = fitted_bundle(config=TrainingConfig(optimizer_restarts=0, kernel="matern", matern_nu=1.5))
+        arrays = paper_compact_arrays(bundle)
+        target = PAPER_TARGETS[0]
+        self.assertEqual(str(arrays[f"{target}__kernel_kind"]), "matern")
+        self.assertEqual(float(arrays[f"{target}__nu"]), 1.5)
+        rbf_arrays = paper_compact_arrays(fitted_bundle()[0])
+        self.assertNotIn(f"{target}__kernel_kind", rbf_arrays)
+        cache = Path(__file__).resolve().parents[1] / ".cache"
+        cache.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as temporary:
+            compact = Path(temporary) / "matern.npz"
+            np.savez_compressed(compact, **arrays)
+            rebuilt = PaperGpModel.load(compact)
+            for column, name in enumerate(PAPER_TARGETS):
+                gp = rebuilt.predictors[column].named_steps["gp"]
+                self.assertEqual(gp.kernel_.k1.k2.nu, 1.5)
+            mean_b, std_b = rebuilt.predict(X[:5])
+            for column, name in enumerate(PAPER_TARGETS):
+                expected_mean, expected_std = bundle["pipelines"][name].predict(X[:5], return_std=True)
+                np.testing.assert_allclose(mean_b[:, column], expected_mean, rtol=0.0, atol=1e-9)
+                np.testing.assert_allclose(std_b[:, column], expected_std, rtol=0.0, atol=1e-9)
+            arrays[f"{target}__kernel_kind"] = np.array("periodic")
+            broken = Path(temporary) / "broken.npz"
+            np.savez_compressed(broken, **arrays)
+            with self.assertRaises(ValueError):
+                PaperGpModel.load(broken)
+
+    def test_training_config_kernel_choices(self):
+        from sklearn.gaussian_process.kernels import Matern, RBF
+        rbf = create_model(3, TrainingConfig()).named_steps["gp"].kernel.k1.k2
+        matern = create_model(3, TrainingConfig(kernel="matern", matern_nu=2.5)).named_steps["gp"].kernel.k1.k2
+        self.assertIs(type(rbf), RBF)
+        self.assertIsInstance(matern, Matern)
+        self.assertEqual((matern.nu, len(matern.length_scale)), (2.5, 3))
+        for bad in ({"kernel": "periodic"}, {"kernel": "matern", "matern_nu": 1.0}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                TrainingConfig(**bad)
 
 
 if __name__ == "__main__":

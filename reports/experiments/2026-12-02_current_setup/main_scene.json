@@ -1,0 +1,42 @@
+{
+  "paper": {
+    "front_speed": 3.0,
+    "attacker_speed": 3.5,
+    "initial_gap": 4.0,
+    "settings": {
+      "paper_model": "models/compact/paper_gp_v1.npz",
+      "attacker_r_col": 0.5,
+      "defender_r_col": 0.5,
+      "switch_weight": 0.3
+    },
+    "first_lead_s": 13.1,
+    "final_gap_m": -6.453,
+    "ahead_at_end": true,
+    "collision_steps": 10,
+    "target_switches": 5,
+    "decisions": 350,
+    "no_feasible": 1,
+    "gp_used": 226,
+    "wall_seconds": 251.9
+  },
+  "relative": {
+    "front_speed": 3.0,
+    "attacker_speed": 3.5,
+    "initial_gap": 4.0,
+    "settings": {
+      "paper_model": null,
+      "attacker_r_col": 0.5,
+      "defender_r_col": 0.5,
+      "switch_weight": 0.0
+    },
+    "first_lead_s": 14.54,
+    "final_gap_m": -5.114,
+    "ahead_at_end": true,
+    "collision_steps": 127,
+    "target_switches": 20,
+    "decisions": 350,
+    "no_feasible": 7,
+    "gp_used": 0,
+    "wall_seconds": 46.0
+  }
+}

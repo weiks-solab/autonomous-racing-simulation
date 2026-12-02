@@ -563,5 +563,77 @@ class UncertaintyEllipseTests(unittest.TestCase):
             responsibility_constraint(straight_states(0.0, 0.0, 3), GEOMETRY, self.pair(1.0, 0.0, short), CONFIG)
 
 
+class EllipseShapeTests(unittest.TestCase):
+    """shape="ellipse"：對方車身座標下縱向 0.6、橫向 0.45 的橢圓，取代 r_col 的圓。"""
+
+    ellipse_config = ResponsibilityConfig(overlap_rule=True, shape="ellipse",
+                                          ellipse_longitudinal=0.6, ellipse_lateral=0.45)
+    circle_config = ResponsibilityConfig(collision_radius=0.5, overlap_rule=True)
+
+    @staticmethod
+    def other(yaw: float = 0.0, uncertainty: PositionUncertainty | None = None) -> PairPrediction:
+        # 對方碰撞框中心固定在原點：後軸往車尾方向退 rear_axle_to_center。
+        offset = GEOMETRY.rear_axle_to_center
+        state = VehicleState(-offset * math.cos(yaw), -offset * math.sin(yaw), yaw, 0.0)
+        return PairPrediction("other", GEOMETRY, (state, state), np.full(2, 1.0), uncertainty)
+
+    @staticmethod
+    def own_at(x: float, y: float) -> tuple[VehicleState, ...]:
+        """自車碰撞框中心在 (x, y)、車頭沿 +x。"""
+        state = VehicleState(x - GEOMETRY.rear_axle_to_center, y, 0.0, 0.0)
+        return (state, state)
+
+    def values(self, x: float, y: float, other: PairPrediction, config: ResponsibilityConfig) -> np.ndarray:
+        return responsibility_constraint(self.own_at(x, y), GEOMETRY, other, config, use_bound=False)
+
+    def test_in_line_needs_the_longitudinal_axis_and_beside_needs_the_lateral_axis(self) -> None:
+        other = self.other()
+        for x, y, violated in ((-0.59, 0.0, True), (-0.61, 0.0, False), (0.59, 0.0, True),
+                               (0.0, 0.44, True), (0.0, 0.46, False), (0.0, -0.46, False)):
+            with self.subTest(x=x, y=y):
+                self.assertEqual(bool(np.all(self.values(x, y, other, self.ellipse_config) < 0.0)), violated)
+        # 對照：圓 r=0.5 時並排 0.46 m 違反，同一條線 0.55 m 卻不違反。
+        self.assertTrue(np.all(self.values(0.0, 0.46, other, self.circle_config) < 0.0))
+        self.assertTrue(np.all(self.values(-0.55, 0.0, other, self.circle_config) > 0.0))
+        # 手算：Δt=−0.3、Δn=0.3 → 0.45²·[(0.3/0.6)² + (0.3/0.45)²] − 0.45²。
+        expected = 0.2025 * (0.25 + (0.3 / 0.45) ** 2) - 0.2025
+        np.testing.assert_allclose(self.values(-0.3, 0.3, other, self.ellipse_config), expected, atol=1e-12)
+
+    def test_axes_follow_the_other_vehicle_heading(self) -> None:
+        turned = self.other(yaw=math.pi / 2.0)
+        # 對方車頭沿 +y：沿 y 相距 0.55 m 違反，沿 x 相距 0.55 m 不違反。
+        self.assertTrue(np.all(self.values(0.0, 0.55, turned, self.ellipse_config) < 0.0))
+        self.assertTrue(np.all(self.values(0.55, 0.0, turned, self.ellipse_config) > 0.0))
+
+    def test_uncertainty_enlarges_the_axes_along_its_tangent(self) -> None:
+        # 不確定性的切線沿 +y，忽略對方 yaw；半軸 0.6+0.2、0.45+0.1。
+        stretched = self.other(yaw=0.0, uncertainty=PositionUncertainty([math.pi / 2.0] * 2, [0.2] * 2, [0.1] * 2))
+        self.assertTrue(np.all(self.values(0.0, 0.75, stretched, self.ellipse_config) < 0.0))
+        self.assertTrue(np.all(self.values(0.0, 0.85, stretched, self.ellipse_config) > 0.0))
+        self.assertTrue(np.all(self.values(0.5, 0.0, stretched, self.ellipse_config) < 0.0))
+        self.assertTrue(np.all(self.values(0.6, 0.0, stretched, self.ellipse_config) > 0.0))
+
+    def test_responsibility_roles_are_unchanged(self) -> None:
+        times = (0.0, 0.1, 0.2)
+        other = PairPrediction("other", GEOMETRY, straight_states(0.0, 0.0, 3), np.full(3, 0.5))
+        follower = straight_states(-0.5, 0.0, 3)   # 同一條線、中心相距 0.5 m < 0.6
+        result = evaluate_responsibility(times, follower, GEOMETRY, (other,), self.ellipse_config)
+        self.assertEqual(result.violation, PredictedCollision("other", 0.1, kind="responsibility"))
+        beside = straight_states(0.0, 0.5, 3)      # 並排相距 0.5 m > 0.45，圓 r=0.5 也剛好不違反
+        self.assertIsNone(evaluate_responsibility(times, beside, GEOMETRY, (other,), self.ellipse_config).violation)
+        ahead = PairPrediction("other", GEOMETRY, straight_states(0.0, 0.0, 3), np.full(3, -0.7))
+        leader = straight_states(0.7, 0.0, 3)      # 自車完全在前，不負責
+        result = evaluate_responsibility(times, leader, GEOMETRY, (ahead,), self.ellipse_config)
+        self.assertIsNone(result.violation)
+        self.assertEqual(result.leader_penalty, 0.0)
+
+    def test_default_shape_is_the_circle_and_invalid_settings_are_rejected(self) -> None:
+        self.assertEqual(ResponsibilityConfig().shape, "circle")
+        for kwargs in ({"shape": "square"}, {"ellipse_longitudinal": 0.0}, {"ellipse_lateral": -0.1},
+                       {"ellipse_lateral": math.inf}, {"ellipse_longitudinal": math.nan}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                ResponsibilityConfig(**kwargs)
+
+
 if __name__ == "__main__":
     unittest.main()

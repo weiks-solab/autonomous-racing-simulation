@@ -1,0 +1,2 @@
+relative_overtake switch=0.3 progress=2.0
+main weight=0.3 {} progress=2: first lead 18.24, switches 33, collision steps 79, wall 61 s, ['Detected collision pairs: vehicle-1/vehicle-2']

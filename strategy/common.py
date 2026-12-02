@@ -48,12 +48,38 @@ def decision_due(
 
 def lateral_targets(
     offsets: Sequence[float], track: Track, geometry: VehicleGeometry, safety_margin: float,
+    count: int | None = None,
 ) -> tuple[float, ...]:
-    """中心線 0 一定列入；只保留路寬扣掉半車寬與留距後仍可到達的目標，並去除重複。"""
+    """中心線 0 一定列入；只保留路寬扣掉半車寬與留距後仍可到達的目標，並去除重複。
+
+    count 不是 None 時忽略 offsets，改在 ±(路寬/2 − 半車寬 − 留距) 之間（含兩端）等距取 count 個目標；
+    count 為偶數時中心線不在等距點上，仍另外列入，所以共有 count+1 個。
+    """
     maximum_d = track.width / 2.0 - geometry.width / 2.0 - safety_margin
     if maximum_d < 0.0:
         raise ValueError("track is too narrow for vehicle width and safety_margin")
+    if count is not None:
+        offsets = evenly_spaced_targets(maximum_d, count)
     return tuple(dict.fromkeys(target for target in (0.0, *offsets) if abs(target) <= maximum_d))
+
+
+def evenly_spaced_targets(maximum_d: float, count: int) -> tuple[float, ...]:
+    """−maximum_d 到 +maximum_d 等距 count 點（count=1 只有中心線）；取到 1e-9 m，避免 0.39999999999999997 這類捨入。"""
+    check_target_count(count)
+    if count == 1:
+        return (0.0,)
+    half = (count - 1) / 2.0
+    # 兩端直接用 ±maximum_d，避免捨入後略超過上限而被排除；中間點取到 1e-9 m。
+    return tuple(round(maximum_d * (index - half) / half, 9) if index not in (0, count - 1)
+                 else (1.0 if index else -1.0) * maximum_d for index in range(count))
+
+
+def check_target_count(count: int | None) -> None:
+    """None 表示用固定的 candidate_offsets；否則須為正整數。"""
+    if count is None:
+        return
+    if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+        raise ValueError(f"lateral_target_count must be a positive integer or None (got {count!r})")
 
 
 def nearest_vehicle_ahead(

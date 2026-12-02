@@ -1,5 +1,77 @@
 # 變更紀錄
 
+## 2026-12-02
+
+### 橫向目標可改用「個數」，依路寬等距分配
+
+- `RelativeOvertakingConfig`、`DefenseConfig` 新增 `lateral_target_count`，預設 None，即沿用 `candidate_offsets`。
+  - 設定後，`strategy/common.py` 的 `lateral_targets` 依當下 `track.width`，在 ±(路寬/2 − 半車寬 − safety_margin) 之間含兩端等距取 N 個目標。
+  - 中心線一定列入，所以 N 為偶數時共 N+1 個。
+- `main.py` 新增 `LATERAL_TARGET_COUNT = 7`，relative_overtake、paper_rollout_overtake、defend 共用。
+  - interaction／rollout 仍用訓練過的固定目標（`lateral_target_count=None`）。
+- 驗證：
+  - main 目前情境（kmdkl、路寬 1.5、留距 0）下，N=7 的目標就是原本的 {0, ±0.2, ±0.4, ±0.6}。
+  - relative 對 defend 的 21 s 場景，與同一組目標的舊結果逐項相同。
+- 測試：
+  - 新增 `tests/test_lateral_targets.py`，8 項。
+  - `test_relative_overtaking_integration` 用固定 9 個候選的案例，改為明確設 `lateral_target_count=None`。
+  - 全套 498 項：路寬 2.0 時只有既有的 5 項失敗。main 目前的路寬 1.5 會另外讓 4 項測試失敗：這些測試假設 2.0 m 路寬，與這次修改無關。
+
+### 新增內建賽道 kmdkl（預設賽道不變）
+
+- 取 Lee et al. RA-L 2024 公開程式中的賽道形狀：4 段直線，加上 4 個半徑 1 的圓弧，其中 1 個右彎形成窄縫。
+- `core/track_factory.py` 新增：
+  - `KMDKL_SEGMENTS`；
+  - `_segment_loop`：把首尾相切的直線與圓弧串成一圈，依弧長等距取樣，不閉合時拋錯；
+  - `TrackConfig.kmdkl_scale`（預設 3）。
+- `main.py` 新增 `TRACK_KMDKL_SCALE = 3.0`；用 `--track kmdkl` 或 `TRACK_NAME` 切換。
+- 放大 3 倍後彎道半徑 3 m、一圈 54.07 m，500 點；計算量與圓角矩形相當。
+- 新增 4 項測試，切換賽道的測試加入 kmdkl；全套 490 項，5 項既有失敗。
+- 見[紀錄](reports/experiments/2026-12-02_kmdkl_track/README.md)。
+
+### 避撞責任約束可改用橢圓（main 改用橢圓）
+
+- `ResponsibilityConfig` 新增 `shape`、`ellipse_longitudinal`、`ellipse_lateral`。
+  - 預設 `"circle"`，維持原行為。
+  - `"ellipse"` 改用對方車身座標下的橢圓：縱向沿對方 yaw。有不確定性時，半軸加上 kσ，軸向沿賽道切線。
+- 圓形路徑的程式碼不變。新程式用圓形重跑 main 場景，與修改前逐項相同。
+- `main.py` 改為 `shape="ellipse"`、半軸 0.6／0.45 m，攻守雙方共用；並修正兩行過時註解。
+- 新增 5 項測試。全套 486 項有 5 項失敗：
+  - 2 項 defend 測試與基線同名；
+  - 3 項視覺化測試在 `015134b` 同樣失敗。
+- 形狀、計算量與 20 組閉迴路見[紀錄](reports/experiments/2026-12-02_ellipse_responsibility/README.md)：
+  - 橢圓的漏判與多擋都比圓 r=0.5 少，每次檢查多約 5 µs；
+  - 4 圓模型同一條線上要求 0.877 m，計算約為圓的 4.6 倍；
+  - 閉迴路沒有一致的改善。
+
+### main 預設值調整
+
+- `PAPER_GP_MODEL_PATH` 改回 RBF 版 `paper_gp_v1.npz`。
+- `RESPONSIBILITY_CONFIG.collision_radius` 從 0.6 改為 0.5，攻守雙方共用。
+- 預設場景改為攻方 3.5、前車 3.0 m/s。
+- 20 組成對閉迴路中，paper_rollout_overtake 從 14／20 超車變為 20／20。見 [紀錄](reports/experiments/2026-12-02_current_setup/README.md)。
+
+### 候選推演的幾何計算加速（模擬結果逐位元不變）
+
+- `core/track.py`：
+  - `TrackSegments` 快取平方長度、單位切線與左法向量。
+  - `forward_point_index` 改為向量化。
+  - 新增 `Track.open_path_from_points`，供內部產生的臨時路徑使用：不複製，只保留相鄰點檢查。
+- `core/track_geometry.py`：`world_to_track` 使用快取值；新增 `track_to_world_points_unchecked`，公開版檢查輸入後呼叫它。
+- `strategy/offset_path.py`：取樣距離依設定快取，臨時路徑改用無檢查轉換與快速建構。
+- 14 個等價場景逐位元相同。6 s 場景中，單一候選評估快約 1.6～1.7 倍，守方也快約 1.6 倍；paper 攻方每次決策約 640 → 500 ms，GP 部分不變。見 [紀錄](reports/experiments/2026-12-02_geometry_fast_paths/README.md)。
+- 新增 6 項測試（以修改前的實作逐位元核對）；全套 481 項，2 項失敗與基線同名。
+
+## 2026-12-01
+
+### 論文格式一步 GP 的 Matérn ν=1.5 版（main 預設模型不變）
+
+- `train_gp.py`：`TrainingConfig` 新增 `kernel`（預設 `"rbf"`，行為不變）與 `matern_nu`。
+- `strategy/interaction_gp.py`：精簡檔可存與重建 Matérn；RBF 精簡檔不新增鍵，舊檔照常讀取。
+- 第一版訓練腳本改為可傳入模型位置、kernel 與輸出目錄，預設值重跑結果相同；多步離線評估新增 `--model`、`--out`，並固定用 25 個分身。
+- 新增 `models/compact/paper_gp_matern_v1.npz` 並登記。比較見 [Matérn 版](reports/experiments/2026-12-01_paper_gp_matern/README.md)：單步 Δs、Δd、Δv 誤差下降，Δe_ψ 略差；多步 s 誤差下降，d 誤差與 σ_d 變大。
+- 新增 2 項測試；全套 475 項，5 項失敗：2 項與基線同名，3 項視覺化測試在 `41c4fa8` 同樣失敗。
+
 ## 2026-11-30
 
 ### paper_rollout_overtake 新增 mean_only（預設 False，行為不變）

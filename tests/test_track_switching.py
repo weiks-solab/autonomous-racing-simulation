@@ -17,7 +17,7 @@ from strategy.offset_path import (
 
 class TrackSwitchingTests(unittest.TestCase):
     def test_simulation_and_data_collection_use_the_same_selected_geometry(self) -> None:
-        for name in ("rounded_rectangle", "oval"):
+        for name in ("rounded_rectangle", "oval", "kmdkl"):
             with self.subTest(name=name), patch("main.TRACK_NAME", name), \
                  patch("main.TRACK_WIDTH", 2.4):
                 expected = main.create_demo_track()
@@ -27,7 +27,7 @@ class TrackSwitchingTests(unittest.TestCase):
                 self.assertEqual(settings.track.closed, expected.closed)
 
     def test_existing_controller_completes_two_laps_on_both_maps(self) -> None:
-        for name in ("rounded_rectangle", "oval"):
+        for name in ("rounded_rectangle", "oval", "kmdkl"):
             with self.subTest(name=name), patch("main.TRACK_NAME", name):
                 track = main.create_demo_track()
                 vehicle = main._create_vehicle("solo", 0.0, 10.0, main.MODEL_CONFIG, track)

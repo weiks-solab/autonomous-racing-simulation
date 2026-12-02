@@ -1,0 +1,2032 @@
+{
+  "model": "models\\gp\\paper_format_matern_20261201\\model.pkl",
+  "model_sha256": "ec69ad543e79ccc9616021688a0c73ce2d7f4d52863c1ae17eb742fe5c5664a2",
+  "base_commit": "41c4fa86600ff473c750e42de3e2523da7b58514",
+  "worktree": "含未提交修改",
+  "features": [
+    "gap",
+    "front_d",
+    "front_heading_error",
+    "front_speed",
+    "rear_d",
+    "rear_heading_error",
+    "rear_speed",
+    "front_curvature_0",
+    "front_curvature_1",
+    "front_curvature_2",
+    "rear_dd_early",
+    "front_dd_early",
+    "rear_dd_late",
+    "front_dd_late"
+  ],
+  "feature_units": [
+    "m",
+    "m",
+    "rad",
+    "m/s",
+    "m",
+    "rad",
+    "m/s",
+    "1/m",
+    "1/m",
+    "1/m",
+    "m",
+    "m",
+    "m",
+    "m"
+  ],
+  "targets": [
+    "front_delta_s",
+    "front_delta_d",
+    "front_delta_heading_error",
+    "front_delta_speed"
+  ],
+  "target_units": [
+    "m",
+    "m",
+    "rad",
+    "m/s"
+  ],
+  "label_horizon_seconds": 0.1,
+  "sample_interval_seconds": 0.1,
+  "history_segment_seconds": 0.2,
+  "curvature_lookahead_m": 1.0,
+  "kernel_setup": "StandardScaler + Constant x ARD Matern(nu=1.5) + White, normalize_y, no optimizer restart (same as paper_format v1 except the kernel)",
+  "baselines": {
+    "zero": "all four deltas 0",
+    "constant_velocity": "ds=front_speed*0.1, dd=front_dd_late*0.1/0.2, dheading=0, dv=0"
+  },
+  "sources": {
+    "old": {
+      "path": "data\\training\\history_gp_20261124",
+      "raw_states_sha256": "6022587acd94d214c84bfb6e444c2fae4dc53b5b6c90f7729d7c284fdae75dab",
+      "episodes": 20,
+      "samples": 2920,
+      "skipped": {
+        "insufficient_history": 80,
+        "insufficient_future": 20
+      }
+    },
+    "speed06": {
+      "path": "data\\training\\history_speed06_20261124",
+      "raw_states_sha256": "5a8ba8db702325185f0832599872078071db7b07b6f92c061429dfe9f75cda41",
+      "episodes": 16,
+      "samples": 4736,
+      "skipped": {
+        "insufficient_history": 64,
+        "insufficient_future": 16
+      }
+    },
+    "close": {
+      "path": "data\\training\\close_range_20261124",
+      "raw_states_sha256": "23a5552b6b145eb7c732ea050696081d5d3cefeeaed5e32ef5ebd0c226a16f8a",
+      "episodes": 36,
+      "samples": 6816,
+      "skipped": {
+        "insufficient_history": 144,
+        "collision": 240,
+        "insufficient_future": 36
+      }
+    }
+  },
+  "defense_config": {
+    "q_block": 15.0,
+    "progress_weight": 2.0,
+    "smooth_weight": 1.0,
+    "detection_range": 6.0,
+    "return_tolerance": 0.08,
+    "transition_length": 2.0,
+    "decision_period": 0.05,
+    "candidate_offsets": [
+      -0.6,
+      -0.4,
+      -0.2,
+      0.0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "prediction_horizon": 1.0,
+    "prediction_step": 0.1,
+    "path_sample_spacing": 0.2,
+    "safety_margin": 0.1,
+    "collision_check_enabled": false,
+    "collision_horizon": 1.0,
+    "deviation_weight": 3.0,
+    "responsibility": {
+      "collision_radius": 0.6,
+      "slope": 40.0,
+      "offset": 4.5,
+      "leader_soft": false,
+      "overlap_rule": true
+    },
+    "leader_penalty_weight": 0.0
+  },
+  "training": {
+    "old_train": [
+      "interaction-000",
+      "interaction-001",
+      "interaction-002",
+      "interaction-003",
+      "interaction-004",
+      "interaction-005",
+      "interaction-008",
+      "interaction-011",
+      "interaction-013",
+      "interaction-016",
+      "interaction-017",
+      "interaction-018"
+    ],
+    "speed06_train": [
+      "speed06-000",
+      "speed06-001",
+      "speed06-002",
+      "speed06-003",
+      "speed06-012",
+      "speed06-013",
+      "speed06-014",
+      "speed06-015"
+    ],
+    "close_train": [
+      "close-000",
+      "close-012",
+      "close-001",
+      "close-013",
+      "close-002",
+      "close-014",
+      "close-003",
+      "close-015",
+      "close-004",
+      "close-016",
+      "close-005",
+      "close-017",
+      "close-006",
+      "close-018",
+      "close-007",
+      "close-019",
+      "close-008",
+      "close-020",
+      "close-009",
+      "close-021",
+      "close-010",
+      "close-022",
+      "close-011",
+      "close-023"
+    ],
+    "gap_range": [
+      -2.0,
+      3.0
+    ],
+    "cap_close": 3000,
+    "cap_total": 5000,
+    "seed": 42,
+    "kernel": "matern",
+    "matern_nu": 1.5
+  },
+  "selection": {
+    "close_samples": 2540,
+    "pool_samples": 2460,
+    "fit_count": 5000
+  },
+  "fits": {
+    "front_delta_s": {
+      "fit_seconds": 380.7894502999843,
+      "fitted_kernel": "0.345**2 * Matern(length_scale=[20, 4.4, 4.67, 3.88, 20, 20, 13, 1.54, 4.19, 20, 20, 20, 20, 7.74], nu=1.5) + WhiteKernel(noise_level=1e-06)",
+      "warnings": [
+        "The optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 4 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 5 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 9 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 10 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 11 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 12 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-06. Decreasing the bound and calling fit again may find a better value."
+      ]
+    },
+    "front_delta_d": {
+      "fit_seconds": 721.6965310999658,
+      "fitted_kernel": "0.979**2 * Matern(length_scale=[20, 2.05, 2.97, 6.39, 1.09, 20, 20, 2.56, 8.5, 7.66, 20, 3.73, 20, 4.55], nu=1.5) + WhiteKernel(noise_level=1e-06)",
+      "warnings": [
+        "The optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 5 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 6 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 10 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 12 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-06. Decreasing the bound and calling fit again may find a better value."
+      ]
+    },
+    "front_delta_heading_error": {
+      "fit_seconds": 1161.2132356999791,
+      "fitted_kernel": "1.4**2 * Matern(length_scale=[20, 0.928, 1.09, 2.66, 0.578, 5.36, 20, 0.197, 2.53, 2.02, 19.2, 3.09, 20, 0.693], nu=1.5) + WhiteKernel(noise_level=1e-06)",
+      "warnings": [
+        "The optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 6 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 12 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-06. Decreasing the bound and calling fit again may find a better value."
+      ]
+    },
+    "front_delta_speed": {
+      "fit_seconds": 674.2851471000467,
+      "fitted_kernel": "0.853**2 * Matern(length_scale=[2.78, 20, 20, 0.658, 20, 14, 1.06, 20, 11.5, 20, 20, 20, 20, 20], nu=1.5) + WhiteKernel(noise_level=1e-06)",
+      "warnings": [
+        "The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 2 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 4 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 7 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 9 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 10 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 11 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 12 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 13 of parameter k1__k2__length_scale is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.",
+        "The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-06. Decreasing the bound and calling fit again may find a better value."
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2"
+  },
+  "predict_timing": {
+    "rows_1_ms": 23.263600014615804,
+    "rows_25_ms": 88.51719996891916
+  },
+  "test_sets": {
+    "close_test": {
+      "episodes": [
+        "close-024",
+        "close-025",
+        "close-026",
+        "close-027",
+        "close-028",
+        "close-029",
+        "close-030",
+        "close-031",
+        "close-032",
+        "close-033",
+        "close-034",
+        "close-035"
+      ],
+      "groups": {
+        "all": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.009795087406693144,
+              "rmse": 0.01801239380728739,
+              "n": 2304,
+              "coverage_2std": 0.9743923611111112,
+              "mean_interval_width": 0.04043105110477444
+            },
+            "zero": {
+              "mae": 0.49879147032265536,
+              "rmse": 0.5132653757867041,
+              "n": 2304
+            },
+            "constant_velocity": {
+              "mae": 0.004832544071665787,
+              "rmse": 0.01646023266901177,
+              "n": 2304
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.005257344111588218,
+              "rmse": 0.009023870932527198,
+              "n": 2304,
+              "coverage_2std": 0.9657118055555556,
+              "mean_interval_width": 0.045096009102717084
+            },
+            "zero": {
+              "mae": 0.016856867024581255,
+              "rmse": 0.0353857759186166,
+              "n": 2304
+            },
+            "constant_velocity": {
+              "mae": 0.013239404894429718,
+              "rmse": 0.027530138527069717,
+              "n": 2304
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.016036125400077296,
+              "rmse": 0.025409264195502483,
+              "n": 2304,
+              "coverage_2std": 0.9631076388888888,
+              "mean_interval_width": 0.11150660567002843
+            },
+            "zero": {
+              "mae": 0.021299361408189155,
+              "rmse": 0.039969421439244424,
+              "n": 2304
+            },
+            "constant_velocity": {
+              "mae": 0.021299361408189155,
+              "rmse": 0.039969421439244424,
+              "n": 2304
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0015413690408739066,
+              "rmse": 0.0021402227803505856,
+              "n": 2304,
+              "coverage_2std": 0.9995659722222222,
+              "mean_interval_width": 0.05445972927300897
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 2304
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 2304
+            }
+          }
+        },
+        "straight": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.009116350636552603,
+              "rmse": 0.017194981659848625,
+              "n": 1445,
+              "coverage_2std": 0.986159169550173,
+              "mean_interval_width": 0.03967565904573709
+            },
+            "zero": {
+              "mae": 0.49727865371083324,
+              "rmse": 0.5111918009536592,
+              "n": 1445
+            },
+            "constant_velocity": {
+              "mae": 0.0012348479250570768,
+              "rmse": 0.004354819176591904,
+              "n": 1445
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0056275905455826164,
+              "rmse": 0.00946073407393797,
+              "n": 1445,
+              "coverage_2std": 0.9640138408304498,
+              "mean_interval_width": 0.04356631599387301
+            },
+            "zero": {
+              "mae": 0.014942398193575821,
+              "rmse": 0.036011940347242914,
+              "n": 1445
+            },
+            "constant_velocity": {
+              "mae": 0.01194486015179195,
+              "rmse": 0.028422554961281647,
+              "n": 1445
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.014808336548950413,
+              "rmse": 0.02517114977520129,
+              "n": 1445,
+              "coverage_2std": 0.9688581314878892,
+              "mean_interval_width": 0.09940817159166486
+            },
+            "zero": {
+              "mae": 0.016338131171108713,
+              "rmse": 0.038678224118388047,
+              "n": 1445
+            },
+            "constant_velocity": {
+              "mae": 0.016338131171108713,
+              "rmse": 0.038678224118388047,
+              "n": 1445
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0015266823307161857,
+              "rmse": 0.0021118689016260965,
+              "n": 1445,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.055166067059240834
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 1445
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 1445
+            }
+          }
+        },
+        "curve": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.01093685065797729,
+              "rmse": 0.019309529490124832,
+              "n": 859,
+              "coverage_2std": 0.9545983701979045,
+              "mean_interval_width": 0.04170176300851015
+            },
+            "zero": {
+              "mae": 0.501336313167921,
+              "rmse": 0.5167347482621327,
+              "n": 859
+            },
+            "constant_velocity": {
+              "mae": 0.01088454748476193,
+              "rmse": 0.026359218677786712,
+              "n": 859
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.00463451978432174,
+              "rmse": 0.008236878390157833,
+              "n": 859,
+              "coverage_2std": 0.9685681024447031,
+              "mean_interval_width": 0.04766924139873535
+            },
+            "zero": {
+              "mae": 0.020077364650661407,
+              "rmse": 0.034306676019216845,
+              "n": 859
+            },
+            "constant_velocity": {
+              "mae": 0.015417073291532829,
+              "rmse": 0.02595980798795798,
+              "n": 859
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.018101497798073043,
+              "rmse": 0.025804861204577152,
+              "n": 859,
+              "coverage_2std": 0.9534342258440046,
+              "mean_interval_width": 0.1318584534502791
+            },
+            "zero": {
+              "mae": 0.029645086312241827,
+              "rmse": 0.04205211383447445,
+              "n": 859
+            },
+            "constant_velocity": {
+              "mae": 0.029645086312241827,
+              "rmse": 0.04205211383447445,
+              "n": 859
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0015660748571462075,
+              "rmse": 0.002187090245889628,
+              "n": 859,
+              "coverage_2std": 0.9988358556461001,
+              "mean_interval_width": 0.05327153590734537
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 859
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 859
+            }
+          }
+        },
+        "gap<-2": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.016680695914320684,
+              "rmse": 0.023996527389080168,
+              "n": 1284,
+              "coverage_2std": 0.9758566978193146,
+              "mean_interval_width": 0.06502754411955448
+            },
+            "zero": {
+              "mae": 0.4994037316465216,
+              "rmse": 0.513687595961075,
+              "n": 1284
+            },
+            "constant_velocity": {
+              "mae": 0.0009960351253330958,
+              "rmse": 0.0018982936465025708,
+              "n": 1284
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.006777705781146183,
+              "rmse": 0.009380919934546124,
+              "n": 1284,
+              "coverage_2std": 0.9922118380062306,
+              "mean_interval_width": 0.06768984259870434
+            },
+            "zero": {
+              "mae": 0.004976370853023027,
+              "rmse": 0.007871705038444303,
+              "n": 1284
+            },
+            "constant_velocity": {
+              "mae": 0.005610073715951553,
+              "rmse": 0.009024446031873102,
+              "n": 1284
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.01751694840602281,
+              "rmse": 0.023280444261678787,
+              "n": 1284,
+              "coverage_2std": 0.9844236760124611,
+              "mean_interval_width": 0.13710051516832347
+            },
+            "zero": {
+              "mae": 0.011353262666053712,
+              "rmse": 0.018743851985710356,
+              "n": 1284
+            },
+            "constant_velocity": {
+              "mae": 0.011353262666053712,
+              "rmse": 0.018743851985710356,
+              "n": 1284
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0025505341865032513,
+              "rmse": 0.002777355852218541,
+              "n": 1284,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.08651832049682914
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 1284
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 1284
+            }
+          }
+        },
+        "gap[-2,3)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0010256873195048676,
+              "rmse": 0.002425914376061508,
+              "n": 1003,
+              "coverage_2std": 0.9740777666999003,
+              "mean_interval_width": 0.00910887513408123
+            },
+            "zero": {
+              "mae": 0.4985048978186768,
+              "rmse": 0.5131768349558556,
+              "n": 1003
+            },
+            "constant_velocity": {
+              "mae": 0.009416103002664976,
+              "rmse": 0.024158539104301147,
+              "n": 1003
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0033055032625100033,
+              "rmse": 0.008533891562012931,
+              "n": 1003,
+              "coverage_2std": 0.9312063808574277,
+              "mean_interval_width": 0.016316662939693305
+            },
+            "zero": {
+              "mae": 0.031619808591381894,
+              "rmse": 0.05224042798258693,
+              "n": 1003
+            },
+            "constant_velocity": {
+              "mae": 0.02297579898263777,
+              "rmse": 0.04035774340854647,
+              "n": 1003
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.014151682306803373,
+              "rmse": 0.027954318089585675,
+              "n": 1003,
+              "coverage_2std": 0.9351944167497508,
+              "mean_interval_width": 0.07893340512479687
+            },
+            "zero": {
+              "mae": 0.033936999396570806,
+              "rmse": 0.05653232290062484,
+              "n": 1003
+            },
+            "constant_velocity": {
+              "mae": 0.033936999396570806,
+              "rmse": 0.05653232290062484,
+              "n": 1003
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.000221003979069649,
+              "rmse": 0.0005357390879696947,
+              "n": 1003,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.013770842347837337
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 1003
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 1003
+            }
+          }
+        },
+        "gap>=3": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.007123732327638867,
+              "rmse": 0.011508663211803464,
+              "n": 17,
+              "coverage_2std": 0.8823529411764706,
+              "mean_interval_width": 0.0306807844946404
+            },
+            "zero": {
+              "mae": 0.46945551041951045,
+              "rmse": 0.4858536959973255,
+              "n": 17
+            },
+            "constant_velocity": {
+              "mae": 0.02417183108925341,
+              "rmse": 0.04487316710456639,
+              "n": 17
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.005583931635883719,
+              "rmse": 0.009626468266211578,
+              "n": 17,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.03657847925949603
+            },
+            "zero": {
+              "mae": 0.04317020189397692,
+              "rmse": 0.06331521669137577,
+              "n": 17
+            },
+            "constant_velocity": {
+              "mae": 0.015031049758740766,
+              "rmse": 0.0217171490076813,
+              "n": 17
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.015372577336530472,
+              "rmse": 0.02148018527159849,
+              "n": 17,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.10023250867334654
+            },
+            "zero": {
+              "mae": 0.026901707440843633,
+              "rmse": 0.03770192634349373,
+              "n": 17
+            },
+            "constant_velocity": {
+              "mae": 0.026901707440843633,
+              "rmse": 0.03770192634349373,
+              "n": 17
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.003221257864496922,
+              "rmse": 0.004610219200481741,
+              "n": 17,
+              "coverage_2std": 0.9411764705882353,
+              "mean_interval_width": 0.033737520717834674
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 17
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 17
+            }
+          }
+        },
+        "gap[-2,0)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.00045291398707826796,
+              "rmse": 0.0007003621562912001,
+              "n": 147,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.009363252236342217
+            },
+            "zero": {
+              "mae": 0.5011828536061717,
+              "rmse": 0.5108514967346539,
+              "n": 147
+            },
+            "constant_velocity": {
+              "mae": 0.0013763599609530927,
+              "rmse": 0.002531268463755997,
+              "n": 147
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0024074356565602947,
+              "rmse": 0.0036194898277490477,
+              "n": 147,
+              "coverage_2std": 0.9591836734693877,
+              "mean_interval_width": 0.01716253985959841
+            },
+            "zero": {
+              "mae": 0.009780635550069465,
+              "rmse": 0.015264499574534157,
+              "n": 147
+            },
+            "constant_velocity": {
+              "mae": 0.00993151837506017,
+              "rmse": 0.014827044043131173,
+              "n": 147
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.01065313660076266,
+              "rmse": 0.01716855341418903,
+              "n": 147,
+              "coverage_2std": 0.9659863945578231,
+              "mean_interval_width": 0.08322343028924754
+            },
+            "zero": {
+              "mae": 0.017156724229169706,
+              "rmse": 0.024368209003246648,
+              "n": 147
+            },
+            "constant_velocity": {
+              "mae": 0.017156724229169706,
+              "rmse": 0.024368209003246648,
+              "n": 147
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 5.435791903263768e-05,
+              "rmse": 9.568090927484962e-05,
+              "n": 147,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.018449107015569965
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 147
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 147
+            }
+          }
+        },
+        "gap[0,0.8)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0009687911745809742,
+              "rmse": 0.00243452207586946,
+              "n": 162,
+              "coverage_2std": 0.9876543209876543,
+              "mean_interval_width": 0.010487442453720441
+            },
+            "zero": {
+              "mae": 0.5083358043816869,
+              "rmse": 0.5161103387071236,
+              "n": 162
+            },
+            "constant_velocity": {
+              "mae": 0.005093861322411939,
+              "rmse": 0.013928870417482739,
+              "n": 162
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.006123875929899233,
+              "rmse": 0.014034750868759705,
+              "n": 162,
+              "coverage_2std": 0.7901234567901234,
+              "mean_interval_width": 0.02081539936575264
+            },
+            "zero": {
+              "mae": 0.037043336301431994,
+              "rmse": 0.05557420949786489,
+              "n": 162
+            },
+            "constant_velocity": {
+              "mae": 0.035344994691647036,
+              "rmse": 0.05412071898440994,
+              "n": 162
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.02546665128798104,
+              "rmse": 0.0484039782332728,
+              "n": 162,
+              "coverage_2std": 0.8518518518518519,
+              "mean_interval_width": 0.09447858526180322
+            },
+            "zero": {
+              "mae": 0.05119068084077223,
+              "rmse": 0.07698607431900241,
+              "n": 162
+            },
+            "constant_velocity": {
+              "mae": 0.05119068084077223,
+              "rmse": 0.07698607431900241,
+              "n": 162
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 8.378830852877586e-05,
+              "rmse": 0.00014037509831279672,
+              "n": 162,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.014618112641111371
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 162
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 162
+            }
+          }
+        },
+        "gap[0.8,1.6)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.001024264295324155,
+              "rmse": 0.0024763797436710955,
+              "n": 606,
+              "coverage_2std": 0.9702970297029703,
+              "mean_interval_width": 0.008174311024404898
+            },
+            "zero": {
+              "mae": 0.49238397021324903,
+              "rmse": 0.5096654906055939,
+              "n": 606
+            },
+            "constant_velocity": {
+              "mae": 0.011142515276055861,
+              "rmse": 0.02704485300304385,
+              "n": 606
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.002655095975826013,
+              "rmse": 0.007572453114593319,
+              "n": 606,
+              "coverage_2std": 0.9587458745874587,
+              "mean_interval_width": 0.013844885949750928
+            },
+            "zero": {
+              "mae": 0.035181168500375226,
+              "rmse": 0.05798920417415718,
+              "n": 606
+            },
+            "constant_velocity": {
+              "mae": 0.02225413279786609,
+              "rmse": 0.04032896030996284,
+              "n": 606
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.011121224748879888,
+              "rmse": 0.021318515417420792,
+              "n": 606,
+              "coverage_2std": 0.9570957095709571,
+              "mean_interval_width": 0.06907424683074385
+            },
+            "zero": {
+              "mae": 0.03257600219971625,
+              "rmse": 0.055618668064321565,
+              "n": 606
+            },
+            "constant_velocity": {
+              "mae": 0.03257600219971625,
+              "rmse": 0.055618668064321565,
+              "n": 606
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0002172407272057033,
+              "rmse": 0.0003781581131297903,
+              "n": 606,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.011823778124841401
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 606
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 606
+            }
+          }
+        },
+        "gap[1.6,3)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0020970192285718297,
+              "rmse": 0.0036215658283996126,
+              "n": 88,
+              "coverage_2std": 0.9318181818181818,
+              "mean_interval_width": 0.01258188093692144
+            },
+            "zero": {
+              "mae": 0.5180846224200385,
+              "rmse": 0.5352592152801717,
+              "n": 88
+            },
+            "constant_velocity": {
+              "mae": 0.01891427961241228,
+              "rmse": 0.03531849824148138,
+              "n": 88
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.004096257599874208,
+              "rmse": 0.007119816838305441,
+              "n": 88,
+              "coverage_2std": 0.9545454545454546,
+              "mean_interval_width": 0.02364345439034574
+            },
+            "zero": {
+              "mae": 0.03359211362768704,
+              "rmse": 0.043279847939614334,
+              "n": 88
+            },
+            "constant_velocity": {
+              "mae": 0.02696476776020645,
+              "rmse": 0.040056352293741625,
+              "n": 88
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.02003484735156286,
+              "rmse": 0.0311680166954165,
+              "n": 88,
+              "coverage_2std": 0.8863636363636364,
+              "mean_interval_width": 0.11104359881601096
+            },
+            "zero": {
+              "mae": 0.03957754890726611,
+              "rmse": 0.05675187793899855,
+              "n": 88
+            },
+            "constant_velocity": {
+              "mae": 0.03957754890726611,
+              "rmse": 0.05675187793899855,
+              "n": 88
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.000777895343644799,
+              "rmse": 0.0014949888446666338,
+              "n": 88,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.01780445854634246
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 88
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 88
+            }
+          }
+        },
+        "paper_gap[0,2]": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0010321045571723931,
+              "rmse": 0.0024666411499009613,
+              "n": 803,
+              "coverage_2std": 0.9738480697384807,
+              "mean_interval_width": 0.008813873259456286
+            },
+            "zero": {
+              "mae": 0.4974765918731425,
+              "rmse": 0.5129291469218035,
+              "n": 803
+            },
+            "constant_velocity": {
+              "mae": 0.010287319775017638,
+              "rmse": 0.025524874723200173,
+              "n": 803
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0034572839748849933,
+              "rmse": 0.009266456942388063,
+              "n": 803,
+              "coverage_2std": 0.9227895392278954,
+              "mean_interval_width": 0.015640898483182564
+            },
+            "zero": {
+              "mae": 0.03553239358609981,
+              "rmse": 0.057011762357576205,
+              "n": 803
+            },
+            "constant_velocity": {
+              "mae": 0.025041368956672496,
+              "rmse": 0.04334222502684332,
+              "n": 803
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.0143528532456678,
+              "rmse": 0.02919974640004976,
+              "n": 803,
+              "coverage_2std": 0.9315068493150684,
+              "mean_interval_width": 0.07579734405714945
+            },
+            "zero": {
+              "mae": 0.03651162179039014,
+              "rmse": 0.06039593392503234,
+              "n": 803
+            },
+            "constant_velocity": {
+              "mae": 0.03651162179039014,
+              "rmse": 0.06039593392503234,
+              "n": 803
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0001960452421176583,
+              "rmse": 0.00036036125618143334,
+              "n": 803,
+              "coverage_2std": 1.0,
+              "mean_interval_width": 0.01261240720006489
+            },
+            "zero": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 803
+            },
+            "constant_velocity": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "n": 803
+            }
+          }
+        }
+      }
+    },
+    "old_heldout": {
+      "episodes": [
+        "interaction-006",
+        "interaction-007",
+        "interaction-009",
+        "interaction-010",
+        "interaction-012",
+        "interaction-014",
+        "interaction-015",
+        "interaction-019"
+      ],
+      "groups": {
+        "all": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.001589388682070633,
+              "rmse": 0.0035382629757455724,
+              "n": 1168,
+              "coverage_2std": 0.9306506849315068,
+              "mean_interval_width": 0.00985331299041816
+            },
+            "zero": {
+              "mae": 0.4946498324244412,
+              "rmse": 0.5092537585376242,
+              "n": 1168
+            },
+            "constant_velocity": {
+              "mae": 0.010246723687679935,
+              "rmse": 0.023644441904130693,
+              "n": 1168
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0022453431494977817,
+              "rmse": 0.004208302093083087,
+              "n": 1168,
+              "coverage_2std": 0.9623287671232876,
+              "mean_interval_width": 0.016444784468284634
+            },
+            "zero": {
+              "mae": 0.022389342888123713,
+              "rmse": 0.03565692476076107,
+              "n": 1168
+            },
+            "constant_velocity": {
+              "mae": 0.01525785730290926,
+              "rmse": 0.022554081769689774,
+              "n": 1168
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.011200479023286311,
+              "rmse": 0.017941646297897823,
+              "n": 1168,
+              "coverage_2std": 0.9323630136986302,
+              "mean_interval_width": 0.08481916626754106
+            },
+            "zero": {
+              "mae": 0.02434719499091273,
+              "rmse": 0.034480561760756645,
+              "n": 1168
+            },
+            "constant_velocity": {
+              "mae": 0.02434719499091273,
+              "rmse": 0.034480561760756645,
+              "n": 1168
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0049156838770265335,
+              "rmse": 0.015201300917870317,
+              "n": 1168,
+              "coverage_2std": 0.8921232876712328,
+              "mean_interval_width": 0.013014531551879526
+            },
+            "zero": {
+              "mae": 0.011093039402998613,
+              "rmse": 0.053488840522132645,
+              "n": 1168
+            },
+            "constant_velocity": {
+              "mae": 0.011093039402998613,
+              "rmse": 0.053488840522132645,
+              "n": 1168
+            }
+          }
+        },
+        "straight": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0004902648169639934,
+              "rmse": 0.0012597459278291237,
+              "n": 725,
+              "coverage_2std": 0.9820689655172414,
+              "mean_interval_width": 0.007648967114053773
+            },
+            "zero": {
+              "mae": 0.49981779773536406,
+              "rmse": 0.5138968245245669,
+              "n": 725
+            },
+            "constant_velocity": {
+              "mae": 0.0017757412756174034,
+              "rmse": 0.0036788200996052713,
+              "n": 725
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0018251567474213057,
+              "rmse": 0.003978780193561608,
+              "n": 725,
+              "coverage_2std": 0.9558620689655173,
+              "mean_interval_width": 0.013678014727026072
+            },
+            "zero": {
+              "mae": 0.022174510791587745,
+              "rmse": 0.035609056982800855,
+              "n": 725
+            },
+            "constant_velocity": {
+              "mae": 0.015153971906521587,
+              "rmse": 0.02325378035016146,
+              "n": 725
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.008097612783759684,
+              "rmse": 0.015543904724451569,
+              "n": 725,
+              "coverage_2std": 0.9489655172413793,
+              "mean_interval_width": 0.06757242792496766
+            },
+            "zero": {
+              "mae": 0.021532535758560296,
+              "rmse": 0.032621267925228285,
+              "n": 725
+            },
+            "constant_velocity": {
+              "mae": 0.021532535758560296,
+              "rmse": 0.032621267925228285,
+              "n": 725
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0045831792369359844,
+              "rmse": 0.013967331928309254,
+              "n": 725,
+              "coverage_2std": 0.8924137931034483,
+              "mean_interval_width": 0.012111919806880379
+            },
+            "zero": {
+              "mae": 0.009320752673180721,
+              "rmse": 0.04776820766687669,
+              "n": 725
+            },
+            "constant_velocity": {
+              "mae": 0.009320752673180721,
+              "rmse": 0.04776820766687669,
+              "n": 725
+            }
+          }
+        },
+        "curve": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0033881805606311606,
+              "rmse": 0.005514602460014844,
+              "n": 443,
+              "coverage_2std": 0.8465011286681715,
+              "mean_interval_width": 0.013460876783565296
+            },
+            "zero": {
+              "mae": 0.48619210138512053,
+              "rmse": 0.5015623382572099,
+              "n": 443
+            },
+            "constant_velocity": {
+              "mae": 0.024110069621642315,
+              "rmse": 0.038103154103990976,
+              "n": 443
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.002933007125808042,
+              "rmse": 0.00455906866057717,
+              "n": 443,
+              "coverage_2std": 0.9729119638826185,
+              "mean_interval_width": 0.020972793638515914
+            },
+            "zero": {
+              "mae": 0.02274093040502795,
+              "rmse": 0.03573512533948466,
+              "n": 443
+            },
+            "constant_velocity": {
+              "mae": 0.015427872906478247,
+              "rmse": 0.02135958326108462,
+              "n": 443
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.016278533252759908,
+              "rmse": 0.02129089688500946,
+              "n": 443,
+              "coverage_2std": 0.9051918735891648,
+              "mean_interval_width": 0.1130446409816849
+            },
+            "zero": {
+              "mae": 0.02895357861045113,
+              "rmse": 0.037324131228676206,
+              "n": 443
+            },
+            "constant_velocity": {
+              "mae": 0.02895357861045113,
+              "rmse": 0.037324131228676206,
+              "n": 443
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.005459850613066374,
+              "rmse": 0.01702894243629671,
+              "n": 443,
+              "coverage_2std": 0.891647855530474,
+              "mean_interval_width": 0.014491717816268651
+            },
+            "zero": {
+              "mae": 0.013993508656086583,
+              "rmse": 0.06171746723207014,
+              "n": 443
+            },
+            "constant_velocity": {
+              "mae": 0.013993508656086583,
+              "rmse": 0.06171746723207014,
+              "n": 443
+            }
+          }
+        },
+        "gap<-2": {
+          "front_delta_s": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          }
+        },
+        "gap[-2,3)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0014365888835800968,
+              "rmse": 0.003380835988888731,
+              "n": 744,
+              "coverage_2std": 0.9448924731182796,
+              "mean_interval_width": 0.00970443890391372
+            },
+            "zero": {
+              "mae": 0.47039816750844005,
+              "rmse": 0.48452622516209226,
+              "n": 744
+            },
+            "constant_velocity": {
+              "mae": 0.010878553103035569,
+              "rmse": 0.025333579976095207,
+              "n": 744
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.002247559216894113,
+              "rmse": 0.004057511619208533,
+              "n": 744,
+              "coverage_2std": 0.967741935483871,
+              "mean_interval_width": 0.017487504266126927
+            },
+            "zero": {
+              "mae": 0.023644662906457888,
+              "rmse": 0.035848677143082014,
+              "n": 744
+            },
+            "constant_velocity": {
+              "mae": 0.015916820501553127,
+              "rmse": 0.02264616810287176,
+              "n": 744
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.011039635392142685,
+              "rmse": 0.017795593102610155,
+              "n": 744,
+              "coverage_2std": 0.9435483870967742,
+              "mean_interval_width": 0.08984754985919813
+            },
+            "zero": {
+              "mae": 0.026235178542525772,
+              "rmse": 0.035675918357199486,
+              "n": 744
+            },
+            "constant_velocity": {
+              "mae": 0.026235178542525772,
+              "rmse": 0.035675918357199486,
+              "n": 744
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0006722289309983079,
+              "rmse": 0.0011390836474838278,
+              "n": 744,
+              "coverage_2std": 0.9986559139784946,
+              "mean_interval_width": 0.010114866819472504
+            },
+            "zero": {
+              "mae": 1.2522401720506796e-06,
+              "rmse": 8.06549223290198e-06,
+              "n": 744
+            },
+            "constant_velocity": {
+              "mae": 1.2522401720506796e-06,
+              "rmse": 8.06549223290198e-06,
+              "n": 744
+            }
+          }
+        },
+        "gap>=3": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0018575090831955362,
+              "rmse": 0.0037987676224019392,
+              "n": 424,
+              "coverage_2std": 0.9056603773584906,
+              "mean_interval_width": 0.010114544878058027
+            },
+            "zero": {
+              "mae": 0.5372046406732736,
+              "rmse": 0.5499630241167999,
+              "n": 424
+            },
+            "constant_velocity": {
+              "mae": 0.009138041883376653,
+              "rmse": 0.020344305629588562,
+              "n": 424
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0022414545784061064,
+              "rmse": 0.004460593707309227,
+              "n": 424,
+              "coverage_2std": 0.9528301886792453,
+              "mean_interval_width": 0.014615106332448157
+            },
+            "zero": {
+              "mae": 0.02018661153519771,
+              "rmse": 0.03531793751726112,
+              "n": 424
+            },
+            "constant_velocity": {
+              "mae": 0.014101563388307757,
+              "rmse": 0.022391581043824507,
+              "n": 424
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.011482714074160976,
+              "rmse": 0.018195095049223224,
+              "n": 424,
+              "coverage_2std": 0.9127358490566038,
+              "mean_interval_width": 0.07599577619161453
+            },
+            "zero": {
+              "mae": 0.021034318192799276,
+              "rmse": 0.032276230325907374,
+              "n": 424
+            },
+            "constant_velocity": {
+              "mae": 0.021034318192799276,
+              "rmse": 0.032276230325907374,
+              "n": 424
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.012361746329491156,
+              "rmse": 0.025184955701827383,
+              "n": 424,
+              "coverage_2std": 0.7051886792452831,
+              "mean_interval_width": 0.018102622497423924
+            },
+            "zero": {
+              "mae": 0.030555986688713142,
+              "rmse": 0.0887772470817409,
+              "n": 424
+            },
+            "constant_velocity": {
+              "mae": 0.030555986688713142,
+              "rmse": 0.0887772470817409,
+              "n": 424
+            }
+          }
+        }
+      }
+    },
+    "speed06_test": {
+      "episodes": [
+        "speed06-004",
+        "speed06-005",
+        "speed06-006",
+        "speed06-007",
+        "speed06-008",
+        "speed06-009",
+        "speed06-010",
+        "speed06-011"
+      ],
+      "groups": {
+        "all": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0017475477382703204,
+              "rmse": 0.004139137363525254,
+              "n": 2368,
+              "coverage_2std": 0.9134290540540541,
+              "mean_interval_width": 0.009806282274809178
+            },
+            "zero": {
+              "mae": 0.48860353157185854,
+              "rmse": 0.5045324247413365,
+              "n": 2368
+            },
+            "constant_velocity": {
+              "mae": 0.014846869182088256,
+              "rmse": 0.03405525283141977,
+              "n": 2368
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0025944737890285273,
+              "rmse": 0.0047843528492810755,
+              "n": 2368,
+              "coverage_2std": 0.9383445945945946,
+              "mean_interval_width": 0.015088747653459019
+            },
+            "zero": {
+              "mae": 0.027859433415679945,
+              "rmse": 0.04164488224225275,
+              "n": 2368
+            },
+            "constant_velocity": {
+              "mae": 0.017513706829777632,
+              "rmse": 0.025607944799096217,
+              "n": 2368
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.012938661760188892,
+              "rmse": 0.02072921766410029,
+              "n": 2368,
+              "coverage_2std": 0.9159628378378378,
+              "mean_interval_width": 0.08056361831878349
+            },
+            "zero": {
+              "mae": 0.02840579581949366,
+              "rmse": 0.039472202338583534,
+              "n": 2368
+            },
+            "constant_velocity": {
+              "mae": 0.02840579581949366,
+              "rmse": 0.039472202338583534,
+              "n": 2368
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0028000831122481948,
+              "rmse": 0.0075324305309690635,
+              "n": 2368,
+              "coverage_2std": 0.9087837837837838,
+              "mean_interval_width": 0.013023953689537265
+            },
+            "zero": {
+              "mae": 0.00559902862795226,
+              "rmse": 0.03845992666122903,
+              "n": 2368
+            },
+            "constant_velocity": {
+              "mae": 0.00559902862795226,
+              "rmse": 0.03845992666122903,
+              "n": 2368
+            }
+          }
+        },
+        "straight": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0005204036988301972,
+              "rmse": 0.0016563079092821607,
+              "n": 1507,
+              "coverage_2std": 0.9840743198407432,
+              "mean_interval_width": 0.007758666562414074
+            },
+            "zero": {
+              "mae": 0.4864727765777349,
+              "rmse": 0.5016840809335088,
+              "n": 1507
+            },
+            "constant_velocity": {
+              "mae": 0.0023302040463996265,
+              "rmse": 0.004604019398590372,
+              "n": 1507
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0024109073429422934,
+              "rmse": 0.0048896538429948665,
+              "n": 1507,
+              "coverage_2std": 0.9263437292634373,
+              "mean_interval_width": 0.013131194232676903
+            },
+            "zero": {
+              "mae": 0.029225229288104993,
+              "rmse": 0.04331081507617196,
+              "n": 1507
+            },
+            "constant_velocity": {
+              "mae": 0.017496431497275023,
+              "rmse": 0.025728712664367295,
+              "n": 1507
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.010598113239141138,
+              "rmse": 0.018927245988489955,
+              "n": 1507,
+              "coverage_2std": 0.9223623092236231,
+              "mean_interval_width": 0.06630302190650857
+            },
+            "zero": {
+              "mae": 0.026359409706627937,
+              "rmse": 0.038067304158643935,
+              "n": 1507
+            },
+            "constant_velocity": {
+              "mae": 0.026359409706627937,
+              "rmse": 0.038067304158643935,
+              "n": 1507
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.00301575350526934,
+              "rmse": 0.008756928323151825,
+              "n": 1507,
+              "coverage_2std": 0.9057730590577306,
+              "mean_interval_width": 0.012691359454738683
+            },
+            "zero": {
+              "mae": 0.007377367090193429,
+              "rmse": 0.045631018889361066,
+              "n": 1507
+            },
+            "constant_velocity": {
+              "mae": 0.007377367090193429,
+              "rmse": 0.045631018889361066,
+              "n": 1507
+            }
+          }
+        },
+        "curve": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0038954061208908383,
+              "rmse": 0.006505195233514228,
+              "n": 861,
+              "coverage_2std": 0.7897793263646922,
+              "mean_interval_width": 0.013390204317293989
+            },
+            "zero": {
+              "mae": 0.4923329714976941,
+              "rmse": 0.5094795268410419,
+              "n": 861
+            },
+            "constant_velocity": {
+              "mae": 0.036754667509013655,
+              "rmse": 0.05614780964179852,
+              "n": 861
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0029157683700412507,
+              "rmse": 0.004594240089004091,
+              "n": 861,
+              "coverage_2std": 0.959349593495935,
+              "mean_interval_width": 0.01851503453512992
+            },
+            "zero": {
+              "mae": 0.02546889406638315,
+              "rmse": 0.03855615090213247,
+              "n": 861
+            },
+            "constant_velocity": {
+              "mae": 0.017543943677723547,
+              "rmse": 0.025395183681614433,
+              "n": 861
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.01703530127379977,
+              "rmse": 0.023553681378778262,
+              "n": 861,
+              "coverage_2std": 0.9047619047619048,
+              "mean_interval_width": 0.10552380274770141
+            },
+            "zero": {
+              "mae": 0.03198756570577549,
+              "rmse": 0.04181773347608677,
+              "n": 861
+            },
+            "constant_velocity": {
+              "mae": 0.03198756570577549,
+              "rmse": 0.04181773347608677,
+              "n": 861
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.002422597302395853,
+              "rmse": 0.004671800635974115,
+              "n": 861,
+              "coverage_2std": 0.9140534262485482,
+              "mean_interval_width": 0.013606090172512254
+            },
+            "zero": {
+              "mae": 0.002486419960591701,
+              "rmse": 0.020583949914125436,
+              "n": 861
+            },
+            "constant_velocity": {
+              "mae": 0.002486419960591701,
+              "rmse": 0.020583949914125436,
+              "n": 861
+            }
+          }
+        },
+        "gap<-2": {
+          "front_delta_s": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "n": 0
+            },
+            "zero": {
+              "n": 0
+            },
+            "constant_velocity": {
+              "n": 0
+            }
+          }
+        },
+        "gap[-2,3)": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.001641389195519011,
+              "rmse": 0.004056213464064541,
+              "n": 1721,
+              "coverage_2std": 0.9221382916908774,
+              "mean_interval_width": 0.00956306402946035
+            },
+            "zero": {
+              "mae": 0.47835151883753,
+              "rmse": 0.4958116806435248,
+              "n": 1721
+            },
+            "constant_velocity": {
+              "mae": 0.013992882637755838,
+              "rmse": 0.032820763434183234,
+              "n": 1721
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0026051098053648646,
+              "rmse": 0.004913102644067509,
+              "n": 1721,
+              "coverage_2std": 0.936664729808251,
+              "mean_interval_width": 0.01529926559836732
+            },
+            "zero": {
+              "mae": 0.027275893448734493,
+              "rmse": 0.04044552248755379,
+              "n": 1721
+            },
+            "constant_velocity": {
+              "mae": 0.017439912703644537,
+              "rmse": 0.025479393483162614,
+              "n": 1721
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.013236546746310038,
+              "rmse": 0.02109862061155836,
+              "n": 1721,
+              "coverage_2std": 0.9105171411969785,
+              "mean_interval_width": 0.08163028014835003
+            },
+            "zero": {
+              "mae": 0.02850198108199056,
+              "rmse": 0.039251328570588655,
+              "n": 1721
+            },
+            "constant_velocity": {
+              "mae": 0.02850198108199056,
+              "rmse": 0.039251328570588655,
+              "n": 1721
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.0012346515004543366,
+              "rmse": 0.002341342723262531,
+              "n": 1721,
+              "coverage_2std": 0.9755955839628123,
+              "mean_interval_width": 0.012021865969651291
+            },
+            "zero": {
+              "mae": 1.5453391929676968e-05,
+              "rmse": 0.00017404133846993968,
+              "n": 1721
+            },
+            "constant_velocity": {
+              "mae": 1.5453391929676968e-05,
+              "rmse": 0.00017404133846993968,
+              "n": 1721
+            }
+          }
+        },
+        "gap>=3": {
+          "front_delta_s": {
+            "gp": {
+              "mae": 0.0020299261804264325,
+              "rmse": 0.004352027998367025,
+              "n": 647,
+              "coverage_2std": 0.8902627511591963,
+              "mean_interval_width": 0.010453235289098719
+            },
+            "zero": {
+              "mae": 0.5158735685359691,
+              "rmse": 0.5270273802397001,
+              "n": 647
+            },
+            "constant_velocity": {
+              "mae": 0.017118446991664905,
+              "rmse": 0.03713975313865455,
+              "n": 647
+            }
+          },
+          "front_delta_d": {
+            "gp": {
+              "mae": 0.0025661823143533547,
+              "rmse": 0.004423679464516263,
+              "n": 647,
+              "coverage_2std": 0.9428129829984544,
+              "mean_interval_width": 0.014528776427512819
+            },
+            "zero": {
+              "mae": 0.029411631689425108,
+              "rmse": 0.044678696726064865,
+              "n": 647
+            },
+            "constant_velocity": {
+              "mae": 0.017709996924174944,
+              "rmse": 0.025946787284054543,
+              "n": 647
+            }
+          },
+          "front_delta_heading_error": {
+            "gp": {
+              "mae": 0.012146296905297874,
+              "rmse": 0.019712950399528972,
+              "n": 647,
+              "coverage_2std": 0.9304482225656878,
+              "mean_interval_width": 0.07772633082468151
+            },
+            "zero": {
+              "mae": 0.028149945994521242,
+              "rmse": 0.04005379134715962,
+              "n": 647
+            },
+            "constant_velocity": {
+              "mae": 0.028149945994521242,
+              "rmse": 0.04005379134715962,
+              "n": 647
+            }
+          },
+          "front_delta_speed": {
+            "gp": {
+              "mae": 0.006964082809152722,
+              "rmse": 0.013895174882610316,
+              "n": 647,
+              "coverage_2std": 0.7310664605873262,
+              "mean_interval_width": 0.015689476047997485
+            },
+            "zero": {
+              "mae": 0.020451166156846955,
+              "rmse": 0.07357731385307997,
+              "n": 647
+            },
+            "constant_velocity": {
+              "mae": 0.020451166156846955,
+              "rmse": 0.07357731385307997,
+              "n": 647
+            }
+          }
+        }
+      }
+    }
+  }
+}

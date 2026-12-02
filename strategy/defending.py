@@ -13,7 +13,9 @@ from core.validation import require_finite_values, require_nonnegative, require_
 from core.vehicle_state import VehicleState
 from strategy.bicycle_prediction import BicyclePredictionConfig, predict_bicycle_trajectory
 from strategy.collision_check import PredictedCollision, states_at_times
-from strategy.common import check_other_ids, check_track_and_time, decision_due, lateral_targets
+from strategy.common import (
+    check_other_ids, check_target_count, check_track_and_time, decision_due, lateral_targets,
+)
 from strategy.defense_conditions import RearPrediction, has_predicted_collision, predict_rear
 from strategy.observations import VehicleObservation
 from strategy.offset_path import LateralManeuver, start_or_continue_maneuver
@@ -42,6 +44,8 @@ class DefenseConfig:
     transition_length: float = 3.0
     decision_period: float = 0.2
     candidate_offsets: tuple[float, ...] = (-0.6, -0.3, 0.0, 0.3, 0.6)
+    # 設定後忽略 candidate_offsets，改依當下路寬在可到達範圍內等距取這麼多個目標（含兩端）。
+    lateral_target_count: int | None = None
     prediction_horizon: float = 1.5
     prediction_step: float = 0.1
     path_sample_spacing: float = 0.2
@@ -67,6 +71,7 @@ class DefenseConfig:
             "prediction_step", "collision_horizon", "path_sample_spacing",
         )
         require_finite_values(self, "candidate_offsets")
+        check_target_count(self.lateral_target_count)
         if not isinstance(self.collision_check_enabled, bool):
             raise ValueError("collision_check_enabled must be a bool")
 
@@ -188,6 +193,7 @@ class CostBasedDefenseStrategy:
         # 中心線固定列入候選；不加入對方位置或臨時目標。
         targets = lateral_targets(
             self.config.candidate_offsets, track, defender.geometry, self.config.safety_margin,
+            self.config.lateral_target_count,
         )
         self.last_candidates = tuple(
             self._evaluate_candidate(defender, track, target, ego_d)

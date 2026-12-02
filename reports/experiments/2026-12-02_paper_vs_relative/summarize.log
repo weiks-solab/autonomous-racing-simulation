@@ -1,0 +1,114 @@
+{
+  "episodes": 20,
+  "meta": {
+    "paper": {
+      "seconds": 21.0,
+      "paper_model": "models/compact/paper_gp_matern_v1.npz",
+      "blas_threads": "1"
+    },
+    "relative": {
+      "seconds": 21.0,
+      "paper_model": "models/compact/paper_gp_matern_v1.npz",
+      "blas_threads": "1"
+    },
+    "relative_switch": {
+      "seconds": 21.0,
+      "paper_model": "models/compact/paper_gp_matern_v1.npz",
+      "blas_threads": "1"
+    }
+  },
+  "paper": {
+    "episodes_with_lead": 14,
+    "episodes_ahead_at_end": 14,
+    "first_lead_s_median": 7.98,
+    "final_gap_m_median": -13.07,
+    "collision_steps_total": 1829,
+    "episodes_with_collision": 20,
+    "target_switches_mean": 44.8,
+    "no_feasible_total": 14,
+    "gp_used_share": 0.6091428571428571,
+    "wall_seconds_mean": 118.31499999999998
+  },
+  "relative": {
+    "episodes_with_lead": 19,
+    "episodes_ahead_at_end": 19,
+    "first_lead_s_median": 7.3,
+    "final_gap_m_median": -16.1665,
+    "collision_steps_total": 348,
+    "episodes_with_collision": 11,
+    "target_switches_mean": 16.4,
+    "no_feasible_total": 46,
+    "gp_used_share": 0.0,
+    "wall_seconds_mean": 30.829999999999995
+  },
+  "relative_switch": {
+    "episodes_with_lead": 20,
+    "episodes_ahead_at_end": 20,
+    "first_lead_s_median": 8.73,
+    "final_gap_m_median": -14.0075,
+    "collision_steps_total": 424,
+    "episodes_with_collision": 14,
+    "target_switches_mean": 8.55,
+    "no_feasible_total": 36,
+    "gp_used_share": 0.0,
+    "wall_seconds_mean": 30.395000000000003
+  },
+  "paper_vs_relative": {
+    "both_led": 14,
+    "paper_earlier": 7,
+    "lead_time_diff_median_s": 0.27,
+    "only_paper_led": 0,
+    "only_other_led": 5,
+    "collision_steps_diff_per_episode": [
+      123,
+      9,
+      13,
+      -28,
+      -23,
+      271,
+      433,
+      31,
+      188,
+      -27,
+      -46,
+      136,
+      50,
+      125,
+      -12,
+      12,
+      95,
+      90,
+      16,
+      25
+    ]
+  },
+  "paper_vs_relative_switch": {
+    "both_led": 14,
+    "paper_earlier": 8,
+    "lead_time_diff_median_s": -0.40000000000000036,
+    "only_paper_led": 0,
+    "only_other_led": 6,
+    "collision_steps_diff_per_episode": [
+      123,
+      9,
+      13,
+      -22,
+      -25,
+      243,
+      433,
+      31,
+      188,
+      38,
+      -5,
+      152,
+      2,
+      97,
+      -57,
+      1,
+      90,
+      89,
+      -13,
+      18
+    ]
+  }
+}

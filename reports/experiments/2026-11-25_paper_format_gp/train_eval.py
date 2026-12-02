@@ -52,6 +52,9 @@ STRAIGHT_CURVATURE = 0.02                             # |曲率| 小於此值視
 SAMPLING = SamplingConfig(0.02, 5, 5)                 # 每 0.1 s 取樣，答案為 0.1 s 後
 PAIR = VehiclePair("rear", "front")
 COLUMN = {name: index for index, name in enumerate(PAPER_FEATURES)}
+TRAINING_CONFIG = TrainingConfig(optimizer_restarts=0, seed=SEED)
+KERNEL_SETUP = "StandardScaler + Constant x ARD RBF + White, normalize_y, no optimizer restart (same as v2)"
+PLOT_TITLE = "Front vehicle one-step (0.1 s) prediction on held-out episodes, 14 inputs"
 
 
 def sha256(path: Path) -> str:
@@ -140,10 +143,11 @@ def select_training(data: dict, old_split: dict, speed_splits: dict, close_train
     return X, Y, {"close_samples": int(len(near_index)), "pool_samples": int(fill), "fit_count": int(len(Y))}
 
 
-def fit_models(X: np.ndarray, Y: np.ndarray, selection: dict, training: dict) -> dict:
+def fit_models(X: np.ndarray, Y: np.ndarray, selection: dict, training: dict,
+               model_dir: Path = MODEL_DIR, config: TrainingConfig = TRAINING_CONFIG) -> dict:
     pipelines, fits = {}, {}
     for column, target in enumerate(PAPER_TARGETS):
-        model = create_model(X.shape[1], TrainingConfig(optimizer_restarts=0, seed=SEED))
+        model = create_model(X.shape[1], config)
         print(f"fit {target}: {len(Y)} samples x {X.shape[1]} features", flush=True)
         started = time.perf_counter()
         with warnings.catch_warnings(record=True) as caught:
@@ -162,16 +166,17 @@ def fit_models(X: np.ndarray, Y: np.ndarray, selection: dict, training: dict) ->
               "model_kind": "paper_format_one_step",
               "versions": {"python": platform.python_version(), "numpy": np.__version__, "sklearn": sklearn.__version__},
               "training": training, **selection, "fits": fits}
-    MODEL_DIR.mkdir(parents=True, exist_ok=False)
-    with (MODEL_DIR / "model.pkl").open("wb") as stream:
+    model_dir.mkdir(parents=True, exist_ok=False)
+    with (model_dir / "model.pkl").open("wb") as stream:
         pickle.dump(bundle, stream)
     return bundle
 
 
-def load_or_fit(X: np.ndarray, Y: np.ndarray, selection: dict, training: dict) -> dict:
-    path = MODEL_DIR / "model.pkl"
+def load_or_fit(X: np.ndarray, Y: np.ndarray, selection: dict, training: dict,
+                model_dir: Path = MODEL_DIR, config: TrainingConfig = TRAINING_CONFIG) -> dict:
+    path = model_dir / "model.pkl"
     if not path.is_file():
-        return fit_models(X, Y, selection, training)
+        return fit_models(X, Y, selection, training, model_dir, config)
     with path.open("rb") as stream:
         bundle = pickle.load(stream)   # 只載入本腳本產生的模型
     if bundle["fit_count"] != selection["fit_count"] or bundle["training"] != training:
@@ -270,7 +275,7 @@ def print_tables(summary: dict) -> None:
                       f"{gp['coverage_2std']:.1%} | {gp['mean_interval_width']:.5f} |")
 
 
-def plot(rows: list[dict]) -> None:
+def plot(rows: list[dict], out_dir: Path = HERE, title: str = PLOT_TITLE) -> None:
     from matplotlib.figure import Figure
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     surface, ink, muted, grid = "#fcfcfb", "#0b0b0b", "#898781", "#e1e0d9"
@@ -302,12 +307,12 @@ def plot(rows: list[dict]) -> None:
         axis.set_title(labels[target], color=ink, fontsize=10)
     figure.legend(*figure.axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3,
                   frameon=False, labelcolor=ink, markerscale=2)
-    figure.suptitle("Front vehicle one-step (0.1 s) prediction on held-out episodes, 14 inputs",
-                    color=ink, fontsize=11)
-    figure.savefig(HERE / "evaluation.png", dpi=130, facecolor=surface)
+    figure.suptitle(title, color=ink, fontsize=11)
+    figure.savefig(out_dir / "evaluation.png", dpi=130, facecolor=surface)
 
 
-def main() -> None:
+def main(model_dir: Path = MODEL_DIR, out_dir: Path = HERE, config: TrainingConfig = TRAINING_CONFIG,
+         kernel_setup: str = KERNEL_SETUP, title: str = PLOT_TITLE) -> None:
     data = {name: load_source(path) for name, path in SOURCES.items()}
     check_sources(data)
     for name, item in data.items():
@@ -322,17 +327,19 @@ def main() -> None:
     training = {"old_train": old_split["train"], "speed06_train": speed_splits["new_train"],
                 "close_train": close_train, "gap_range": list(GAP_RANGE), "cap_close": CAP_CLOSE,
                 "cap_total": CAP_TOTAL, "seed": SEED}
+    if config.kernel != "rbf":   # RBF 不加鍵，既有模型的核對不變
+        training.update({"kernel": config.kernel, "matern_nu": config.matern_nu})
     X, Y, selection = select_training(data, old_split, speed_splits, close_train)
     print(f"fit set: {selection['close_samples']} close-range + {selection['pool_samples']} probe = "
           f"{selection['fit_count']} samples", flush=True)
-    bundle = load_or_fit(X, Y, selection, training)
+    bundle = load_or_fit(X, Y, selection, training, model_dir, config)
     sets = {"close_test": ("close", close_test),
             "old_heldout": ("old", old_split["validation"] + old_split["test"]),
             "speed06_test": ("speed06", speed_splits["new_test"])}
     summary, per_episode, rows = evaluate(bundle, data, sets)
     report = {
-        "model": str(MODEL_DIR.relative_to(PROJECT_ROOT) / "model.pkl"),
-        "model_sha256": sha256(MODEL_DIR / "model.pkl"),
+        "model": str(model_dir.relative_to(PROJECT_ROOT) / "model.pkl"),
+        "model_sha256": sha256(model_dir / "model.pkl"),
         "base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=PROJECT_ROOT, text=True).strip(),
         "worktree": "含未提交修改",
         "features": list(PAPER_FEATURES), "feature_units": list(PAPER_FEATURE_UNITS),
@@ -340,7 +347,7 @@ def main() -> None:
         "label_horizon_seconds": SAMPLING.label_horizon_seconds,
         "sample_interval_seconds": SAMPLING.sample_stride_steps * SAMPLING.time_step,
         "history_segment_seconds": HISTORY_SEGMENT_SECONDS, "curvature_lookahead_m": CURVATURE_LOOKAHEAD,
-        "kernel_setup": "StandardScaler + Constant x ARD RBF + White, normalize_y, no optimizer restart (same as v2)",
+        "kernel_setup": kernel_setup,
         "baselines": {"zero": "all four deltas 0",
                       "constant_velocity": "ds=front_speed*0.1, dd=front_dd_late*0.1/0.2, dheading=0, dv=0"},
         "sources": {name: {"path": str(SOURCES[name].relative_to(PROJECT_ROOT)), "raw_states_sha256": item["raw_sha256"],
@@ -351,12 +358,12 @@ def main() -> None:
         "versions": bundle["versions"], "predict_timing": timing(bundle, X),
         "test_sets": summary,
     }
-    (HERE / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_csv(HERE / "per_episode.csv", per_episode)
-    write_csv(MODEL_DIR / "predictions.csv", rows)
+    (out_dir / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_csv(out_dir / "per_episode.csv", per_episode)
+    write_csv(model_dir / "predictions.csv", rows)
     print_tables(summary)
     print("\npredict timing:", report["predict_timing"])
-    plot(rows)
+    plot(rows, out_dir, title)
 
 
 if __name__ == "__main__":

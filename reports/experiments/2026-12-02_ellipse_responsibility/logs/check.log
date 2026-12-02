@@ -1,0 +1,26 @@
+{
+  "compared": [
+    "relative_gap",
+    "collision_steps",
+    "decisions"
+  ],
+  "identical": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "decisions": true
+  },
+  "decisions": 350,
+  "steps": 1051,
+  "new_settings": {
+    "paper_model": null,
+    "attacker_r_col": 0.5,
+    "defender_r_col": 0.5,
+    "switch_weight": 0.0,
+    "attacker_shape": "circle",
+    "defender_shape": "circle",
+    "ellipse_axes": [
+      0.6,
+      0.45
+    ]
+  }
+}

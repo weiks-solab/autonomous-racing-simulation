@@ -1,0 +1,1 @@
+main relative_circle: {"first_lead_s": 14.54, "final_gap_m": -5.114, "ahead_at_end": true, "collision_steps": 127, "target_switches": 20, "decisions": 350, "no_feasible": 7, "gp_used": 0, "wall_seconds": 86.0}

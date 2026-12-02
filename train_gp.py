@@ -20,7 +20,7 @@ from numpy.typing import NDArray
 import sklearn
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel
+from sklearn.gaussian_process.kernels import ConstantKernel, Matern, RBF, WhiteKernel
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -28,6 +28,10 @@ from sklearn.preprocessing import StandardScaler
 from training_data import FieldSpec, TrainingDataset, load_dataset
 from training_data.io import PROJECT_ROOT, project_path
 from training_data.schema import require_integer
+
+
+KERNELS = ("rbf", "matern")
+MATERN_NU = (0.5, 1.5, 2.5)          # 有閉式解的 Matérn 平滑度，計算量與 RBF 相近。
 
 
 # ===== 常用設定：命令列可選資料、答案、測試比例及 seed =====
@@ -39,6 +43,8 @@ class TrainingConfig:
     length_scale: float = 1.0        # 標準化後，每個輸入的相似程度初始尺度。
     noise_level: float = 0.02        # 標準化答案的雜訊變異數初始值。
     optimizer_restarts: int = 2      # 額外嘗試幾組參數初始值。
+    kernel: str = "rbf"              # 相似度函數："rbf" 或 "matern"。
+    matern_nu: float = 1.5           # Matérn 平滑度，只用於 kernel="matern"；論文用 1.5。
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.test_fraction) or not 0.0 < self.test_fraction < 1.0:
@@ -51,6 +57,10 @@ class TrainingConfig:
             raise ValueError("length_scale 必須介於 0.05 與 20 之間。")
         if not math.isfinite(self.noise_level) or not 1e-6 <= self.noise_level <= 1.0:
             raise ValueError("noise_level 必須介於 1e-6 與 1 之間。")
+        if self.kernel not in KERNELS:
+            raise ValueError(f"kernel 必須是 {KERNELS} 其中之一。")
+        if self.matern_nu not in MATERN_NU:
+            raise ValueError(f"matern_nu 必須是 {MATERN_NU} 其中之一。")
 
 
 @dataclass(frozen=True)
@@ -103,11 +113,14 @@ def split_episodes(
 
 
 def create_model(feature_count: int, config: TrainingConfig) -> Pipeline:
-    """各欄先標準化，再分別學習其 RBF 尺度。"""
+    """各欄先標準化，再分別學習其 RBF 或 Matérn 尺度。"""
     require_integer("feature_count", feature_count, 1)
+    scales, bounds = np.full(feature_count, config.length_scale), (0.05, 20.0)
+    similarity = (Matern(scales, bounds, nu=config.matern_nu) if config.kernel == "matern"
+                  else RBF(scales, bounds))
     kernel = (
         ConstantKernel(1.0, (0.01, 100.0))
-        * RBF(np.full(feature_count, config.length_scale), (0.05, 20.0))
+        * similarity
         + WhiteKernel(config.noise_level, (1e-6, 1.0))
     )
     gp = GaussianProcessRegressor(

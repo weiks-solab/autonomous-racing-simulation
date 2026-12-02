@@ -387,7 +387,7 @@ python3 train_gp.py --data data/training/生成的資料夾名稱
 | `PROGRESS_CONFIG` | `progress` 的候選目標、橫移長度、決策週期與自車預測時長 |
 | `RELATIVE_OVERTAKING_CONFIG` | `relative_overtake` 的候選目標、對象偵測距離、預測參數與速度候選開關 |
 | `DEFENSE_CONFIG` | 所有防守車使用的成本、觸發條件與路徑參數 |
-| `RESPONSIBILITY_ENABLED` / `RESPONSIBILITY_CONFIG` | 避撞責任約束開關與 r_col、a、b；`defend` 與 `relative_overtake` 共用，見「避撞責任約束」 |
+| `RESPONSIBILITY_ENABLED` / `RESPONSIBILITY_CONFIG` | 避撞責任約束開關與 r_col、a、b、形狀（圓或橢圓）；`defend` 與 `relative_overtake` 共用，見「避撞責任約束」 |
 | `OFFSET_PATH_CONFIG` | 臨時路徑的取樣間距與長度；短於被指派策略的 `transition_length` 時，執行時自動延長 |
 | `DISPLAY_OPTIONS` | 畫面要顯示哪些元素 |
 
@@ -419,6 +419,13 @@ python3 train_gp.py --data data/training/生成的資料夾名稱
 `|d| <= track.width / 2 - vehicle.width / 2 - safety_margin`，超出範圍的候選
 會在評分前排除。賽道窄到無法容納車寬與邊界留距時，會回報設定錯誤。
 
+也可以只給個數：`main.py` ④ 開頭的 `LATERAL_TARGET_COUNT`。
+- 對應 `RelativeOvertakingConfig`、`DefenseConfig` 的 `lateral_target_count`。
+- 設定後忽略 `candidate_offsets`，依當下路寬在上述可用範圍內含兩端等距取 N 個目標。
+- 例如路寬 1.5、留距 0 時上限 0.6 m，N=7 即 0、±0.2、±0.4、±0.6。
+- 中心線一定列入，所以偶數 N 共 N+1 個。
+- relative_overtake、paper_rollout_overtake、defend 共用；interaction／rollout 仍用訓練過的固定目標；設 None 即回到 `candidate_offsets`。
+
 參數區⑥的 `DISPLAY_OPTIONS` 可以切換軌跡、車身、控制目標、
 策略狀態、臨時路徑與候選快照的顯示。
 
@@ -441,6 +448,18 @@ TRACK_NAME = "rounded_rectangle"  # 四段直道＋四個 90 度圓弧
 兩種地圖共用 `TRACK_WIDTH` 與 `TRACK_POINT_COUNT`，預設 500 點。
 圓角矩形沿幾何弧長等距取樣，直道與圓弧的切線方向連續；原本橢圓仍沿參數角取樣。
 `oval` 尺寸由 `TRACK_SEMI_MAJOR_AXIS` 與 `TRACK_SEMI_MINOR_AXIS` 決定。
+
+`kmdkl` 取自 Lee et al.（RA-L 2024）公開程式 `racepkg/path_generator.py` 的賽道形狀：
+- 由四段直線與四個半徑 1 的圓弧組成，其中一個是右彎，在賽道中間形成一道窄縫。
+- 原始尺寸路寬 1.7、一圈約 18.0。
+- 整體依 `TRACK_KMDKL_SCALE` 放大，預設 3 倍：彎道半徑 3 m、一圈約 54.1 m，路寬用 `TRACK_WIDTH`。
+- 路寬必須小於兩條平行直線的中心距（2 × 倍數），保留中間的牆。
+  - 倍數 1 時，路寬要低於 2.0，例如論文的 1.7。
+  - 倍數 3、路寬 2.0 時，中間的島約 4 m 寬，比論文圖粗。
+- 取樣同樣用 `TRACK_POINT_COUNT`（500 點，間距約 0.108 m，與圓角矩形相近），所以投影與候選推演的計算量相當。
+- 右彎的曲率不在 GP 訓練資料的範圍內（訓練只用圓角矩形，都是左彎），paper_rollout_overtake 在該處會退回定速預測。
+- 預設賽道不變，用 `python main.py --track kmdkl` 或改 `TRACK_NAME` 切換。
+
 賽道建立邏輯在 `core/track_factory.py`，未來新增形狀可統一從 `create_track()` 接入。
 
 模擬與 `generate_training_data.py` 共用 `create_demo_track()`，切圖會同時套用至兩者；
@@ -912,6 +931,22 @@ RESPONSIBILITY_CONFIG = ResponsibilityConfig(collision_radius=0.6, slope=40.0, o
 - 自車完全在前（已脫離重疊）：自車不負責，只計 `leader_penalty_weight` 懲罰（main 為 0，即不限制）。
 - 負責時要求預測中心距離 ≥ r_col，違反就剔除，不套 ℓ，所以 `slope`、`offset` 在此模式不使用。
 - 預測中才會發生的並排不會讓前車提前負責。量測見[實驗紀錄](reports/experiments/2026-11-23_overlap_responsibility/README.md)。
+
+`ResponsibilityConfig(shape="ellipse")`（main 目前使用）把圓換成對方車身座標下的橢圓，責任分配規則不變：
+
+```text
+g = b²·[(Δt/a)² + (Δn/b)²] − b² − ℓ(Δs)     a=ellipse_longitudinal、b=ellipse_lateral
+```
+
+- Δt、Δn 是兩車碰撞框中心差在對方車頭方向與其法向的分量。
+- main 設 a=0.6、b=0.45：
+  - 0.6×0.4 m 的兩框在同一條線上，中心距 0.6 m 才相碰；並排時是 0.4 m。
+  - 圓 r=0.5 的並排要求多出 0.1 m，同一條線上反而少 0.1 m；橢圓並排時只多留 5 cm。
+  - 斜向角落仍會漏判少量重疊。
+- 對方帶有不確定性橢圓時（paper_rollout_overtake 的 k>0），半軸改為 a＋kσ_s、b＋kσ_d，軸向沿賽道切線。
+- leader 懲罰仍用 r_col 的圓。
+- 類別預設 `shape="circle"`，維持原行為。
+- 形狀與計算量比較見[實驗紀錄](reports/experiments/2026-12-02_ellipse_responsibility/README.md)。
 
 候選圖中被剔除的候選顯示 `responsibility violation with <車輛> @ <秒>`。
 量測與限制見 [實驗紀錄](reports/experiments/2026-11-23_collision_responsibility/README.md)。

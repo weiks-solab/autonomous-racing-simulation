@@ -68,7 +68,7 @@ SIMULATION_SECONDS = 21.0
 DEFENSE_ENABLED = True  # False 時所有 defend 改為跟隨中心線；命令列 --no-defense 效果相同。
 
 # 只改 TRACK_NAME 即可換圖；下載圖沿用原本的多車與策略設定。
-TRACK_NAME = "rounded_rectangle"  # "rounded_rectangle"、"oval" 或 "Oschersleben" 等下載圖名。
+TRACK_NAME = "kmdkl"  # "rounded_rectangle"、"oval"、"kmdkl" 或 "Oschersleben" 等下載圖名。
 TRACK_MAP_ROOT = "external/f1tenth_racetracks"
 TRACK_SAMPLE_SPACING = 0.4  # 外部圖以公尺間距取樣；內建圖仍使用 TRACK_POINT_COUNT。
 TRACK_RECTANGLE_LENGTH = 20.0    # 中心線左右跨度，不含路寬
@@ -77,12 +77,15 @@ TRACK_CORNER_RADIUS = 3.0        # 四個 90 度彎的中心線半徑
 TRACK_SEMI_MAJOR_AXIS = 10.0     # oval 專用
 TRACK_SEMI_MINOR_AXIS = 5.0      # oval 專用
 TRACK_POINT_COUNT = 500
-TRACK_WIDTH = 2.0
+# kmdkl：Lee et al. RA-L 2024（KMDKL）程式中的賽道形狀（中間有一道右彎形成的窄縫），整體放大此倍數；
+# 3.0 時彎道半徑 3 m（同圓角矩形）、一圈約 54 m，路寬用 TRACK_WIDTH。右彎曲率不在 GP 訓練範圍內。
+TRACK_KMDKL_SCALE = 3.0
+TRACK_WIDTH = 1.5
 
 # 每台車的 ID、起始 s 與巡航目標速度。可增加其他車；負 s 會繞回封閉賽道。
 VEHICLE_SPECS = (
-    VehicleSpec("vehicle-1", start_s=0.0, target_speed=7.0),
-    VehicleSpec("vehicle-2", start_s=4.0, target_speed=6.0),
+    VehicleSpec("vehicle-1", start_s=0.0, target_speed=3.5),
+    VehicleSpec("vehicle-2", start_s=4.0, target_speed=3.0),
  ##   VehicleSpec("vehicle-3", start_s=4.0, target_speed=9.0),
 )
 
@@ -128,7 +131,7 @@ OFFSET_PATH_CONFIG = OffsetPathConfig(sample_spacing=0.2, path_length=4.0)
 # False：恢復原本設定（進攻車矩形重疊剔除、防守車依 collision_check_enabled）。
 RESPONSIBILITY_ENABLED = True
 RESPONSIBILITY_CONFIG = ResponsibilityConfig(
-    collision_radius=0.6,  # r_col：兩車車身中心最小距離 m；=碰撞框長，尚未調參
+    collision_radius=0.5,  # r_col：shape="circle" 時兩車碰撞框中心的最小距離 m；leader 懲罰也用此值
     slope=40.0,            # a：1/m；前車領先超過 b/a≈0.11 m 即免責，只在完全並排時負責（論文為 5）
     offset=4.5,            # b：沿用論文；後車額外留距約 1/(1+e^b)≈0.011 m²
     # leader_soft=True：決策當下在前的車不剔除，改以 leader_penalty_weight×mean(max(0,r−‖Δc‖)²) 加入成本；
@@ -137,17 +140,27 @@ RESPONSIBILITY_CONFIG = ResponsibilityConfig(
     # overlap_rule=True：依決策當下狀態，縱向重疊中（|Δs|<碰撞框長）兩車都負責，
     # 脫離重疊後只剩後車負責；負責者要保持 ‖Δc‖≥r_col，不負責者只計 leader 懲罰。此模式不使用 slope、offset。
     overlap_rule=True,
+    # 避撞範圍形狀："circle" 用 r_col 的圓；"ellipse" 用對方車身座標下的橢圓（縱向沿對方車頭）。
+    # 碰撞框 0.6×0.4 m 的兩車，同一條線上中心距 0.6 m、並排 0.4 m 才相碰；橢圓並排時多留 5 cm。
+    shape="ellipse",
+    ellipse_longitudinal=0.6,  # 縱向半軸 m（=碰撞框長）
+    ellipse_lateral=0.45,      # 橫向半軸 m（=碰撞框寬＋0.05）
 )
 _RESPONSIBILITY = RESPONSIBILITY_CONFIG if RESPONSIBILITY_ENABLED else None
 
 # ===== ④ 各策略參數：每種策略一組，指派到多台車時共用同一組參數 =====
+# 橫向目標個數（relative_overtake、paper_rollout_overtake、defend 共用）：依當下路寬，
+# 在 ±(路寬/2 − 半車寬 − safety_margin) 之間含兩端等距分配；偶數時中心線另外列入，共 N+1 個。
+# 路寬 1.5、留距 0 時上限 0.6 m，7 個即 0、±0.2、±0.4、±0.6。None 改用各設定的 candidate_offsets。
+LATERAL_TARGET_COUNT = 7
 RELATIVE_OVERTAKING_CONFIG = RelativeOvertakingConfig(
-    candidate_offsets=(-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6),
+    candidate_offsets=(-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6),  # LATERAL_TARGET_COUNT 為 None 時才使用
+    lateral_target_count=LATERAL_TARGET_COUNT,
     detection_range=6.0,  # 新前車的選取範圍；超車後仍保留原比較對象。
     transition_length=3.0,
     decision_period=0.05,
     prediction_horizon=1.0,
-    safety_margin=0.1,
+    safety_margin=0.0,
     # 啟用速度候選時，每條橫向路徑都搭配巡航與下列低速，一起比較成本。
     speed_candidates_enabled=True,
     speed_candidate_delta=1.0,       # 第二個速度要求為 max(前車速度 - 此差值, 0)，m/s。
@@ -167,13 +180,14 @@ DEFENSE_CONFIG = DefenseConfig(
     return_tolerance=0.08,         # 接回共同中心線的橫向容許誤差
     transition_length=2.0,         # 越長，橫移越緩慢
     decision_period=0.05,          # 每隔多久比較一次候選路徑
-    candidate_offsets=(-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6),  # 固定候選；超出可用路寬就排除
+    candidate_offsets=(-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6),  # 固定候選；LATERAL_TARGET_COUNT 為 None 時才使用
+    lateral_target_count=LATERAL_TARGET_COUNT,  # 依路寬等距取目標，見 ④ 開頭
     prediction_horizon=1.0,        # 自身候選路徑的成本評估時間
     prediction_step=0.1,           # 成本取樣的時間間距
     path_sample_spacing=0.2,       # 幾何路徑的取樣距離；越小越細
     collision_check_enabled=False, # False 可停用獨立的碰撞條件
     collision_horizon=1.0,         # 碰撞／責任檢查時長；越長越會因預測被追上並排而提前避讓
-    safety_margin=0.1,             # 限制候選目標與賽道邊界的留距
+    safety_margin=0.0,             # 限制候選目標與賽道邊界的留距
     deviation_weight=3.0,          # 偏離中心線成本 w×Σd²，併入 J_race；0 關閉，尚未調參
     responsibility=_RESPONSIBILITY,  # 啟用時檢查所有車，取代上方碰撞條件；時長沿用 collision_horizon
     leader_penalty_weight=0.0,     # leader_soft 或 overlap_rule 下守方不負責時的避碰懲罰；0 表示不避讓，尚未調參
@@ -223,7 +237,8 @@ GP_MODEL_PATHS = {
 INTERACTION_GP_MODEL_PATH = "models/compact/interaction_gp_v2_close.npz"
 INTERACTION_OVERTAKING_CONFIG = InteractionOvertakingConfig(
     # 成本與避撞設定沿用 relative_overtake；候選只用 GP 訓練過的目標 d，橫移距離與訓練資料相同（3.0 m）。
-    relative=replace(RELATIVE_OVERTAKING_CONFIG, candidate_offsets=TRAINED_OFFSETS, transition_length=3.0),
+    relative=replace(RELATIVE_OVERTAKING_CONFIG, candidate_offsets=TRAINED_OFFSETS, lateral_target_count=None,
+                     transition_length=3.0),
     conditioning="candidate",  # "candidate"：每個候選用自己的目標查 GP；"previous"：用上一次決策的目標查一次
     band_sigma=2.0,            # 另檢查前車在 平均 ± 2σ 的邊界軌跡；0 表示只用平均
 )
@@ -231,7 +246,8 @@ INTERACTION_OVERTAKING_CONFIG = InteractionOvertakingConfig(
 # ===== ⑤-3 沿上一步軌跡推演對手（rollout_overtake，與 ⑤-2 共用同一個 GP）=====
 # 取上一步選中候選的預測軌跡，沿它每 rollout_step 秒查一次 GP 推出對手軌跡，所有候選再依這條對手軌跡選擇。
 ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
-    relative=replace(RELATIVE_OVERTAKING_CONFIG, candidate_offsets=TRAINED_OFFSETS, transition_length=3.0),
+    relative=replace(RELATIVE_OVERTAKING_CONFIG, candidate_offsets=TRAINED_OFFSETS, lateral_target_count=None,
+                     transition_length=3.0),
     rollout_step=0.1,  # 推演步長 s；每步用 GP 的 0.5 s Δd 換算增量（Δd×step/0.5），不可超過 0.5
     band_sigma=2.0,    # 邊界軌跡＝平均 ± 2×累加 σ；0 表示只用平均
 )
@@ -241,7 +257,9 @@ ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
 # 樣本平均當作前車預測，避撞責任的 r_col 沿賽道、橫向各放大 k·σ。第 0 步超出 GP 訓練範圍時退回定速等 d。
 # 每次決策約 0.8 s（10 步 × 4 個 GP × 25 列），21 s 的場景約需 5 分鐘，建議用 --replay。
 # 精簡檔已進 Git；完整 pkl 只在本機（models/gp/paper_format_20261125/model.pkl）。版本見 models/registry.md。
+# Matérn ν=1.5 版只差 kernel，閉迴路碰撞比 RBF 多（reports/experiments/2026-12-02_current_setup）
 PAPER_GP_MODEL_PATH = "models/compact/paper_gp_v1.npz"
+# PAPER_GP_MODEL_PATH = "models/compact/paper_gp_matern_v1.npz"
 PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
     # 候選、成本與避撞責任同 relative_overtake（沒有 d_target，不限訓練過的目標），另加換目標成本：
     # 目標 d 與目前不同就加固定值 m。0.5 時預設場景停在前車後方，0.3 會超車但仍有連續換邊與碰撞
@@ -323,6 +341,7 @@ def create_demo_track(name: str | None = None) -> Track:
         corner_radius=TRACK_CORNER_RADIUS,
         semi_major_axis=TRACK_SEMI_MAJOR_AXIS,
         semi_minor_axis=TRACK_SEMI_MINOR_AXIS,
+        kmdkl_scale=TRACK_KMDKL_SCALE,
     ))
 
 

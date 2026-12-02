@@ -35,6 +35,20 @@
 - 模型存 `models/gp/paper_format_20261125/model.pkl`（只在本機），內含 4 個 pipeline 與欄位資訊。
 - 結果見 [論文格式 GP 第一版](reports/experiments/2026-11-25_paper_format_gp/README.md)。
 
+### Matérn kernel 版
+
+`train_gp.py` 的 `TrainingConfig` 有 `kernel`（`"rbf"` 預設／`"matern"`）與 `matern_nu`（0.5、1.5、2.5，預設 1.5）。
+Matérn ν=1.5 版只改 kernel，其他同第一版：
+
+```powershell
+.\.venv\Scripts\python.exe reports/experiments/2026-12-01_paper_gp_matern/train_eval.py
+.\.venv\Scripts\python.exe interaction_gp.py export --model models/gp/paper_format_matern_20261201/model.pkl --output models/compact/paper_gp_matern_v1.npz
+```
+
+- 4 個 GP 擬合合計約 49 分鐘。精簡檔另存 kernel 種類與 ν；RBF 精簡檔格式不變。
+- 結果見 [Matérn 版](reports/experiments/2026-12-01_paper_gp_matern/README.md)。
+- 多步離線評估可指定模型：`reports/experiments/2026-11-25_paper_multistep_offline/evaluate.py --model <路徑> --out <目錄>`。
+
 ### 線上使用：paper_rollout_overtake
 
 - 由 pkl 匯出精簡檔，用同一個命令；程式依 `model_kind` 判斷格式，並自動比對 4 個輸出的預測：

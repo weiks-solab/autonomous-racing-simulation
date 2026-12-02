@@ -31,7 +31,8 @@ class RelativeOvertakingIntegrationTests(unittest.TestCase):
         # 此案例檢查原本九條橫向候選，不依賴使用者在 main 啟用的速度與安全成本選項。
         config = replace(main.RELATIVE_OVERTAKING_CONFIG, speed_candidates_enabled=False,
                          safety_weight=0.0, deviation_weight=0.0,
-                         candidate_offsets=(-0.6, -0.45, -0.3, -0.15, 0.0, 0.15, 0.3, 0.45, 0.6))
+                         candidate_offsets=(-0.6, -0.45, -0.3, -0.15, 0.0, 0.15, 0.3, 0.45, 0.6),
+                         lateral_target_count=None)  # 用上面的固定候選，不依路寬等距分配
         with patch("main.RELATIVE_OVERTAKING_CONFIG", config):
             frame, output = self.run_scene({
                 "rear": StrategyAssignment("relative_overtake"),

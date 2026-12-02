@@ -1,0 +1,50 @@
+{
+  "box_m": [
+    0.6,
+    0.4
+  ],
+  "shapes": {
+    "circle_r0.5": {
+      "in_line_m": 0.5,
+      "beside_m": 0.5,
+      "missed_area_m2": 0.2564,
+      "extra_area_m2": 0.0817,
+      "max_missed_depth_m": 0.16
+    },
+    "ellipse_0.6_0.45": {
+      "in_line_m": 0.6,
+      "beside_m": 0.45,
+      "missed_area_m2": 0.1491,
+      "extra_area_m2": 0.037,
+      "max_missed_depth_m": 0.124
+    },
+    "two_circles": {
+      "in_line_m": 0.8,
+      "beside_m": 0.5,
+      "missed_area_m2": 0.0,
+      "extra_area_m2": 0.4159,
+      "max_missed_depth_m": 0.0,
+      "circle_radius_m": 0.25,
+      "pairs_per_point": 4
+    },
+    "four_circles": {
+      "in_line_m": 0.877,
+      "beside_m": 0.427,
+      "missed_area_m2": 0.0,
+      "extra_area_m2": 0.3785,
+      "max_missed_depth_m": 0.0,
+      "circle_radius_m": 0.2136,
+      "pairs_per_point": 16
+    }
+  },
+  "truth": {
+    "in_line_m": 0.6,
+    "beside_m": 0.4
+  },
+  "timing_us_per_candidate_check": {
+    "circle_r0.5": 22.8,
+    "ellipse_0.6_0.45": 28.0,
+    "two_circles": 72.4,
+    "four_circles": 105.0
+  }
+}

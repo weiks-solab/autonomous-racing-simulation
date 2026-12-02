@@ -123,10 +123,18 @@ def compact_arrays(bundle: dict, source_sha256: str = "") -> dict[str, NDArray]:
 
 
 def pipeline_arrays(pipeline: Any) -> dict[str, NDArray]:
-    """StandardScaler＋GP（Constant×RBF＋White）重建所需的數字；不存 n×n 分解矩陣。"""
+    """StandardScaler＋GP（Constant×RBF 或 Matérn＋White）重建所需的數字；不存 n×n 分解矩陣。
+
+    RBF 不加 kernel 種類的鍵，舊精簡檔的內容不變；Matérn 另存 kernel_kind 與 nu。
+    """
+    from sklearn.gaussian_process.kernels import Matern
     scaler, gp = pipeline.named_steps["scaler"], pipeline.named_steps["gp"]
     kernel = gp.kernel_
+    similarity = kernel.k1.k2
+    extra = ({"kernel_kind": np.array("matern"), "nu": np.asarray(float(similarity.nu))}
+             if isinstance(similarity, Matern) else {})
     return {
+        **extra,
         "scaler_mean": scaler.mean_, "scaler_scale": scaler.scale_, "scaler_var": scaler.var_,
         "scaler_samples": np.asarray(scaler.n_samples_seen_),
         "x_train": gp.X_train_, "y_train": gp.y_train_,
@@ -139,7 +147,7 @@ def pipeline_arrays(pipeline: Any) -> dict[str, NDArray]:
 def rebuild_pipeline(arrays: Mapping[str, NDArray]) -> Any:
     """由 pipeline_arrays 的內容，以固定超參數重建 StandardScaler＋GP Pipeline。"""
     from sklearn.gaussian_process import GaussianProcessRegressor
-    from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel
+    from sklearn.gaussian_process.kernels import ConstantKernel, Matern, RBF, WhiteKernel
     from sklearn.pipeline import Pipeline
     from sklearn.preprocessing import StandardScaler
 
@@ -147,8 +155,15 @@ def rebuild_pipeline(arrays: Mapping[str, NDArray]) -> Any:
     scaler.mean_, scaler.scale_, scaler.var_ = arrays["scaler_mean"], arrays["scaler_scale"], arrays["scaler_var"]
     scaler.n_samples_seen_ = arrays["scaler_samples"]
     scaler.n_features_in_ = len(scaler.mean_)
+    kind = str(arrays["kernel_kind"]) if "kernel_kind" in arrays else "rbf"
+    if kind == "matern":
+        similarity = Matern(arrays["length_scale"], "fixed", nu=float(arrays["nu"]))
+    elif kind == "rbf":
+        similarity = RBF(arrays["length_scale"], "fixed")
+    else:
+        raise ValueError(f"unsupported kernel kind in compact model: {kind!r}")
     kernel = (ConstantKernel(float(arrays["constant"]), "fixed")
-              * RBF(arrays["length_scale"], "fixed") + WhiteKernel(float(arrays["noise"]), "fixed"))
+              * similarity + WhiteKernel(float(arrays["noise"]), "fixed"))
     # 以已標準化的答案擬合（不再標準化），再放回原本的平均與標準差，計算步驟與原模型相同。
     gp = GaussianProcessRegressor(kernel=kernel, alpha=float(arrays["alpha"]), optimizer=None, normalize_y=False)
     gp.fit(arrays["x_train"], arrays["y_train"])
