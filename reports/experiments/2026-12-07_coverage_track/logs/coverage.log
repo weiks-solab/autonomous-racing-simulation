@@ -1,0 +1,90 @@
+{
+ "summary": {
+  "rounded_rectangle": {
+   "straight": 0.5110356536502547,
+   "left": 0.48896434634974534,
+   "right": 0.0,
+   "reversal": 0.0
+  },
+  "kmdkl": {
+   "straight": 0.3419593345656192,
+   "left": 0.5304990757855823,
+   "right": 0.09242144177449169,
+   "reversal": 0.03512014787430684
+  },
+  "coverage": {
+   "straight": 0.3380414312617702,
+   "left": 0.4745762711864407,
+   "right": 0.1440677966101695,
+   "reversal": 0.04331450094161959
+  },
+  "coverage_mirror": {
+   "straight": 0.3380414312617702,
+   "left": 0.1440677966101695,
+   "right": 0.4745762711864407,
+   "reversal": 0.04331450094161959
+  },
+  "Oschersleben": {
+   "straight": 0.556578442654392,
+   "left": 0.1565017261219793,
+   "right": 0.26045262754123516,
+   "reversal": 0.026467203682393557
+  },
+  "coverage+mirror": {
+   "straight": 0.3380414312617702,
+   "left": 0.3093220338983051,
+   "right": 0.3093220338983051,
+   "reversal": 0.04331450094161959
+  },
+  "paper_gp_v1_training_samples": {
+   "straight": 0.5226,
+   "left": 0.4774,
+   "right": 0.0,
+   "reversal": 0.0
+  }
+ },
+ "support": {
+  "kmdkl": {
+   "paper_gp_v1_training_samples": {
+    "support": 0.8725,
+    "box": 0.8447
+   },
+   "rounded_rectangle_profile": {
+    "support": 0.8725,
+    "box": 0.8447
+   },
+   "coverage+mirror_profile": {
+    "support": 1.0,
+    "box": 1.0
+   }
+  },
+  "Oschersleben": {
+   "paper_gp_v1_training_samples": {
+    "support": 0.6168,
+    "box": 0.2294
+   },
+   "rounded_rectangle_profile": {
+    "support": 0.6149,
+    "box": 0.2294
+   },
+   "coverage+mirror_profile": {
+    "support": 0.7645,
+    "box": 0.985
+   }
+  },
+  "rounded_rectangle": {
+   "paper_gp_v1_training_samples": {
+    "support": 1.0,
+    "box": 0.9983
+   },
+   "rounded_rectangle_profile": {
+    "support": 1.0,
+    "box": 1.0
+   },
+   "coverage+mirror_profile": {
+    "support": 1.0,
+    "box": 1.0
+   }
+  }
+ }
+}

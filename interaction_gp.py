@@ -100,8 +100,13 @@ class AttackerCollection:
     deviation_weights: tuple[float, ...] = (0.0, 1.0, 3.0)   # 每場輪流使用，保守與積極的攻方都有
     speed_advantage: tuple[float, float] = (0.5, 1.5)        # 攻方巡航＝前車＋U(範圍)，m/s
     initial_gap: tuple[float, float] = (1.5, 4.0)            # 初始車距 U(範圍)，m
+    # 攻方的基礎設定："interaction" 用 main.INTERACTION_OVERTAKING_CONFIG.relative（訓練過的目標 d，既有資料）；
+    # "relative" 用 main.RELATIVE_OVERTAKING_CONFIG（paper_rollout_overtake 與 relative_overtake 目前使用的設定）。
+    base: str = "interaction"
 
     def __post_init__(self) -> None:
+        if self.base not in ("interaction", "relative"):
+            raise ValueError("attacker base must be 'interaction' or 'relative'")
         if not self.deviation_weights or any(not math.isfinite(w) or w < 0.0 for w in self.deviation_weights):
             raise ValueError("deviation weights must be non-negative and finite")
         for name in ("speed_advantage", "initial_gap"):
@@ -110,12 +115,19 @@ class AttackerCollection:
                 raise ValueError(f"{name} must be a finite range with 0 <= low <= high")
 
 
+def attacker_base_config(attacker: AttackerCollection):
+    import main
+    return (main.INTERACTION_OVERTAKING_CONFIG.relative if attacker.base == "interaction"
+            else main.RELATIVE_OVERTAKING_CONFIG)
+
+
 def collect(output: Path, episodes: int, seconds: float, seed: int,
             feature_set: str = "basic", randomize_probes: bool = False,
             strata: Sequence[tuple[float, float]] | None = None,
             probe_amplitudes: Sequence[float] = PROBE_AMPLITUDES,
             episode_prefix: str = "interaction",
-            attacker: AttackerCollection | None = None) -> None:
+            attacker: AttackerCollection | None = None,
+            track_name: str = "rounded_rectangle", mirror: bool = False) -> None:
     import main
     if episodes < 5:
         raise ValueError("use at least five episodes for train/validation/test")
@@ -137,7 +149,8 @@ def collect(output: Path, episodes: int, seconds: float, seed: int,
     if re.fullmatch(r"[A-Za-z0-9_]+", episode_prefix) is None:
         raise ValueError("episode_prefix may contain only letters, digits and underscores")
     settings, _, _ = _demo_settings(False)
-    settings = replace(settings, track=main.create_demo_track("rounded_rectangle"))
+    # 賽道尺寸沿用 main 的 TRACK_* 參數；預設圓角矩形，與既有資料集相同。
+    settings = replace(settings, track=main.create_demo_track(track_name, mirror))
     dt = settings.model_config.time_step
     if not np.isclose(round(0.5 / dt) * dt, 0.5):
         raise ValueError("time step must divide 0.5 seconds")
@@ -160,9 +173,10 @@ def collect(output: Path, episodes: int, seconds: float, seed: int,
             speed = float(rng.uniform(*(stratum or (3.0, 7.0))))
             rear_speed = speed + float(rng.uniform(*attacker.speed_advantage))
             rear_initial, front_initial, rear_strategy = rear_speed, speed, "relative_overtake"
-            # 攻方候選與橫移距離同 interaction_overtake（7 個訓練過的目標、3.0 m），只換 deviation_weight。
+            # interaction：攻方候選與橫移距離同 interaction_overtake（7 個訓練過的目標、3.0 m）；
+            # relative：同 main 的 relative_overtake。兩者都只換 deviation_weight。
             episode_settings = replace(settings, relative_overtaking_config=replace(
-                main.INTERACTION_OVERTAKING_CONFIG.relative, deviation_weight=weight))
+                attacker_base_config(attacker), deviation_weight=weight))
             design = {"speed_stratum": None if stratum is None else list(stratum),
                       "deviation_weight": weight, "speed_advantage": rear_speed - speed}
         else:
@@ -210,6 +224,9 @@ def collect(output: Path, episodes: int, seconds: float, seed: int,
     dataset = build_interaction_dataset(collector.episodes, settings.track, VehiclePair("rear", "front"),
                                         sampling, targets, feature_set=feature_set)
     metadata = {"seed": seed, "seconds": seconds, "scenarios": scenarios, "feature_set": feature_set,
+                "track": {"name": track_name, "mirror": mirror, "width_m": settings.track.width,
+                          "length_m": track_length(settings.track),
+                          "point_count": len(settings.track.centerline)},
                 "base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 "worktree": "含未提交修改",
                 "probe_order": ("not used (relative_overtake attacker)" if attacker is not None
@@ -228,7 +245,7 @@ def collect(output: Path, episodes: int, seconds: float, seed: int,
     if attacker is not None:
         metadata["rear_strategy"] = "relative_overtake"
         metadata["attacker"] = {**asdict(attacker),
-                                "base_config": asdict(main.INTERACTION_OVERTAKING_CONFIG.relative),
+                                "base_config": asdict(attacker_base_config(attacker)),
                                 "design_rule": "速度區間依場次輪流；每輪完所有區間換下一個 deviation_weight；兩車移動中起步"}
     if strata is not None:
         metadata["speed_strata"] = [list(stratum) for stratum in strata]
@@ -507,6 +524,11 @@ if __name__ == "__main__":
                         help="collect（relative_overtake）：攻方比前車快的範圍，m/s")
     parser.add_argument("--initial-gap", nargs=2, type=float, default=[1.5, 4.0], metavar=("LOW", "HIGH"),
                         help="collect（relative_overtake）：初始車距範圍，m")
+    parser.add_argument("--attacker-base", choices=("interaction", "relative"), default="interaction",
+                        help="collect（relative_overtake）：攻方基礎設定；relative 為 main 的 RELATIVE_OVERTAKING_CONFIG")
+    parser.add_argument("--track", default="rounded_rectangle",
+                        help="collect：收集用賽道（內建名稱或下載圖名），尺寸沿用 main 的 TRACK_* 參數")
+    parser.add_argument("--mirror", action="store_true", help="collect：賽道沿 x 軸鏡像（左右彎互換）")
     args = parser.parse_args()
     output = project_path(args.output)
     if output.exists():
@@ -514,10 +536,10 @@ if __name__ == "__main__":
     os.environ.setdefault("MPLCONFIGDIR", str(project_path(".cache/matplotlib")))
     if args.mode == "collect":
         attacker = None if args.rear_strategy == "probe_follow" else AttackerCollection(
-            tuple(args.deviation_weights), tuple(args.speed_advantage), tuple(args.initial_gap))
+            tuple(args.deviation_weights), tuple(args.speed_advantage), tuple(args.initial_gap), args.attacker_base)
         collect(output, args.episodes, args.seconds, args.seed, args.features, args.randomize_probes,
                 None if args.speed_strata is None else speed_strata(args.speed_strata),
-                tuple(args.probe_amplitudes), args.episode_prefix, attacker)
+                tuple(args.probe_amplitudes), args.episode_prefix, attacker, args.track, args.mirror)
     elif args.mode == "export":
         if args.model is None:
             parser.error("export requires --model")

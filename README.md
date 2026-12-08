@@ -460,6 +460,21 @@ TRACK_NAME = "rounded_rectangle"  # 四段直道＋四個 90 度圓弧
 - 右彎的曲率不在 GP 訓練資料的範圍內（訓練只用圓角矩形，都是左彎），paper_rollout_overtake 在該處會退回定速預測。
 - 預設賽道不變，用 `python main.py --track kmdkl` 或改 `TRACK_NAME` 切換。
 
+`coverage` 是曲率涵蓋賽道，供 GP 訓練資料涵蓋各種彎道：
+- 16 段首尾相切的直線與圓弧，一圈約 106.1 m，尺寸固定。
+- 左右彎都有；半徑 2、3、5、8 m；含 180° 髮夾彎、右→左與左→右兩個 S 彎，直道長 2～17 m。
+- 非相鄰路段中心線最近 4 m（髮夾兩側），路寬上限 3 m，保留至少 1 m 的牆。
+- 單向行駛時左彎多於右彎；搭配鏡像（下方 `TRACK_MIRROR`）合併後左右對稱。
+- 500 點時取樣間距約 0.21 m，三點曲率在 R2 彎上約有 ±0.02 1/m 的起伏。
+- 用 `python main.py --track coverage` 切換。設計與涵蓋率比較見[紀錄](reports/experiments/2026-12-07_coverage_track/README.md)。
+
+`TRACK_MIRROR = True`（或命令列 `--mirror`）把目前賽道沿 x 軸鏡像：
+- 左右彎互換、改為順時針；起點與起始方向不變。
+- 所有賽道都適用。下載圖鏡像後不顯示 PNG 底圖。
+- 只影響未指定賽道名稱的 `create_demo_track()`；示範場景與資料收集固定的圓角矩形不受影響。
+
+`interaction_gp.py collect` 可用 `--track <名稱>` 與 `--mirror` 指定收集賽道，預設仍是圓角矩形；賽道名稱、鏡像、路寬與長度寫入資料集 metadata。
+
 賽道建立邏輯在 `core/track_factory.py`，未來新增形狀可統一從 `create_track()` 接入。
 
 模擬與 `generate_training_data.py` 共用 `create_demo_track()`，切圖會同時套用至兩者；

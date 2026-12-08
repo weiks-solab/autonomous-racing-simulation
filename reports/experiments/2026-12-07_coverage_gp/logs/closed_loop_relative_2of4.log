@@ -1,0 +1,5 @@
+relative pv-002: {"first_lead_s": 10.38, "final_gap_m": -15.292, "ahead_at_end": true, "collision_steps": 72, "target_switches": 31, "decisions": 350, "no_feasible": 14, "gp_used": 0, "wall_seconds": 31.5}
+relative pv-006: {"first_lead_s": 6.56, "final_gap_m": -19.513, "ahead_at_end": true, "collision_steps": 50, "target_switches": 28, "decisions": 350, "no_feasible": 7, "gp_used": 0, "wall_seconds": 28.9}
+relative pv-010: {"first_lead_s": 6.16, "final_gap_m": -21.911, "ahead_at_end": true, "collision_steps": 3, "target_switches": 38, "decisions": 350, "no_feasible": 0, "gp_used": 0, "wall_seconds": 28.3}
+relative pv-014: {"first_lead_s": 8.1, "final_gap_m": -19.062, "ahead_at_end": true, "collision_steps": 62, "target_switches": 39, "decisions": 350, "no_feasible": 6, "gp_used": 0, "wall_seconds": 29.6}
+relative pv-018: {"first_lead_s": 9.44, "final_gap_m": -19.011, "ahead_at_end": true, "collision_steps": 127, "target_switches": 20, "decisions": 350, "no_feasible": 0, "gp_used": 0, "wall_seconds": 31.9}

@@ -1,0 +1,250 @@
+{
+  "episodes": 20,
+  "config": {
+    "mean_only": true,
+    "ellipse_sigma": 0.0,
+    "switch_weight": 0.3,
+    "progress_weight": 4.0,
+    "safety_weight": 3.0,
+    "prediction_horizon": 1.0,
+    "responsibility": "ResponsibilityConfig(collision_radius=0.5, slope=40.0, offset=4.5, leader_soft=False, overlap_rule=True, shape='ellipse', ellipse_longitudinal=0.65, ellipse_lateral=0.45)",
+    "track": "rounded_rectangle",
+    "model": "models/compact/paper_gp_v1.npz"
+  },
+  "paired_20": {
+    "follow_gain": {
+      "gp_own_rollout_slope": 0.4492,
+      "gp_n": 19243,
+      "actual_slope": 0.4731,
+      "actual_n": 2749
+    },
+    "feasible_candidates_per_decision_behind": {
+      "decisions": 2749,
+      "median_shared": 21.0,
+      "median_own": 20.0,
+      "all_infeasible_shared": 42,
+      "all_infeasible_own": 42
+    },
+    "cf_only_side_flips": {
+      "count": 128,
+      "actual_choice_infeasible_under_own": 101
+    },
+    "check": {
+      "max_abs_d_m": 6.525082557606865e-12,
+      "max_abs_progress_m": 8.72635297355373e-12,
+      "rechecks": 357,
+      "recheck_mismatched_candidates": 0,
+      "skipped": {
+        "no_previous_plan": 20,
+        "no_history": 120,
+        "out_of_range:gap": 3310,
+        "out_of_range:rear_d": 11,
+        "out_of_range:front_heading_error": 9,
+        "out_of_range:relative_speed": 2,
+        "out_of_range:front_d": 5,
+        "out_of_range:front_curvature_2": 1
+      }
+    },
+    "decisions_behind_with_side": 2563,
+    "shared_predicts_front_toward_previous_side": 0.723,
+    "front_end_d_shift_own_minus_shared_toward_previous_side_m": {
+      "same_side": {
+        "n": 30756,
+        "median": -0.0222,
+        "p10": -0.2671,
+        "p90": 0.1137
+      },
+      "center": {
+        "n": 10252,
+        "median": -0.2089,
+        "p10": -0.4943,
+        "p90": 0.029
+      },
+      "opposite_side": {
+        "n": 30756,
+        "median": -0.2686,
+        "p10": -0.6489,
+        "p90": 0.0
+      }
+    },
+    "feasibility_change": {
+      "same_side": {
+        "own_infeasible_given_shared_feasible": 607,
+        "shared_feasible": 22283,
+        "own_feasible_given_shared_infeasible": 360,
+        "shared_infeasible": 8473,
+        "rate_lost": 0.0272,
+        "rate_gained": 0.0425
+      },
+      "center": {
+        "own_infeasible_given_shared_feasible": 248,
+        "shared_feasible": 6343,
+        "own_feasible_given_shared_infeasible": 77,
+        "shared_infeasible": 3909,
+        "rate_lost": 0.0391,
+        "rate_gained": 0.0197
+      },
+      "opposite_side": {
+        "own_infeasible_given_shared_feasible": 955,
+        "shared_feasible": 19716,
+        "own_feasible_given_shared_infeasible": 156,
+        "shared_infeasible": 11040,
+        "rate_lost": 0.0484,
+        "rate_gained": 0.0141
+      }
+    },
+    "switch_rate": {
+      "actual_target_change": 0.2372,
+      "cf_target_change": 0.2306,
+      "actual_side_flip": 0.1131,
+      "cf_side_flip": 0.105
+    },
+    "side_flip_decisions": {
+      "count": 290,
+      "chosen_infeasible_under_own": 230,
+      "cf_keeps_previous_target": 102,
+      "cf_on_previous_side": 146,
+      "previous_target_all_rejected_shared": 6,
+      "previous_target_all_rejected_own": 6,
+      "previous_side_all_rejected_shared": 6,
+      "chosen_infeasible_under_own_rate": 0.7931,
+      "cf_keeps_previous_target_rate": 0.3517,
+      "cf_on_previous_side_rate": 0.5034,
+      "previous_target_all_rejected_shared_rate": 0.0207,
+      "previous_target_all_rejected_own_rate": 0.0207,
+      "previous_side_all_rejected_shared_rate": 0.0207
+    },
+    "front_d_error_at_1s_m": {
+      "shared": {
+        "n": 2749,
+        "mae": 0.167
+      },
+      "own_chosen": {
+        "n": 2749,
+        "mae": 0.161
+      },
+      "constant_d": {
+        "n": 2749,
+        "mae": 0.265
+      }
+    }
+  },
+  "main_scene": {
+    "follow_gain": {
+      "gp_own_rollout_slope": 0.2386,
+      "gp_n": 2275,
+      "actual_slope": 0.1988,
+      "actual_n": 324
+    },
+    "feasible_candidates_per_decision_behind": {
+      "decisions": 325,
+      "median_shared": 25.0,
+      "median_own": 24.0,
+      "all_infeasible_shared": 5,
+      "all_infeasible_own": 5
+    },
+    "cf_only_side_flips": {
+      "count": 0,
+      "actual_choice_infeasible_under_own": 0
+    },
+    "check": {
+      "max_abs_d_m": 1.0001860450969957e-12,
+      "max_abs_progress_m": 9.226397423844901e-12,
+      "rechecks": 34,
+      "recheck_mismatched_candidates": 0,
+      "skipped": {
+        "no_previous_plan": 1,
+        "no_history": 6,
+        "out_of_range:front_curvature_2": 2
+      }
+    },
+    "decisions_behind_with_side": 262,
+    "shared_predicts_front_toward_previous_side": 0.6031,
+    "front_end_d_shift_own_minus_shared_toward_previous_side_m": {
+      "same_side": {
+        "n": 3144,
+        "median": 0.0,
+        "p10": -0.1166,
+        "p90": 0.1267
+      },
+      "center": {
+        "n": 1048,
+        "median": -0.0595,
+        "p10": -0.213,
+        "p90": 0.1053
+      },
+      "opposite_side": {
+        "n": 3144,
+        "median": -0.0849,
+        "p10": -0.2271,
+        "p90": 0.0673
+      }
+    },
+    "feasibility_change": {
+      "same_side": {
+        "own_infeasible_given_shared_feasible": 49,
+        "shared_feasible": 2367,
+        "own_feasible_given_shared_infeasible": 45,
+        "shared_infeasible": 777,
+        "rate_lost": 0.0207,
+        "rate_gained": 0.0579
+      },
+      "center": {
+        "own_infeasible_given_shared_feasible": 9,
+        "shared_feasible": 616,
+        "own_feasible_given_shared_infeasible": 14,
+        "shared_infeasible": 432,
+        "rate_lost": 0.0146,
+        "rate_gained": 0.0324
+      },
+      "opposite_side": {
+        "own_infeasible_given_shared_feasible": 6,
+        "shared_feasible": 1704,
+        "own_feasible_given_shared_infeasible": 53,
+        "shared_infeasible": 1440,
+        "rate_lost": 0.0035,
+        "rate_gained": 0.0368
+      }
+    },
+    "switch_rate": {
+      "actual_target_change": 0.0305,
+      "cf_target_change": 0.0534,
+      "actual_side_flip": 0.0,
+      "cf_side_flip": 0.0
+    },
+    "side_flip_decisions": {
+      "count": 0,
+      "chosen_infeasible_under_own": 0,
+      "cf_keeps_previous_target": 0,
+      "cf_on_previous_side": 0,
+      "previous_target_all_rejected_shared": 0,
+      "previous_target_all_rejected_own": 0,
+      "previous_side_all_rejected_shared": 0,
+      "chosen_infeasible_under_own_rate": null,
+      "cf_keeps_previous_target_rate": null,
+      "cf_on_previous_side_rate": null,
+      "previous_target_all_rejected_shared_rate": null,
+      "previous_target_all_rejected_own_rate": null,
+      "previous_side_all_rejected_shared_rate": null
+    },
+    "front_d_error_at_1s_m": {
+      "shared": {
+        "n": 324,
+        "mae": 0.1035
+      },
+      "own_chosen": {
+        "n": 324,
+        "mae": 0.1023
+      },
+      "constant_d": {
+        "n": 324,
+        "mae": 0.0823
+      }
+    }
+  },
+  "closed_loop_unchanged": {
+    "decisions": true,
+    "relative_gap": true,
+    "collision_steps": true
+  }
+}

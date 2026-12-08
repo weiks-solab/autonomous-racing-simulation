@@ -77,3 +77,24 @@ main.py 目前用 v2；要改回 v1，把 `INTERACTION_GP_MODEL_PATH` 改成 `mo
 | 閉迴路 | 只用平均、換目標 0.3、進度 2，各一場：main 預設 11.88 s 超車、換目標 38 次、碰撞框重疊 43 步（RBF 7.20 s、24、24）；示範 16.44 s、52、57（RBF 11.40 s、23、21）。兩場都比 RBF 差（當時 main 預設為 7／6 m/s）。20 組成對（12/02）：超車 14／20，不用 GP 的 relative_overtake 19／20；碰撞框重疊 1829 對 348 步（[紀錄](../reports/experiments/2026-12-02_paper_vs_relative/README.md)）。r_col 改為 0.5 後 20／20、713 步，仍比 RBF 的 509 步多（[紀錄](../reports/experiments/2026-12-02_current_setup/README.md)） |
 | 重建 | 需本機三份資料；執行 [train_eval.py](../reports/experiments/2026-12-01_paper_gp_matern/train_eval.py)，再用 README 中的 export 命令 |
 | 紀錄 | [Matérn 版](../reports/experiments/2026-12-01_paper_gp_matern/README.md) |
+
+## 論文格式一步 GP coverage v1（測試用，非正式實驗；未打 tag）
+
+只用來確認 coverage 賽道的收集與訓練流程可行，不作為論文結果。
+
+與論文格式 v1 的輸入、答案、kernel、選取規則相同，只換訓練資料：在 coverage 賽道正向＋鏡像上，用 main 當時的設定重新收集。要使用時把 `PAPER_GP_MODEL_PATH` 改成下面的精簡檔（main.py 已附註解行）。
+
+| 項目 | 內容 |
+| --- | --- |
+| 精簡檔 | `models/compact/paper_gp_coverage_v1.npz`（1.96 MB，SHA-256 `fce4dea3…2e02fd`） |
+| 原 pkl（本機） | `models/gp/paper_format_coverage_20261207/model.pkl`（803 MB，SHA-256 `35497e48…c5ac96`）；500 列訓練輸入的 4 個輸出預測差都是 0 |
+| 訓練資料 | coverage 正向／鏡像各：攻方 36 場（relative_overtake，main 的 `RELATIVE_OVERTAKING_CONFIG`，偏離權重 0／1／3）、試探 16 場（幅度 0.2／0.4／0.6）。攻方訓練場 gap −2～3 m 全部 2382 筆＋試探訓練場 2618 筆＝5000 筆（正向 2484、鏡像 2516） |
+| 收集設定 | 路寬 1.5；defend 同 v1 的成本權重，避撞責任為橢圓 0.65／0.45、r_col 0.5；基於 `094c73f`，含未提交修改 |
+| GP 設定 | 同 v1；4 個 GP 平行擬合，Δs 603 s、Δd 1414 s、Δe_ψ 740 s、Δv 470 s。Δs、Δd、Δv 的雜訊在下界 1e-6，多個尺度在上界 20，未重新調整 |
+| 適用範圍 | 曲率 ±0.52 1/m（左右彎、S 彎）；車距 −2.00～5.86 m、前車 1.41～7.00 m/s（由訓練輸入自動取得） |
+| 離線指標（kmdkl，兩版都沒看過） | 0≤gap≤2 m（304 筆）：Δd MAE 0.0121 m（v1 0.0144、等速 0.0269）、Δs 0.0138（v1 0.0133、等速 0.0276）。右彎 Δd 0.0061（v1 0.0153，且 v1 全部超出範圍）。Δs 在直道比等速差；Δv 整體略差於「車速不變」 |
+| 閉迴路（kmdkl，20 組成對） | 超車 20／20（v1、relative 也是 20／20）；碰撞框重疊 670 步（v1 936、relative 896），逐場 10 場較少、8 場較多；因曲率退回定速 0 次（v1 515 次） |
+| 重建 | 需本機六份資料；見 [GP_TRAINING.md](../GP_TRAINING.md#coverage-賽道版重新收集資料測試用) |
+| 紀錄 | [coverage 版](../reports/experiments/2026-12-07_coverage_gp/README.md) |
+
+限制：v1 的訓練資料來自圓角矩形、路寬 2.0 與舊的攻方設定，兩版的差異同時包含賽道、路寬與設定，不能只歸因於曲率涵蓋。

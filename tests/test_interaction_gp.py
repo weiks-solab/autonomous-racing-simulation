@@ -228,9 +228,16 @@ class HistoryFeatureTests(unittest.TestCase):
         self.assertEqual(AttackerCollection().deviation_weights, (0.0, 1.0, 3.0))
         for kwargs in ({"deviation_weights": ()}, {"deviation_weights": (-1.0,)},
                        {"speed_advantage": (1.5, 0.5)}, {"initial_gap": (-1.0, 2.0)},
-                       {"initial_gap": (1.0, float("inf"))}):
+                       {"initial_gap": (1.0, float("inf"))}, {"base": "paper"}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 AttackerCollection(**kwargs)
+
+    def test_attacker_base_selects_the_main_configuration(self):
+        import main
+        from interaction_gp import attacker_base_config
+        self.assertEqual(AttackerCollection().base, "interaction")
+        self.assertIs(attacker_base_config(AttackerCollection()), main.INTERACTION_OVERTAKING_CONFIG.relative)
+        self.assertIs(attacker_base_config(AttackerCollection(base="relative")), main.RELATIVE_OVERTAKING_CONFIG)
 
     def test_stratified_design_balances_side_and_start_within_each_stratum(self):
         cells = {}

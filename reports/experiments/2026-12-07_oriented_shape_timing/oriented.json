@@ -1,0 +1,92 @@
+{
+  "box_m": [
+    0.6,
+    0.4
+  ],
+  "own_ellipse_half_axes_m": [
+    0.3,
+    0.225
+  ],
+  "timing_us_per_candidate_51_points": {
+    "ellipse_now": 41.3,
+    "two_ellipses_exact": 150.9,
+    "two_ellipses_sampled16": 161.7,
+    "two_ellipses_sampled32": 207.3,
+    "sat_vectorized": 226.4,
+    "sat_loop": 2100.2
+  },
+  "timing_us_per_candidate_11_points": {
+    "ellipse_now": 37.3,
+    "two_ellipses_exact": 159.5,
+    "two_ellipses_sampled16": 173.7,
+    "two_ellipses_sampled32": 205.7,
+    "sat_vectorized": 133.8,
+    "sat_loop": 594.2
+  },
+  "accuracy_by_max_heading_rad": {
+    "0.0": {
+      "ellipse_now": {
+        "missed_area_m2": 0.1488,
+        "extra_area_m2": 0.0378
+      },
+      "two_ellipses_exact": {
+        "missed_area_m2": 0.1488,
+        "extra_area_m2": 0.0378
+      },
+      "two_ellipses_sampled16": {
+        "missed_area_m2": 0.1564,
+        "extra_area_m2": 0.0349
+      },
+      "two_ellipses_sampled32": {
+        "missed_area_m2": 0.1506,
+        "extra_area_m2": 0.0369
+      },
+      "truth_overlap_area_m2": 0.9541
+    },
+    "0.15": {
+      "ellipse_now": {
+        "missed_area_m2": 0.1677,
+        "extra_area_m2": 0.0204
+      },
+      "two_ellipses_exact": {
+        "missed_area_m2": 0.1669,
+        "extra_area_m2": 0.0203
+      },
+      "two_ellipses_sampled16": {
+        "missed_area_m2": 0.1715,
+        "extra_area_m2": 0.019
+      },
+      "two_ellipses_sampled32": {
+        "missed_area_m2": 0.1677,
+        "extra_area_m2": 0.0199
+      },
+      "truth_overlap_area_m2": 0.9903
+    },
+    "0.3": {
+      "ellipse_now": {
+        "missed_area_m2": 0.1909,
+        "extra_area_m2": 0.0105
+      },
+      "two_ellipses_exact": {
+        "missed_area_m2": 0.1887,
+        "extra_area_m2": 0.0104
+      },
+      "two_ellipses_sampled16": {
+        "missed_area_m2": 0.1928,
+        "extra_area_m2": 0.0096
+      },
+      "two_ellipses_sampled32": {
+        "missed_area_m2": 0.1898,
+        "extra_area_m2": 0.0102
+      },
+      "truth_overlap_area_m2": 1.0235
+    }
+  },
+  "checks": {
+    "sat_vectorized_vs_rectangles_overlap_mismatch": 0,
+    "sat_cases": 5000,
+    "exact_vs_dense2048_mismatch": 0,
+    "exact_vs_summed_ellipse_parallel_mismatch": 0,
+    "ellipse_cases": 20000
+  }
+}

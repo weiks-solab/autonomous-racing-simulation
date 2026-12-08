@@ -1,5 +1,35 @@
 # 變更紀錄
 
+## 2026-12-07
+
+### 新增論文格式 GP coverage v1（測試用，非正式實驗；main 預設模型不變）
+
+- 在 coverage 賽道正向＋鏡像上，用 main 當下設定重新收集資料並訓練；輸入、答案、kernel 與選取規則同 v1。
+- 精簡檔 `models/compact/paper_gp_coverage_v1.npz`，曲率範圍 ±0.52 1/m。main.py 的 `PAPER_GP_MODEL_PATH` 下方附註解行可切換。
+- `interaction_gp.py collect` 新增 `--attacker-base {interaction,relative}`：
+  - 預設 interaction，行為不變；
+  - relative 讓攻方用 main 的 `RELATIVE_OVERTAKING_CONFIG`，metadata 記錄實際使用的設定。
+- 新增 1 項測試，既有的攻方參數檢查測試加入一例。
+- kmdkl 上的離線與 20 組閉迴路結果見[紀錄](reports/experiments/2026-12-07_coverage_gp/README.md)；版本見[模型登記表](models/registry.md)。
+
+### 新增曲率涵蓋賽道 coverage、賽道鏡像與曲率涵蓋率工具（預設賽道不變）
+
+- `core/track_factory.py`：
+  - 新增 `COVERAGE_SEGMENTS` 與 `_coverage`，沿用 `_segment_loop`。一圈 106.1 m，左右彎、半徑 2／3／5／8 m、髮夾彎、兩種順序的 S 彎，直道 2～17 m。
+  - 路寬上限 3 m，確保最近的兩路段（髮夾兩側，中心距 4 m）之間至少有 1 m 的牆。
+  - `TrackConfig.mirror`：任何賽道沿 x 軸鏡像，左右彎互換。
+- `main.py`：新增 `TRACK_MIRROR` 與命令列 `--mirror`；鏡像的下載圖不顯示底圖。
+- `interaction_gp.py collect`：新增 `--track`、`--mirror`，預設仍是圓角矩形；metadata 記錄賽道。
+- 新增 `training_data/curvature_coverage.py`：
+  - 沿中心線取 (κ0, κ1, κ2)，定義同 paper GP 的 `front_curvature_0／1／2`；
+  - 分成直道、進彎、彎內、出彎、換向，彎道再分左右與 |κ| 等級；
+  - 計算一組三元組被另一組涵蓋的比例（最近距離門檻，以及與 `PaperGpModel` 相同的逐欄範圍）。
+- 測試：
+  - 新增 `CoverageTrackTests`、`MirrorTrackTests`、`tests/test_curvature_coverage.py`；
+  - 切換賽道的測試加入 coverage，兩圈控制器測試依賽道長度延長模擬秒數。
+  - 全套 510 項，9 項失敗，與乾淨的 `094c73f` 上同 5 個模組的失敗完全相同。
+- 見[紀錄](reports/experiments/2026-12-07_coverage_track/README.md)。
+
 ## 2026-12-02
 
 ### 橫向目標可改用「個數」，依路寬等距分配

@@ -68,7 +68,9 @@ SIMULATION_SECONDS = 21.0
 DEFENSE_ENABLED = True  # False 時所有 defend 改為跟隨中心線；命令列 --no-defense 效果相同。
 
 # 只改 TRACK_NAME 即可換圖；下載圖沿用原本的多車與策略設定。
-TRACK_NAME = "kmdkl"  # "rounded_rectangle"、"oval"、"kmdkl" 或 "Oschersleben" 等下載圖名。
+TRACK_NAME = "rounded_rectangle"  # "rounded_rectangle"、"oval"、"kmdkl"、"coverage" 或 "Oschersleben" 等下載圖名。
+# True 時把 TRACK_NAME 沿 x 軸鏡像（左右彎互換、順時針），起點與起始方向不變；下載圖鏡像後不顯示底圖。
+TRACK_MIRROR = False
 TRACK_MAP_ROOT = "external/f1tenth_racetracks"
 TRACK_SAMPLE_SPACING = 0.4  # 外部圖以公尺間距取樣；內建圖仍使用 TRACK_POINT_COUNT。
 TRACK_RECTANGLE_LENGTH = 20.0    # 中心線左右跨度，不含路寬
@@ -80,11 +82,13 @@ TRACK_POINT_COUNT = 500
 # kmdkl：Lee et al. RA-L 2024（KMDKL）程式中的賽道形狀（中間有一道右彎形成的窄縫），整體放大此倍數；
 # 3.0 時彎道半徑 3 m（同圓角矩形）、一圈約 54 m，路寬用 TRACK_WIDTH。右彎曲率不在 GP 訓練範圍內。
 TRACK_KMDKL_SCALE = 3.0
+# coverage：曲率涵蓋賽道，含左右彎、半徑 2／3／5／8 m、髮夾彎、兩種順序的 S 彎與 2～17 m 直道，一圈約 106 m，
+# 尺寸固定、路寬上限 3 m；供 GP 訓練資料涵蓋各種彎道（搭配 TRACK_MIRROR 平衡左右）。500 點時取樣間距約 0.21 m。
 TRACK_WIDTH = 1.5
 
 # 每台車的 ID、起始 s 與巡航目標速度。可增加其他車；負 s 會繞回封閉賽道。
 VEHICLE_SPECS = (
-    VehicleSpec("vehicle-1", start_s=0.0, target_speed=3.5),
+    VehicleSpec("vehicle-1", start_s=0.0, target_speed=3.4),
     VehicleSpec("vehicle-2", start_s=4.0, target_speed=3.0),
  ##   VehicleSpec("vehicle-3", start_s=4.0, target_speed=9.0),
 )
@@ -143,7 +147,7 @@ RESPONSIBILITY_CONFIG = ResponsibilityConfig(
     # 避撞範圍形狀："circle" 用 r_col 的圓；"ellipse" 用對方車身座標下的橢圓（縱向沿對方車頭）。
     # 碰撞框 0.6×0.4 m 的兩車，同一條線上中心距 0.6 m、並排 0.4 m 才相碰；橢圓並排時多留 5 cm。
     shape="ellipse",
-    ellipse_longitudinal=0.6,  # 縱向半軸 m（=碰撞框長）
+    ellipse_longitudinal=0.65,  # 縱向半軸 m（=碰撞框長）
     ellipse_lateral=0.45,      # 橫向半軸 m（=碰撞框寬＋0.05）
 )
 _RESPONSIBILITY = RESPONSIBILITY_CONFIG if RESPONSIBILITY_ENABLED else None
@@ -165,8 +169,8 @@ RELATIVE_OVERTAKING_CONFIG = RelativeOvertakingConfig(
     speed_candidates_enabled=True,
     speed_candidate_delta=1.0,       # 第二個速度要求為 max(前車速度 - 此差值, 0)，m/s。
     extra_speed_candidate_deltas=(4.0,),  # 再加前車 -4 m/s；可填 (2.0, 4.0)，最低為 0。
-    progress_weight=2.0,   # 進度權重：乘在預測終點間距 gap_T（前車 s − 自車 s）上；越大越重視進度，1 為原本的成本。
-    safety_weight=10.0,    # 安全距離成本權重（1/m）；0 關閉，只比預測終點間距。
+    progress_weight=4.0,   # 進度權重：乘在預測終點間距 gap_T（前車 s − 自車 s）上；越大越重視進度，1 為原本的成本。
+    safety_weight=0.0,    # 安全距離成本權重（1/m）；0 關閉，只比預測終點間距。
     safety_distance=0.5,   # 碰撞矩形間隙小於 0.5 m 時開始懲罰，越近越大。
     deviation_weight=0.0,  # 偏離中心線成本 w×mean(d²)（1/m）；0 關閉，尚未調參。
     responsibility=_RESPONSIBILITY,  # 啟用時取代矩形重疊剔除
@@ -260,11 +264,14 @@ ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
 # Matérn ν=1.5 版只差 kernel，閉迴路碰撞比 RBF 多（reports/experiments/2026-12-02_current_setup）
 PAPER_GP_MODEL_PATH = "models/compact/paper_gp_v1.npz"
 # PAPER_GP_MODEL_PATH = "models/compact/paper_gp_matern_v1.npz"
+# coverage 版（測試用，非正式實驗）：coverage 賽道正向＋鏡像、路寬 1.5 的資料，曲率範圍 ±0.52 1/m（含右彎與 S 彎）；
+# 見 reports/experiments/2026-12-07_coverage_gp。
+# PAPER_GP_MODEL_PATH = "models/compact/paper_gp_coverage_v1.npz"
 PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
     # 候選、成本與避撞責任同 relative_overtake（沒有 d_target，不限訓練過的目標），另加換目標成本：
     # 目標 d 與目前不同就加固定值 m。0.5 時預設場景停在前車後方，0.3 會超車但仍有連續換邊與碰撞
     # （見 reports/experiments/2026-11-25_paper_switch_cost）；未調參。
-    relative=replace(RELATIVE_OVERTAKING_CONFIG, switch_weight=0.3),
+    relative=replace(RELATIVE_OVERTAKING_CONFIG, switch_weight=0.0),
     mean_only=True,     # True：只用 GP 平均推一條前車軌跡（不抽樣，約快 4 倍）；此時 samples、seed 不使用，ellipse_sigma 須為 0
     samples=25,          # Q：每次決策的前車樣本數（論文 25）
     ellipse_sigma=0.0,   # k：橢圓半軸＝r_col＋k·σ；0 表示只用平均軌跡，尚未調參
@@ -328,10 +335,16 @@ INTERACTION_STRATEGY_ASSIGNMENTS = {
 }
 
 
-def create_demo_track(name: str | None = None) -> Track:
-    """Share the selected map with the simulation and training-data entry points."""
+def create_demo_track(name: str | None = None, mirror: bool | None = None) -> Track:
+    """Share the selected map with the simulation and training-data entry points.
+
+    mirror 為 None 時：未指定 name 用 TRACK_MIRROR，指定 name（例如資料收集固定用圓角矩形）則不鏡像。
+    """
+    if mirror is None:
+        mirror = TRACK_MIRROR if name is None else False
     return create_track(TrackConfig(
         name=TRACK_NAME if name is None else name,
+        mirror=mirror,
         map_root=TRACK_MAP_ROOT,
         sample_spacing=TRACK_SAMPLE_SPACING,
         point_count=TRACK_POINT_COUNT,
@@ -347,7 +360,7 @@ def create_demo_track(name: str | None = None) -> Track:
 
 def create_demo_background() -> MapBackground | None:
     """Keep image metadata out of Track and the strategy interfaces."""
-    if TRACK_NAME in BUILTIN_TRACKS:
+    if TRACK_NAME in BUILTIN_TRACKS or TRACK_MIRROR:
         return None
     path = find_centerline(TRACK_NAME, TRACK_MAP_ROOT)
     return load_map_background(path.with_name(path.name.replace("_centerline.csv", "_map.yaml")))
@@ -672,6 +685,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--speed", type=float, help="playback speed for --replay (default: PLAYBACK_SPEED)")
     parser.add_argument("--track", help="track for this run only (default: TRACK_NAME)")
+    parser.add_argument("--mirror", action="store_true", help="mirror the track for this run only (TRACK_MIRROR)")
     parser.add_argument("--seconds", type=float, help="simulated seconds for this run only (default: SIMULATION_SECONDS)")
     arguments = parser.parse_args()
     if arguments.probe_follow and arguments.interaction_overtake:
@@ -687,6 +701,8 @@ if __name__ == "__main__":
         SIMULATION_SECONDS = arguments.seconds
     if arguments.track is not None:
         TRACK_NAME = arguments.track
+    if arguments.mirror:
+        TRACK_MIRROR = True
     run_simulation(
         realtime=arguments.realtime,
         defense_enabled=DEFENSE_ENABLED and not arguments.no_defense,

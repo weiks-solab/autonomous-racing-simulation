@@ -49,6 +49,25 @@ Matérn ν=1.5 版只改 kernel，其他同第一版：
 - 結果見 [Matérn 版](reports/experiments/2026-12-01_paper_gp_matern/README.md)。
 - 多步離線評估可指定模型：`reports/experiments/2026-11-25_paper_multistep_offline/evaluate.py --model <路徑> --out <目錄>`。
 
+### coverage 賽道版（重新收集資料；測試用）
+
+目前這版只用來確認流程可行，不是正式實驗。
+
+輸入、答案、kernel、選取規則都同第一版，只換資料：在 coverage 賽道的正向與鏡像上，用 main 當下設定重新收集。
+- 攻方資料：`--attacker-base relative` 讓攻方用 main 的 `RELATIVE_OVERTAKING_CONFIG`；不加時仍是 interaction_overtake 的訓練目標（既有資料的做法）。
+- 試探資料：幅度候選 0.2／0.4／0.6 m，對應路寬 1.5 時的橫向目標。
+- kmdkl 另收兩份資料，只用來測試。
+
+```powershell
+bash reports/experiments/2026-12-07_coverage_gp/collect.sh          # 六份資料平行收集，約 50 分鐘
+.\.venv\Scripts\python.exe reports/experiments/2026-12-07_coverage_gp/train_eval.py
+.\.venv\Scripts\python.exe interaction_gp.py export --model models/gp/paper_format_coverage_20261207/model.pkl --output models/compact/paper_gp_coverage_v1.npz
+```
+
+- `collect.sh` 內是 6 個 `interaction_gp.py collect` 命令，要改設定可直接看或單獨執行其中一行。
+- 4 個 GP 以 4 個行程平行擬合，最長的 Δd 約 24 分鐘。
+- 結果見 [coverage 版](reports/experiments/2026-12-07_coverage_gp/README.md)。
+
 ### 線上使用：paper_rollout_overtake
 
 - 由 pkl 匯出精簡檔，用同一個命令；程式依 `model_kind` 判斷格式，並自動比對 4 個輸出的預測：

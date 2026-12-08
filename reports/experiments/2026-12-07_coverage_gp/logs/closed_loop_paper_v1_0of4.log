@@ -1,0 +1,5 @@
+paper_v1 pv-000: {"first_lead_s": 4.6, "final_gap_m": -21.238, "ahead_at_end": true, "collision_steps": 47, "target_switches": 16, "decisions": 350, "no_feasible": 5, "gp_used": 57, "wall_seconds": 51.6}
+paper_v1 pv-004: {"first_lead_s": 5.18, "final_gap_m": -24.142, "ahead_at_end": true, "collision_steps": 8, "target_switches": 46, "decisions": 350, "no_feasible": 0, "gp_used": 71, "wall_seconds": 51.5}
+paper_v1 pv-008: {"first_lead_s": 15.36, "final_gap_m": -7.47, "ahead_at_end": true, "collision_steps": 61, "target_switches": 125, "decisions": 350, "no_feasible": 10, "gp_used": 222, "wall_seconds": 103.3}
+paper_v1 pv-012: {"first_lead_s": 10.3, "final_gap_m": -13.837, "ahead_at_end": true, "collision_steps": 69, "target_switches": 59, "decisions": 350, "no_feasible": 2, "gp_used": 174, "wall_seconds": 86.6}
+paper_v1 pv-016: {"first_lead_s": 7.1, "final_gap_m": -16.359, "ahead_at_end": true, "collision_steps": 0, "target_switches": 24, "decisions": 350, "no_feasible": 0, "gp_used": 137, "wall_seconds": 66.3}

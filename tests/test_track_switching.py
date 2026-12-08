@@ -27,15 +27,17 @@ class TrackSwitchingTests(unittest.TestCase):
                 self.assertEqual(settings.track.closed, expected.closed)
 
     def test_existing_controller_completes_two_laps_on_both_maps(self) -> None:
-        for name in ("rounded_rectangle", "oval", "kmdkl"):
+        for name in ("rounded_rectangle", "oval", "kmdkl", "coverage"):
             with self.subTest(name=name), patch("main.TRACK_NAME", name):
                 track = main.create_demo_track()
                 vehicle = main._create_vehicle("solo", 0.0, 10.0, main.MODEL_CONFIG, track)
                 positions = [world_to_track(vehicle.state, track)]
-                for _ in range(round(21.0 / main.MODEL_CONFIG.time_step)):
+                length = track_length(track)
+                # 21 s 足夠跑完較短的賽道兩圈；coverage 一圈約 106 m，依長度延長。
+                seconds = max(21.0, 2.0 * length / 10.0 + 2.0)
+                for _ in range(round(seconds / main.MODEL_CONFIG.time_step)):
                     vehicle.step(track)
                     positions.append(world_to_track(vehicle.state, track))
-                length = track_length(track)
                 increments = (np.diff([p.s for p in positions]) + length / 2) % length - length / 2
                 self.assertGreater(float(increments.sum()), 2 * length)
                 self.assertGreaterEqual(float(increments.min()), -1e-9)

@@ -8,7 +8,7 @@ import numpy as np
 from core.track import Track
 from core.track_loader import DEFAULT_MAP_ROOT, available_maps, find_centerline, load_centerline
 
-BUILTIN_TRACKS = ("oval", "rounded_rectangle", "kmdkl")  # 其他名稱都視為 map_root 下的下載圖
+BUILTIN_TRACKS = ("oval", "rounded_rectangle", "kmdkl", "coverage")  # 其他名稱都視為 map_root 下的下載圖
 
 # Lee et al., RA-L 2024（HMCL-UNIST/OpponentPredictionWithKMDKL，MIT）racepkg/path_generator.py 的一圈：
 # (長度, 帶號半徑)，正值左轉、負值右轉、None 為直線（原始碼以 r=999 近似直線）。
@@ -19,6 +19,22 @@ KMDKL_SEGMENTS = (
     (math.pi, 1.0), (2.0, None), (0.5 * math.pi, 1.0), (2.0, None),
 )
 KMDKL_STRAIGHT_SEPARATION = 2.0  # 兩條平行直線（y=0 與 y=2）的中心距，scale=1
+
+# 曲率涵蓋賽道：供 GP 訓練資料涵蓋左右彎、四種半徑（2／3／5／8 m）、髮夾彎、兩種順序的 S 彎與 2～17 m 直道。
+# 起點 (0, 0) 朝 +x、逆時針，一圈 43+5√3 m 直線加 (52/3)π m 圓弧 ≈ 106.11 m。
+# 依序經過 (12,0)、(17,5)、(17,9)、(20,12)、(23,15)、(23,19+5√3)、(19,19+5√3)…；第 6、10 段直線長度由閉合條件解出。
+# 非相鄰路段中心線最近 4.0 m（髮夾兩側），需大於路寬加牆厚 COVERAGE_MIN_WALL。
+COVERAGE_SEGMENTS = (
+    (12.0, None), (5.0 * math.pi / 2, 5.0), (4.0, None),
+    (3.0 * math.pi / 2, -3.0), (3.0 * math.pi / 2, 3.0),            # S 彎：右→左
+    (4.0 + 5.0 * math.sqrt(3.0), None), (2.0 * math.pi, 2.0),       # 長直道、髮夾彎
+    (2.0, None), (2.0 * math.pi / 2, -2.0), (17.0, None),           # 急右彎、最長直道
+    (8.0 * math.pi / 2, 8.0), (2.0, None),
+    (5.0 * math.pi / 3, 5.0), (5.0 * math.pi / 3, -5.0),            # S 彎：左→右
+    (2.0, None), (3.0 * math.pi / 2, 3.0),
+)
+COVERAGE_SECTION_SEPARATION = 4.0  # 非相鄰路段中心線的最小距離（髮夾兩側），m
+COVERAGE_MIN_WALL = 1.0            # 兩路段之間至少保留的牆厚，m
 
 
 @dataclass(frozen=True)
@@ -36,10 +52,20 @@ class TrackConfig:
     map_root: str = DEFAULT_MAP_ROOT
     sample_spacing: float = 0.4
     kmdkl_scale: float = 3.0  # kmdkl 專用：論文賽道整體放大倍數（彎道半徑＝scale m）
+    mirror: bool = False      # True 時沿 x 軸鏡像（y 取負）：左右彎互換、改為順時針，起點與起始方向不變
 
 
 def create_track(config: TrackConfig) -> Track:
     """Select a track shape while keeping the same Track interface."""
+    if not isinstance(config.mirror, bool):
+        raise TypeError("mirror must be a bool")
+    track = _create_unmirrored(config)
+    if not config.mirror:
+        return track
+    return Track(track.centerline * np.array((1.0, -1.0)), closed=track.closed, width=track.width)
+
+
+def _create_unmirrored(config: TrackConfig) -> Track:
     if config.name == "oval":
         return Track.create_oval(
             config.semi_major_axis, config.semi_minor_axis,
@@ -49,6 +75,8 @@ def create_track(config: TrackConfig) -> Track:
         return _rounded_rectangle(config)
     if config.name == "kmdkl":
         return _kmdkl(config)
+    if config.name == "coverage":
+        return _coverage(config)
     try:
         path = find_centerline(config.name, config.map_root)
     except ValueError as error:
@@ -120,6 +148,17 @@ def _kmdkl(config: TrackConfig) -> Track:
     segments = tuple((length * scale, None if radius is None else radius * scale)
                      for length, radius in KMDKL_SEGMENTS)
     return _segment_loop(segments, config.point_count, config.width)
+
+
+def _coverage(config: TrackConfig) -> Track:
+    """曲率涵蓋賽道，尺寸固定（不放大）；路寬需在最近的兩路段之間留下 COVERAGE_MIN_WALL 的牆。"""
+    if not math.isfinite(config.width) or config.width <= 0.0:
+        raise ValueError("track width must be positive and finite")
+    # 最小半徑 2 m 的兩倍也是 4 m，所以這一項同時保證半路寬小於彎道半徑。
+    limit = COVERAGE_SECTION_SEPARATION - COVERAGE_MIN_WALL
+    if config.width > limit:
+        raise ValueError(f"coverage track width must not exceed {limit:g} m")
+    return _segment_loop(COVERAGE_SEGMENTS, config.point_count, config.width)
 
 
 def _segment_loop(

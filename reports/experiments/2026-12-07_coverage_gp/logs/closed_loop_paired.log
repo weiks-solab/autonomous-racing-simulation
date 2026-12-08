@@ -1,0 +1,9 @@
+collision_steps v1 sum/median 936.0 39.0 | coverage 670.0 24.5 | relative 896.0 38.5
+   coverage<v1: 10 equal: 2 coverage>v1: 8
+first_lead_s v1 sum/median 182.46 7.9399999999999995 | coverage 164.24 7.800000000000001 | relative 163.8 7.84
+   coverage<v1: 13 equal: 0 coverage>v1: 7
+target_switches v1 sum/median 1089.0 46.5 | coverage 973.0 50.5 | relative 548.0 28.0
+   coverage<v1: 11 equal: 1 coverage>v1: 8
+largest episodes (v1, coverage, relative): [('pv-010', 72, 114, 3), ('pv-009', 110, 72, 26), ('pv-014', 92, 80, 62), ('pv-005', 115, 54, 22), ('pv-011', 105, 34, 41), ('pv-019', 88, 47, 49)]
+top-3 share v1 0.35 coverage 0.4
+v1 curvature_off per episode: nonzero in 18 episodes; max 52
