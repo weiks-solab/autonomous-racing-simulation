@@ -726,6 +726,12 @@ main 在參數區④設定，paper_rollout_overtake 沿用同一值；尚未調�
 - 候選的目標 d 與目前決策不同時，J 加上這個固定值，不看換多遠。
 - main 只在 paper_rollout_overtake（⑤-4）設定（目前 0.3），relative_overtake 維持 0。
 
+可選的首次並排獎勵 `alongside_weight`（m，類別預設 0）：
+- 只看比較對象。決策當下自車在後方、碰撞框尚未縱向重疊時，取候選預測中第一次重疊的時間 t₁，J 加上 −w·(T−t₁)/T。
+- 重疊判定同避撞責任的 overlap_rule：兩車碰撞框中心的縱向差小於碰撞框長的平均。
+- 越早並排獎勵越大，落在時域末端時趨近 0；每個候選只給一次。已重疊、已領先或 T 內追不到時為 0。
+- main 在參數區④設定（目前 0），paper_rollout_overtake 沿用；效果見[首次並排獎勵實驗](reports/experiments/2026-12-08_alongside_reward/README.md)。
+
 `Δs_k`、`Δd_k` 為各預測時間點兩車的縱向、橫向距離，`L̄`、`W̄` 為兩車碰撞矩形
 長、寬的半和。這是 Frenet 座標的矩形間隙近似，彎道會與實際 SAT 判定有差異；
 碰撞預設以原本的矩形檢查剔除；設定 `responsibility` 時改用避撞責任約束（見下方「避撞責任約束」）。

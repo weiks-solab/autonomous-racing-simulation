@@ -1,0 +1,18 @@
+{
+  "paired_20_paper": {
+    "episodes": 20,
+    "identical": 20
+  },
+  "paired_20_relative": {
+    "episodes": 20,
+    "identical": 20
+  },
+  "main_scene_paper": {
+    "episodes": 1,
+    "identical": 1
+  },
+  "main_scene_relative": {
+    "episodes": 1,
+    "identical": 1
+  }
+}

@@ -75,6 +75,54 @@ class RelativeOvertakingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             RelativeOvertakingConfig(switch_weight=-0.1)
 
+    def test_alongside_weight_rewards_the_first_predicted_overlap_once(self) -> None:
+        plain = self.strategy()
+        plain.update(self.ego, (self.front,), self.track, 0.0)
+        weighted = self.strategy(replace(self.config, alongside_weight=1.0))
+        decision = weighted.update(self.ego, (self.front,), self.track, 0.0)
+        front = weighted.last_target_prediction
+        gap0 = signed_longitudinal_gap(self.ego.track_position, self.front.track_position,
+                                       track_length(self.track))
+        rewarded = 0
+        for before, after in zip(plain.last_candidates, weighted.last_candidates):
+            self.assertEqual(before.alongside_cost, 0.0)
+            self.assertEqual(after.feasible, before.feasible)
+            if not after.feasible:
+                continue
+            # 碰撞框即車身（長 0.55 m），兩車後軸到中心相同：Δs = 起始間距 + 前車進度 − 自車進度。
+            times = np.asarray(after.prediction.times)
+            delta = gap0 + np.interp(times, front.times, front.progress) - np.asarray(after.prediction.progress)
+            hits = np.flatnonzero(delta[1:] < 0.55)
+            expected = 0.0 if len(hits) == 0 else -(times[-1] - times[hits[0] + 1]) / times[-1]
+            self.assertAlmostEqual(after.alongside_cost, expected)
+            self.assertAlmostEqual(after.total_cost - before.total_cost, expected)
+            rewarded += expected < 0.0
+        self.assertGreater(rewarded, 0)
+        # 自車 6、前車 3 m/s，相距 2 m：約 (2−0.55)/3≈0.48 s 首次並排，獎勵約 1−0.48。
+        selected = next(c for c in weighted.last_candidates if c.maneuver.target_d == decision.target_d)
+        self.assertAlmostEqual(selected.alongside_cost, -0.52, delta=0.03)
+        terms = [c.cost_terms for c in decision.candidate_snapshot.candidates if c.feasible]
+        self.assertTrue(all(term[-1][0] == "alongside" for term in terms))
+        self.assertTrue(any(text.startswith("alongside=") for text in decision.details))
+        # 預設 0：成本項與說明都和原本相同。
+        self.assertFalse(any(text.startswith("alongside=") for text in plain.decision.details))
+        with self.assertRaises(ValueError):
+            RelativeOvertakingConfig(alongside_weight=-0.1)
+
+    def test_alongside_reward_needs_a_target_still_behind_and_reachable(self) -> None:
+        config = replace(self.config, alongside_weight=1.0)
+        cases = {
+            "already overlapping": (observation(self.track, "ego", 21.6, 0.0, 6.0), (self.front,)),
+            "too far for the horizon": (observation(self.track, "ego", 10.0, 0.0, 6.0), (self.front,)),
+            "no target": (self.ego, ()),
+        }
+        for name, (ego, others) in cases.items():
+            with self.subTest(name):
+                strategy = self.strategy(config)
+                strategy.update(ego, others, self.track, 0.0)
+                self.assertTrue(any(c.feasible for c in strategy.last_candidates))
+                self.assertTrue(all(c.alongside_cost == 0.0 for c in strategy.last_candidates))
+
     def test_progress_weight_scales_only_the_gap_term(self) -> None:
         plain = self.strategy()
         plain.update(self.ego, (self.front,), self.track, 0.0)

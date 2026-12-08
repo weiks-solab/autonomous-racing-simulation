@@ -1,5 +1,17 @@
 # 變更紀錄
 
+## 2026-12-08
+
+### 新增首次並排獎勵 alongside_weight（類別預設 0，main 也是 0，既有行為不變）
+
+- `RelativeOvertakingConfig.alongside_weight`（m）：自車在比較對象後方、碰撞框尚未縱向重疊時，取候選預測中第一次重疊的時間 t₁，J 加上 −w·(T−t₁)/T。
+  - 重疊判定同 overlap_rule：兩車碰撞框中心的縱向差小於碰撞框長的平均。
+  - 每個候選只給一次；已重疊、已領先、1 s 內追不到或沒有比較對象時為 0。只加在可行候選上，不影響碰撞剔除。
+  - relative_overtake 及繼承它的 interaction／rollout／paper_rollout_overtake 都可用；成本項與決策說明在權重 > 0 時多出 alongside。
+- main.py ④ `RELATIVE_OVERTAKING_CONFIG` 加入 `alongside_weight=0.0`，paper_rollout_overtake 沿用。
+- 新增 2 項測試（`tests/test_relative_overtaking.py`）。全套 513 項，9 項失敗，與修改前逐項相同。
+- 閉迴路評估：20 組成對中 w=4 對換邊、碰撞與超車時間沒有一致的影響，main 維持 0（[紀錄](reports/experiments/2026-12-08_alongside_reward/README.md)）。
+
 ## 2026-12-07
 
 ### 新增論文格式 GP coverage v1（測試用，非正式實驗；main 預設模型不變）

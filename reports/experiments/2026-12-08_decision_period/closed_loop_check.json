@@ -1,0 +1,18 @@
+{
+  "paired_20_paper": {
+    "compared": 20,
+    "identical": 20
+  },
+  "paired_20_relative": {
+    "compared": 20,
+    "identical": 20
+  },
+  "main_scene_paper": {
+    "compared": 1,
+    "identical": 1
+  },
+  "main_scene_relative": {
+    "compared": 1,
+    "identical": 1
+  }
+}

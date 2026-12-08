@@ -88,8 +88,8 @@ TRACK_WIDTH = 1.5
 
 # 每台車的 ID、起始 s 與巡航目標速度。可增加其他車；負 s 會繞回封閉賽道。
 VEHICLE_SPECS = (
-    VehicleSpec("vehicle-1", start_s=0.0, target_speed=3.4),
-    VehicleSpec("vehicle-2", start_s=4.0, target_speed=3.0),
+    VehicleSpec("vehicle-1", start_s=0.0, target_speed=4.5),
+    VehicleSpec("vehicle-2", start_s=4.0, target_speed=4.0),
  ##   VehicleSpec("vehicle-3", start_s=4.0, target_speed=9.0),
 )
 
@@ -173,6 +173,10 @@ RELATIVE_OVERTAKING_CONFIG = RelativeOvertakingConfig(
     safety_weight=0.0,    # 安全距離成本權重（1/m）；0 關閉，只比預測終點間距。
     safety_distance=0.5,   # 碰撞矩形間隙小於 0.5 m 時開始懲罰，越近越大。
     deviation_weight=0.0,  # 偏離中心線成本 w×mean(d²)（1/m）；0 關閉，尚未調參。
+    # 首次並排獎勵（m）：自車仍在前車後方時，預測中第一次碰撞框縱向重疊的時間 t₁ 越早，J 減去 w·(T−t₁)/T 越多；
+    # 每個候選只給一次，已重疊或已領先時不給。0 關閉，paper_rollout_overtake 也沿用此值。
+    # 20 組成對中 w=4 對換邊、碰撞與超車時間都沒有一致的影響，暫無建議值（reports/experiments/2026-12-08_alongside_reward）。
+    alongside_weight=0.0,
     responsibility=_RESPONSIBILITY,  # 啟用時取代矩形重疊剔除
     leader_penalty_weight=0.0,  # leader_soft 或 overlap_rule 下攻方不負責時的避碰懲罰（1/m）；尚未調參
 )

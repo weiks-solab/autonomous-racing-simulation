@@ -1,0 +1,22 @@
+{
+ "strategy": "relative_overtake",
+ "period": 0.2,
+ "wall_s": 37.3,
+ "attacker_decision": {
+  "n": 105,
+  "mean_ms": 190.6,
+  "median_ms": 199.2,
+  "p90_ms": 263.2,
+  "max_ms": 331.5
+ },
+ "defender_decision": {
+  "n": 350,
+  "mean_ms": 47.8,
+  "median_ms": 47.7,
+  "p90_ms": 72.5,
+  "max_ms": 86.8
+ },
+ "attacker_candidate_eval_total_per_decision_ms": 183.8,
+ "attacker_candidates_per_decision": 27.8,
+ "attacker_predict_other_per_decision_ms": 6.2
+}

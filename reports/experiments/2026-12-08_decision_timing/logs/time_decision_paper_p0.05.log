@@ -1,0 +1,22 @@
+{
+ "strategy": "paper_rollout_overtake",
+ "period": 0.05,
+ "wall_s": 237.4,
+ "attacker_decision": {
+  "n": 350,
+  "mean_ms": 546.8,
+  "median_ms": 574.0,
+  "p90_ms": 630.8,
+  "max_ms": 693.6
+ },
+ "defender_decision": {
+  "n": 350,
+  "mean_ms": 57.7,
+  "median_ms": 58.1,
+  "p90_ms": 69.8,
+  "max_ms": 88.3
+ },
+ "attacker_candidate_eval_total_per_decision_ms": 211.7,
+ "attacker_candidates_per_decision": 26.2,
+ "attacker_predict_other_per_decision_ms": 334.4
+}

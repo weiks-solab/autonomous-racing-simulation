@@ -28,7 +28,8 @@ from strategy.gp_prediction import GpRoute, predict_gp_trajectory
 from strategy.observations import VehicleObservation
 from strategy.offset_path import LateralManeuver, start_or_continue_maneuver
 from strategy.responsibility import (
-    PairPrediction, PositionUncertainty, ResponsibilityConfig, ResponsibilityResult, evaluate_responsibility,
+    PairPrediction, PositionUncertainty, ResponsibilityConfig, ResponsibilityResult, collision_length,
+    evaluate_responsibility,
 )
 
 
@@ -58,6 +59,9 @@ class RelativeOvertakingConfig:
     switch_weight: float = 0.0
     # 無單位；乘在終點間距 gap_T（＝前車 s − 自車 s，即自車進度）上。越大越重視進度，1 為原本的成本。
     progress_weight: float = 1.0
+    # m；首次並排獎勵的上限：自車仍在比較對象後方時，預測中第一次碰撞框縱向重疊的時間 t₁ 越早，
+    # 成本減去 w·(T−t₁)/T 越多；每個候選只給一次。0 表示不加。
+    alongside_weight: float = 0.0
 
     def __post_init__(self) -> None:
         if self.responsibility is not None and not isinstance(
@@ -67,7 +71,7 @@ class RelativeOvertakingConfig:
                          "decision_period", "prediction_horizon")
         require_nonnegative(self, "safety_margin", "speed_candidate_delta", "safety_weight",
                             "safety_distance", "deviation_weight", "leader_penalty_weight",
-                            "switch_weight", "progress_weight")
+                            "switch_weight", "progress_weight", "alongside_weight")
         require_finite_values(self, "candidate_offsets")
         require_nonnegative_values(self, "extra_speed_candidate_deltas")
         check_target_count(self.lateral_target_count)
@@ -85,6 +89,7 @@ class RelativeCandidate:
     leader_cost: float = 0.0  # 已乘上 leader_penalty_weight；自車在前時的避碰懲罰
     switch_cost: float = 0.0  # 換目標 d 時為 switch_weight，否則 0
     progress_weight: float = 1.0  # 乘在 gap_T 上的權重
+    alongside_cost: float = 0.0  # ≤0，已乘上 alongside_weight；首次並排越早越負
 
     def __post_init__(self) -> None:
         validate_speed_limit(self.speed_limit)
@@ -103,7 +108,7 @@ class RelativeCandidate:
         if not self.feasible:
             raise ValueError("collision-rejected candidates do not have a cost")
         return (self.weighted_gap + self.safety_cost + self.deviation_cost + self.leader_cost
-                + self.switch_cost)
+                + self.switch_cost + self.alongside_cost)
 
     @property
     def weighted_gap(self) -> float:
@@ -333,6 +338,33 @@ class RelativeOvertakingStrategy:
         """對方位置的不確定性橢圓；預設沒有，維持圓形約束。子類別可依自己的預測提供。"""
         return None
 
+    def _alongside_reward(
+        self, vehicle: VehicleObservation, prediction: BicyclePrediction,
+        others: Sequence[VehicleObservation], track: Track,
+    ) -> float:
+        """首次並排獎勵（≤0）：只看比較對象；決策當下已重疊或已領先時沒有「首次」，回傳 0。
+
+        並排＝兩車碰撞框中心的縱向差 Δs 小於碰撞框長的平均 L̄，與 overlap_rule「重疊中」相同。
+        t₁ 為預測中第一次並排的時間，獎勵 w·(T−t₁)/T：越早越大，落在時域末端時趨近 0。
+        """
+        if self.config.alongside_weight == 0.0 or self.target_state is None:
+            return 0.0
+        target = next((other for other in others if other.vehicle_id == self.target_state.vehicle_id), None)
+        if target is None:
+            return 0.0
+        # Δs 以後軸 s 計算，補上兩車後軸到碰撞框中心的距離差（同 responsibility.center_gap_now）。
+        delta_s = (self._relative_progress(vehicle, target, prediction, track_length(track))
+                   + target.geometry.rear_axle_to_center - vehicle.geometry.rear_axle_to_center)
+        half_sum = (collision_length(vehicle.geometry) + collision_length(target.geometry)) / 2.0
+        if delta_s[0] < half_sum:
+            return 0.0
+        hits = np.flatnonzero(delta_s[1:] < half_sum)
+        if len(hits) == 0:
+            return 0.0
+        times = prediction.times
+        first = times[hits[0] + 1]
+        return -self.config.alongside_weight * (times[-1] - first) / (times[-1] - times[0])
+
     def _deviation_cost(self, prediction: BicyclePrediction) -> float:
         """偏離中心線成本：預測各點 d 的平方取平均；t=0 各候選相同，不列入。"""
         if self.config.deviation_weight == 0.0:
@@ -376,6 +408,7 @@ class RelativeOvertakingStrategy:
             # 最單純的換目標成本：目標 d 與目前決策不同就加固定值，不看換多遠。
             switch_cost=(self.config.switch_weight
                          if maneuver.target_d != self.decision.target_d else 0.0),
+            alongside_cost=self._alongside_reward(vehicle, prediction, others, track),
         )
 
     def _speed_limits(
@@ -403,6 +436,8 @@ class RelativeOvertakingStrategy:
             extra += (f"leader={best.leader_cost:.2f}",)
         if self.config.switch_weight > 0.0:
             extra += (f"switch={best.switch_cost:.2f}",)
+        if self.config.alongside_weight > 0.0:
+            extra += (f"alongside={best.alongside_cost:.2f}",)
         if no_target:
             if not extra:
                 return ("no target vehicle; collision filtering only",)
@@ -425,6 +460,8 @@ class RelativeOvertakingStrategy:
             terms += (("leader", candidate.leader_cost),)
         if self.config.switch_weight > 0.0:
             terms += (("switch", candidate.switch_cost),)
+        if self.config.alongside_weight > 0.0:
+            terms += (("alongside", candidate.alongside_cost),)
         # 不另放 total：候選標籤會把各項加總成 J。
         return terms
 

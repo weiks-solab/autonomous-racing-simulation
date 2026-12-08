@@ -1,0 +1,382 @@
+{
+  "paired_20": {
+    "paper_p0.05": {
+      "episodes": 20,
+      "episodes_with_lead": 20,
+      "first_lead_s_median": 8.38,
+      "body_contact_steps_total": 22,
+      "episodes_with_body_contact": 4,
+      "body_contact_events": 4,
+      "contact_events_longitudinal": 2,
+      "contact_events_side": 2,
+      "contact_events_attacker_ahead": 1,
+      "collision_steps": 697,
+      "no_feasible": 15,
+      "target_switches": 809,
+      "side_switches_before_lead_all_rejected": 3,
+      "side_switches_before_lead_same_speed_rejected": 149,
+      "side_switches_before_lead_same_speed_feasible": 24,
+      "target_switches_before_lead_voluntary": 765,
+      "decisions": 7000,
+      "decisions_before_lead": 2848,
+      "gp_used": 3151,
+      "episodes_with_box_overlap": 18,
+      "seconds_per_decision_mean": 0.534,
+      "wall_seconds_mean": 186.9,
+      "side_switches_before_lead_total": 176,
+      "front_d_mae_all_0.5s": 0.0637,
+      "front_d_mae_n_all_0.5s": 2468,
+      "front_d_mae_gp_0.5s": 0.067,
+      "front_d_mae_n_gp_0.5s": 2313,
+      "front_d_mae_all_1s": 0.1405,
+      "front_d_mae_n_all_1s": 2468,
+      "front_d_mae_gp_1s": 0.1432,
+      "front_d_mae_n_gp_1s": 2313
+    },
+    "paper_p0.2": {
+      "episodes": 20,
+      "episodes_with_lead": 19,
+      "first_lead_s_median": 8.6,
+      "body_contact_steps_total": 43,
+      "episodes_with_body_contact": 5,
+      "body_contact_events": 6,
+      "contact_events_longitudinal": 3,
+      "contact_events_side": 3,
+      "contact_events_attacker_ahead": 0,
+      "collision_steps": 1037,
+      "no_feasible": 18,
+      "target_switches": 357,
+      "side_switches_before_lead_all_rejected": 1,
+      "side_switches_before_lead_same_speed_rejected": 69,
+      "side_switches_before_lead_same_speed_feasible": 15,
+      "target_switches_before_lead_voluntary": 328,
+      "decisions": 2100,
+      "decisions_before_lead": 985,
+      "gp_used": 1051,
+      "episodes_with_box_overlap": 18,
+      "seconds_per_decision_mean": 0.8861,
+      "wall_seconds_mean": 93.0,
+      "side_switches_before_lead_total": 85,
+      "front_d_mae_all_0.5s": 0.0709,
+      "front_d_mae_n_all_0.5s": 878,
+      "front_d_mae_gp_0.5s": 0.0737,
+      "front_d_mae_n_gp_0.5s": 815,
+      "front_d_mae_all_1s": 0.1494,
+      "front_d_mae_n_all_1s": 876,
+      "front_d_mae_gp_1s": 0.1532,
+      "front_d_mae_n_gp_1s": 813
+    },
+    "relative_p0.05": {
+      "episodes": 20,
+      "episodes_with_lead": 20,
+      "first_lead_s_median": 6.98,
+      "body_contact_steps_total": 117,
+      "episodes_with_body_contact": 9,
+      "body_contact_events": 11,
+      "contact_events_longitudinal": 8,
+      "contact_events_side": 3,
+      "contact_events_attacker_ahead": 2,
+      "collision_steps": 783,
+      "no_feasible": 40,
+      "target_switches": 318,
+      "side_switches_before_lead_all_rejected": 2,
+      "side_switches_before_lead_same_speed_rejected": 8,
+      "side_switches_before_lead_same_speed_feasible": 15,
+      "target_switches_before_lead_voluntary": 269,
+      "decisions": 7000,
+      "decisions_before_lead": 2446,
+      "gp_used": 0,
+      "episodes_with_box_overlap": 19,
+      "seconds_per_decision_mean": 0.1938,
+      "wall_seconds_mean": 67.8,
+      "side_switches_before_lead_total": 25,
+      "front_d_mae_all_0.5s": 0.1221,
+      "front_d_mae_n_all_0.5s": 2088,
+      "front_d_mae_gp_0.5s": null,
+      "front_d_mae_n_gp_0.5s": 0,
+      "front_d_mae_all_1s": 0.2069,
+      "front_d_mae_n_all_1s": 2088,
+      "front_d_mae_gp_1s": null,
+      "front_d_mae_n_gp_1s": 0
+    },
+    "relative_p0.2": {
+      "episodes": 20,
+      "episodes_with_lead": 19,
+      "first_lead_s_median": 7.64,
+      "body_contact_steps_total": 453,
+      "episodes_with_body_contact": 13,
+      "body_contact_events": 33,
+      "contact_events_longitudinal": 18,
+      "contact_events_side": 15,
+      "contact_events_attacker_ahead": 1,
+      "collision_steps": 1232,
+      "no_feasible": 60,
+      "target_switches": 310,
+      "side_switches_before_lead_all_rejected": 4,
+      "side_switches_before_lead_same_speed_rejected": 13,
+      "side_switches_before_lead_same_speed_feasible": 14,
+      "target_switches_before_lead_voluntary": 271,
+      "decisions": 2100,
+      "decisions_before_lead": 948,
+      "gp_used": 0,
+      "episodes_with_box_overlap": 18,
+      "seconds_per_decision_mean": 0.3726,
+      "wall_seconds_mean": 39.1,
+      "side_switches_before_lead_total": 31,
+      "front_d_mae_all_0.5s": 0.1443,
+      "front_d_mae_n_all_0.5s": 876,
+      "front_d_mae_gp_0.5s": null,
+      "front_d_mae_n_gp_0.5s": 0,
+      "front_d_mae_all_1s": 0.2472,
+      "front_d_mae_n_all_1s": 874,
+      "front_d_mae_gp_1s": null,
+      "front_d_mae_n_gp_1s": 0
+    }
+  },
+  "main_scene": {
+    "paper_p0.05": {
+      "episodes": 1,
+      "episodes_with_lead": 1,
+      "first_lead_s_median": 20.26,
+      "body_contact_steps_total": 10,
+      "episodes_with_body_contact": 1,
+      "body_contact_events": 3,
+      "contact_events_longitudinal": 0,
+      "contact_events_side": 3,
+      "contact_events_attacker_ahead": 0,
+      "collision_steps": 200,
+      "no_feasible": 2,
+      "target_switches": 66,
+      "side_switches_before_lead_all_rejected": 1,
+      "side_switches_before_lead_same_speed_rejected": 12,
+      "side_switches_before_lead_same_speed_feasible": 2,
+      "target_switches_before_lead_voluntary": 65,
+      "decisions": 350,
+      "decisions_before_lead": 338,
+      "gp_used": 341,
+      "episodes_with_box_overlap": 1,
+      "seconds_per_decision_mean": 0.9901,
+      "wall_seconds_mean": 346.5,
+      "side_switches_before_lead_total": 15,
+      "front_d_mae_all_0.5s": 0.044,
+      "front_d_mae_n_all_0.5s": 321,
+      "front_d_mae_gp_0.5s": 0.045,
+      "front_d_mae_n_gp_0.5s": 312,
+      "front_d_mae_all_1s": 0.0965,
+      "front_d_mae_n_all_1s": 321,
+      "front_d_mae_gp_1s": 0.098,
+      "front_d_mae_n_gp_1s": 312
+    },
+    "paper_p0.2": {
+      "episodes": 1,
+      "episodes_with_lead": 1,
+      "first_lead_s_median": 12.66,
+      "body_contact_steps_total": 0,
+      "episodes_with_body_contact": 0,
+      "body_contact_events": 0,
+      "contact_events_longitudinal": 0,
+      "contact_events_side": 0,
+      "contact_events_attacker_ahead": 0,
+      "collision_steps": 25,
+      "no_feasible": 3,
+      "target_switches": 16,
+      "side_switches_before_lead_all_rejected": 0,
+      "side_switches_before_lead_same_speed_rejected": 0,
+      "side_switches_before_lead_same_speed_feasible": 0,
+      "target_switches_before_lead_voluntary": 15,
+      "decisions": 105,
+      "decisions_before_lead": 64,
+      "gp_used": 69,
+      "episodes_with_box_overlap": 1,
+      "seconds_per_decision_mean": 1.1528,
+      "wall_seconds_mean": 121.0,
+      "side_switches_before_lead_total": 0,
+      "front_d_mae_all_0.5s": 0.0311,
+      "front_d_mae_n_all_0.5s": 48,
+      "front_d_mae_gp_0.5s": 0.0325,
+      "front_d_mae_n_gp_0.5s": 46,
+      "front_d_mae_all_1s": 0.0861,
+      "front_d_mae_n_all_1s": 48,
+      "front_d_mae_gp_1s": 0.0898,
+      "front_d_mae_n_gp_1s": 46
+    },
+    "relative_p0.05": {
+      "episodes": 1,
+      "episodes_with_lead": 1,
+      "first_lead_s_median": 11.04,
+      "body_contact_steps_total": 15,
+      "episodes_with_body_contact": 1,
+      "body_contact_events": 2,
+      "contact_events_longitudinal": 2,
+      "contact_events_side": 0,
+      "contact_events_attacker_ahead": 0,
+      "collision_steps": 46,
+      "no_feasible": 4,
+      "target_switches": 21,
+      "side_switches_before_lead_all_rejected": 0,
+      "side_switches_before_lead_same_speed_rejected": 0,
+      "side_switches_before_lead_same_speed_feasible": 0,
+      "target_switches_before_lead_voluntary": 19,
+      "decisions": 350,
+      "decisions_before_lead": 185,
+      "gp_used": 0,
+      "episodes_with_box_overlap": 1,
+      "seconds_per_decision_mean": 0.1834,
+      "wall_seconds_mean": 64.2,
+      "side_switches_before_lead_total": 0,
+      "front_d_mae_all_0.5s": 0.1042,
+      "front_d_mae_n_all_0.5s": 177,
+      "front_d_mae_gp_0.5s": null,
+      "front_d_mae_n_gp_0.5s": 0,
+      "front_d_mae_all_1s": 0.1758,
+      "front_d_mae_n_all_1s": 177,
+      "front_d_mae_gp_1s": null,
+      "front_d_mae_n_gp_1s": 0
+    },
+    "relative_p0.2": {
+      "episodes": 1,
+      "episodes_with_lead": 0,
+      "first_lead_s_median": null,
+      "body_contact_steps_total": 66,
+      "episodes_with_body_contact": 1,
+      "body_contact_events": 5,
+      "contact_events_longitudinal": 3,
+      "contact_events_side": 2,
+      "contact_events_attacker_ahead": 0,
+      "collision_steps": 146,
+      "no_feasible": 9,
+      "target_switches": 28,
+      "side_switches_before_lead_all_rejected": 1,
+      "side_switches_before_lead_same_speed_rejected": 1,
+      "side_switches_before_lead_same_speed_feasible": 1,
+      "target_switches_before_lead_voluntary": 23,
+      "decisions": 105,
+      "decisions_before_lead": 105,
+      "gp_used": 0,
+      "episodes_with_box_overlap": 1,
+      "seconds_per_decision_mean": 0.4902,
+      "wall_seconds_mean": 51.5,
+      "side_switches_before_lead_total": 3,
+      "front_d_mae_all_0.5s": 0.1243,
+      "front_d_mae_n_all_0.5s": 103,
+      "front_d_mae_gp_0.5s": null,
+      "front_d_mae_n_gp_0.5s": 0,
+      "front_d_mae_all_1s": 0.2342,
+      "front_d_mae_n_all_1s": 101,
+      "front_d_mae_gp_1s": null,
+      "front_d_mae_n_gp_1s": 0
+    }
+  },
+  "period_0.2_vs_0.05": {
+    "paper": {
+      "body_contact_steps": {
+        "lower": 4,
+        "same": 11,
+        "higher": 5
+      },
+      "collision_steps": {
+        "lower": 4,
+        "same": 2,
+        "higher": 14
+      },
+      "first_lead_s": {
+        "lower": 8,
+        "same": 0,
+        "higher": 12
+      },
+      "side_switches_before_lead_same_speed_rejected": {
+        "lower": 16,
+        "same": 0,
+        "higher": 4
+      },
+      "target_switches": {
+        "lower": 20,
+        "same": 0,
+        "higher": 0
+      }
+    },
+    "relative": {
+      "body_contact_steps": {
+        "lower": 3,
+        "same": 5,
+        "higher": 12
+      },
+      "collision_steps": {
+        "lower": 7,
+        "same": 1,
+        "higher": 12
+      },
+      "first_lead_s": {
+        "lower": 9,
+        "same": 0,
+        "higher": 11
+      },
+      "side_switches_before_lead_same_speed_rejected": {
+        "lower": 3,
+        "same": 12,
+        "higher": 5
+      },
+      "target_switches": {
+        "lower": 11,
+        "same": 0,
+        "higher": 9
+      }
+    }
+  },
+  "paper_vs_relative": {
+    "p0.05": {
+      "body_contact_steps": {
+        "lower": 9,
+        "same": 8,
+        "higher": 3
+      },
+      "collision_steps": {
+        "lower": 11,
+        "same": 0,
+        "higher": 9
+      },
+      "first_lead_s": {
+        "lower": 5,
+        "same": 0,
+        "higher": 15
+      },
+      "side_switches_before_lead_same_speed_rejected": {
+        "lower": 0,
+        "same": 1,
+        "higher": 19
+      },
+      "target_switches": {
+        "lower": 1,
+        "same": 0,
+        "higher": 19
+      }
+    },
+    "p0.2": {
+      "body_contact_steps": {
+        "lower": 12,
+        "same": 6,
+        "higher": 2
+      },
+      "collision_steps": {
+        "lower": 9,
+        "same": 0,
+        "higher": 11
+      },
+      "first_lead_s": {
+        "lower": 10,
+        "same": 0,
+        "higher": 10
+      },
+      "side_switches_before_lead_same_speed_rejected": {
+        "lower": 2,
+        "same": 2,
+        "higher": 16
+      },
+      "target_switches": {
+        "lower": 9,
+        "same": 2,
+        "higher": 9
+      }
+    }
+  }
+}

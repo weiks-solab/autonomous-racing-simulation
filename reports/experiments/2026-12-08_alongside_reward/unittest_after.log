@@ -1,0 +1,77 @@
+........................................F............F..................................................................................................................................................................................................................................................................................................................................................................................................................................................................F.....
+======================================================================
+FAIL: test_strategy_table_switches_between_cost_and_original_attack (tests.test_cost_overtaking_integration.CostOvertakingIntegrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_cost_overtaking_integration.py", line 35, in test_strategy_table_switches_between_cost_and_original_attack
+    self.assertEqual(len(snapshot.candidates), 5)
+AssertionError: 3 != 5
+
+======================================================================
+FAIL: test_passive_vehicle_is_unchanged_and_defender_actually_moves (tests.test_defending_integration.DefendingIntegrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_defending_integration.py", line 81, in test_passive_vehicle_is_unchanged_and_defender_actually_moves
+    self.assertGreater(maximum_change, 0.1)
+AssertionError: np.float64(0.0) not greater than 0.1
+
+======================================================================
+FAIL: test_no_defense_for_ahead_alongside_far_or_unspecified_vehicle (tests.test_defending_strategy.DefendingStrategyTests) (others=(VehicleObservation(vehicle_id='ego', state=VehicleState(x=19.95, y=0.6, yaw=0.0, velocity=5.0), track_position=TrackPosition(s=19.950000000000003, d=0.6, centerline_index=0), geometry=VehicleGeometry(length=0.55, width=0.3, rear_axle_to_center=0.12, collision=None), maneuver=None),))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_defending_strategy.py", line 115, in test_no_defense_for_ahead_alongside_far_or_unspecified_vehicle
+    self.assertIs(decision.mode, DefenseMode.CRUISE)
+AssertionError: <DefenseMode.DEFEND: 'defend'> is not <DefenseMode.CRUISE: 'cruise'>
+
+======================================================================
+FAIL: test_no_defense_for_ahead_alongside_far_or_unspecified_vehicle (tests.test_defending_strategy.DefendingStrategyTests) (others=(VehicleObservation(vehicle_id='ego', state=VehicleState(x=19.0, y=0.6, yaw=0.0, velocity=5.0), track_position=TrackPosition(s=19.0, d=0.6, centerline_index=0), geometry=VehicleGeometry(length=0.55, width=0.3, rear_axle_to_center=0.12, collision=None), maneuver=None),))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_defending_strategy.py", line 115, in test_no_defense_for_ahead_alongside_far_or_unspecified_vehicle
+    self.assertIs(decision.mode, DefenseMode.CRUISE)
+AssertionError: <DefenseMode.DEFEND: 'defend'> is not <DefenseMode.CRUISE: 'cruise'>
+
+======================================================================
+FAIL: test_lateral_paths_remain_trackable_through_all_four_corners (tests.test_track_switching.TrackSwitchingTests) (offset=-0.6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_track_switching.py", line 65, in test_lateral_paths_remain_trackable_through_all_four_corners
+    self.assertLess(abs(world_to_track(corner, track).d), track.width / 2)
+AssertionError: 0.7521791178193746 not less than 0.75
+
+======================================================================
+FAIL: test_lateral_paths_remain_trackable_through_all_four_corners (tests.test_track_switching.TrackSwitchingTests) (offset=0.6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_track_switching.py", line 65, in test_lateral_paths_remain_trackable_through_all_four_corners
+    self.assertLess(abs(world_to_track(corner, track).d), track.width / 2)
+AssertionError: 0.7521791178193746 not less than 0.75
+
+======================================================================
+FAIL: test_blit_processes_events_without_pause_or_repeated_show (tests.test_visualizer.SimulationVisualizerTests) (interval=0.001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_visualizer.py", line 110, in test_blit_processes_events_without_pause_or_repeated_show
+    self.assertEqual(draw.call_count, 1)
+AssertionError: 4 != 1
+
+======================================================================
+FAIL: test_blit_processes_events_without_pause_or_repeated_show (tests.test_visualizer.SimulationVisualizerTests) (interval=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_visualizer.py", line 110, in test_blit_processes_events_without_pause_or_repeated_show
+    self.assertEqual(draw.call_count, 1)
+AssertionError: 4 != 1
+
+======================================================================
+FAIL: test_realtime_reuses_background_and_rebuilds_after_view_changes (tests.test_visualizer.SimulationVisualizerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kevin\OneDrive\Desktop\project\racing_sim\tests\test_visualizer.py", line 53, in test_realtime_reuses_background_and_rebuilds_after_view_changes
+    self.assertIs(visualizer._background, cached)
+AssertionError: <matplotlib.backends._backend_agg.BufferRegion object at 0x00000189EF7F3430> is not <matplotlib.backends._backend_agg.BufferRegion object at 0x00000189F1BBE2F0>
+
+----------------------------------------------------------------------
+Ran 513 tests in 228.050s
+
+FAILED (failures=9)

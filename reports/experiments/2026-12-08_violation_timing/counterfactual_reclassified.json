@@ -1,0 +1,13 @@
+{
+  "flips": 290,
+  "all_rejected": 6,
+  "same_speed_rejected": 239,
+  "same_speed_feasible": 45,
+  "same_speed_rejected_chosen_cruise": 218,
+  "same_speed_rejected_old_only_slower": 239,
+  "same_speed_rejected_cost_gap_m_p25_50_75": [
+    1.16,
+    1.79,
+    3.19
+  ]
+}
