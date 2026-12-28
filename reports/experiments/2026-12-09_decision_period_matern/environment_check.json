@@ -1,0 +1,24 @@
+{
+  "relative_p0.05": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "paper_model": null
+  },
+  "paper_p0.2": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "matern_bundle": {
+    "front_delta_s__kernel_kind": "matern",
+    "front_delta_s__nu": "1.5",
+    "front_delta_d__kernel_kind": "matern",
+    "front_delta_d__nu": "1.5",
+    "front_delta_heading_error__kernel_kind": "matern",
+    "front_delta_heading_error__nu": "1.5",
+    "front_delta_speed__kernel_kind": "matern",
+    "front_delta_speed__nu": "1.5"
+  }
+}

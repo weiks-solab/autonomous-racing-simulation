@@ -162,7 +162,7 @@ RELATIVE_OVERTAKING_CONFIG = RelativeOvertakingConfig(
     lateral_target_count=LATERAL_TARGET_COUNT,
     detection_range=6.0,  # 新前車的選取範圍；超車後仍保留原比較對象。
     transition_length=3.0,
-    decision_period=0.05,
+    decision_period=0.2,
     prediction_horizon=1.0,
     safety_margin=0.0,
     # 啟用速度候選時，每條橫向路徑都搭配巡航與下列低速，一起比較成本。
@@ -266,8 +266,8 @@ ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
 # 每次決策約 0.8 s（10 步 × 4 個 GP × 25 列），21 s 的場景約需 5 分鐘，建議用 --replay。
 # 精簡檔已進 Git；完整 pkl 只在本機（models/gp/paper_format_20261125/model.pkl）。版本見 models/registry.md。
 # Matérn ν=1.5 版只差 kernel，閉迴路碰撞比 RBF 多（reports/experiments/2026-12-02_current_setup）
-PAPER_GP_MODEL_PATH = "models/compact/paper_gp_v1.npz"
-# PAPER_GP_MODEL_PATH = "models/compact/paper_gp_matern_v1.npz"
+# PAPER_GP_MODEL_PATH = "models/compact/paper_gp_v1.npz"
+PAPER_GP_MODEL_PATH = "models/compact/paper_gp_matern_v1.npz"
 # coverage 版（測試用，非正式實驗）：coverage 賽道正向＋鏡像、路寬 1.5 的資料，曲率範圍 ±0.52 1/m（含右彎與 S 彎）；
 # 見 reports/experiments/2026-12-07_coverage_gp。
 # PAPER_GP_MODEL_PATH = "models/compact/paper_gp_coverage_v1.npz"

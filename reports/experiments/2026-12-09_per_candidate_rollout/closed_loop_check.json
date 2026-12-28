@@ -1,0 +1,13 @@
+{
+  "relative_gap": true,
+  "collision_steps": true,
+  "body_contact_steps": true,
+  "decisions_identical": true,
+  "paper_model": "models/compact/paper_gp_v1.npz",
+  "alongside_weight": 0.0,
+  "decision_period": 0.2,
+  "gp_decisions": 72,
+  "rollout_checks": 8,
+  "rollout_check_max_m": 7.040590332962893e-12,
+  "wall_seconds": 90.5
+}

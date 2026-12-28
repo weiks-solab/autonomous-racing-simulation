@@ -1,0 +1,70 @@
+{
+  "episodes": 20,
+  "shadow": {
+    "h0.3": {
+      "decisions_behind": 2468,
+      "decisions_with_softened_candidates": 1468,
+      "decisions_where_softened_could_win": 1011,
+      "decisions_softened_wins_without_penalty": 26,
+      "no_feasible_decisions_with_softened_candidate": 0,
+      "critical_weight_p10_25_50_75_90": [
+        6.86,
+        40.78,
+        224.48,
+        2538.02,
+        28135.07
+      ]
+    },
+    "h0.5": {
+      "decisions_behind": 2468,
+      "decisions_with_softened_candidates": 1200,
+      "decisions_where_softened_could_win": 801,
+      "decisions_softened_wins_without_penalty": 21,
+      "no_feasible_decisions_with_softened_candidate": 0,
+      "critical_weight_p10_25_50_75_90": [
+        15.31,
+        60.51,
+        312.65,
+        3281.44,
+        35125.45
+      ]
+    }
+  },
+  "pooled_critical_weight_p25_50_75": [
+    48.815,
+    269.689,
+    2868.665
+  ],
+  "chosen_weights": [
+    50.0,
+    300.0,
+    3000.0
+  ],
+  "reference_cost_m": {
+    "w50": {
+      "e0.1_whole_soft_h0.3": 0.35,
+      "e0.1_whole_soft_h0.5": 0.25,
+      "e0.34_for_0.4s": 2.312
+    },
+    "w300": {
+      "e0.1_whole_soft_h0.3": 2.1,
+      "e0.1_whole_soft_h0.5": 1.5,
+      "e0.34_for_0.4s": 13.872
+    },
+    "w3000": {
+      "e0.1_whole_soft_h0.3": 21.0,
+      "e0.1_whole_soft_h0.5": 15.0,
+      "e0.34_for_0.4s": 138.72
+    }
+  },
+  "reproduces_12_08": {
+    "paired_20": {
+      "compared": 20,
+      "identical": 20
+    },
+    "main_scene": {
+      "compared": 1,
+      "identical": 1
+    }
+  }
+}

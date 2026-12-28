@@ -109,3 +109,7 @@ python evaluate.py summarize                                 # summary.json、pe
 
 - 進 Git：[evaluate.py](evaluate.py)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[closed_loop_check.json](closed_loop_check.json)、[decision_period.png](decision_period.png)。
 - 只在本機：`runs/`、`runs_main/`、`logs/`。
+
+## 後續
+
+- 12/09 以同條件補測 Matérn 版四輸出 GP，見 [Matérn 補測](../2026-12-09_decision_period_matern/README.md)。
