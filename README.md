@@ -273,7 +273,9 @@ GP_MODEL_PATHS = {
 ### 論文方式：paper_rollout_overtake
 
 在 `STRATEGY_ASSIGNMENTS` 指派 `StrategyAssignment("paper_rollout_overtake")`。
-它使用論文格式一步 GP（`PAPER_GP_MODEL_PATH`，精簡檔已進 Git），設定在 `main.py` ⑤-4 `PAPER_ROLLOUT_OVERTAKING_CONFIG`。
+它使用論文格式一步 GP，設定在 `main.py` ⑤-4：
+- 模型：`PAPER_GP_MODEL` 填 `PAPER_GP_MODELS` 的名稱（`"rbf"`、`"matern"`、`"coverage"`），精簡檔已進 Git。
+- `PAPER_ROLLOUT_OVERTAKING_CONFIG`：候選、成本與避撞責任沿用 ④ 的 `RELATIVE_OVERTAKING_CONFIG`，常調的項目（決策週期、分段避撞）在 `relative=replace(...)` 中列出，其餘改 ④。
 做法參照 Lee et al.（RA-L 2024），規劃器沿用候選＋Pure Pursuit，不是論文的 MPCC。
 
 1. 取上一次決策選中候選的預測軌跡，對齊到現在（同 rollout_overtake）。
@@ -282,12 +284,13 @@ GP_MODEL_PATHS = {
    - 自車狀態：第 0 步用實際觀測，之後取上一步軌跡。
 3. 樣本平均當作前車預測，用於成本與避撞檢查。避撞責任的圓 r_col 改成橢圓：沿賽道半軸 r_col＋kσ_s、橫向半軸 r_col＋kσ_d，k 預設 2。
 4. 候選與成本同 `relative_overtake`。因為沒有 d_target，候選不必限定訓練過的目標。
-   main 另加換目標成本 `switch_weight`，目前為 0.3（0.5 與 0.3 的差別見 [換目標成本實驗](reports/experiments/2026-11-25_paper_switch_cost/README.md)）。
+   換目標成本 `switch_weight` 目前與 relative_overtake 相同為 0（0.5 與 0.3 的差別見 [換目標成本實驗](reports/experiments/2026-11-25_paper_switch_cost/README.md)）。
+   可選的分段避撞見「避撞責任約束」下的[分段避撞](#分段避撞近期硬剔除遠期侵入成本)。
 5. 退回：
    - 第一次決策、歷史不足或第 0 步超出 GP 訓練範圍時，退回定速等 d，此時決策與 `relative_overtake` 相同。
    - 後段超出範圍的樣本改為等速等 d 前進。
-6. 每次決策約 0.8 s；21 s 的場景要算數分鐘，建議用 `--replay`。
-   - `mean_only=True` 時只用 GP 平均推一條軌跡、不抽樣，推演約快 4 倍，但沒有 σ，不能開橢圓。
+6. main 用 `mean_only=True`：只用 GP 平均推一條軌跡、不抽樣，推演約快 4 倍，但沒有 σ，不能開橢圓（`ellipse_sigma` 須為 0）。
+   - 每次決策約 0.57 s；21 s 的場景在決策週期 0.05 s 約 3 分鐘、0.2 s 約 1.5 分鐘，建議用 `--replay`。
 
 模型載入在 `strategy/paper_gp.py`，策略在 `strategy/paper_rollout_overtaking.py`。
 單場示範見 [paper_rollout_overtake 示範](reports/experiments/2026-11-25_paper_rollout_overtake/README.md)。
@@ -724,7 +727,7 @@ main 在參數區④設定，paper_rollout_overtake 沿用同一值；尚未調�
 
 可選的換目標成本 `switch_weight`（m，類別預設 0）：
 - 候選的目標 d 與目前決策不同時，J 加上這個固定值，不看換多遠。
-- main 只在 paper_rollout_overtake（⑤-4）設定（目前 0.3），relative_overtake 維持 0。
+- main 的 relative_overtake 與 paper_rollout_overtake 目前都是 0。
 
 可選的首次並排獎勵 `alongside_weight`（m，類別預設 0）：
 - 只看比較對象。決策當下自車在後方、碰撞框尚未縱向重疊時，取候選預測中第一次重疊的時間 t₁，J 加上 −w·(T−t₁)/T。
@@ -971,6 +974,24 @@ g = b²·[(Δt/a)² + (Δn/b)²] − b² − ℓ(Δs)     a=ellipse_longitudinal
 
 候選圖中被剔除的候選顯示 `responsibility violation with <車輛> @ <秒>`。
 量測與限制見 [實驗紀錄](reports/experiments/2026-11-23_collision_responsibility/README.md)。
+
+### 分段避撞：近期硬剔除、遠期侵入成本
+
+`RelativeOvertakingConfig.hard_horizon`（s，類別預設 None）與 `soft_violation_weight`（m，類別預設 0）。
+relative_overtake 及繼承它的 interaction／rollout／paper_rollout_overtake 都可用，需要 `overlap_rule=True`。
+
+```text
+ρ_k = √(1 + g_k / c²)        c = ellipse_lateral（shape="ellipse"）或 r_col（circle）；g 不套 ℓ
+e_k = max(0, 1 − ρ_k)         避撞範圍的侵入；橢圓 0.65／0.45 m 時 e≈0.1 起碰撞框重疊
+0 < t_k ≤ hard_horizon：      負責的對象 g_k < 0 即剔除（同原本）
+t_k > hard_horizon：          不剔除，J 加 soft_violation_weight · (1/N) Σ e_k²，N = 時域內 k≥1 的點數
+```
+
+- `hard_horizon=None`：整個時域硬剔除，與原本完全相同。
+- 不負責的對象（自車已完全領先）仍只計 leader 懲罰。interaction_overtake 的 ±kσ 邊界軌跡也只在硬段剔除。
+- 候選圖的成本項顯示 `soft_violation`，決策說明多 `soft=`。
+- main 在 ⑤-4 只給 paper_rollout_overtake 設定，預設 `hard_horizon=None`。改成 0.3 或 0.5 即啟用，權重見 `soft_violation_weight`。
+- 20 組閉迴路（RBF、決策週期 0.05 s；0.3／0.5 s × 權重 50／300／3000 m）：首次領先前換邊一致減少（176 → 53～126 次），首次領先提前；車身接觸與零接觸成功率沒有一致變化。權重由原版閉迴路的單步臨界權重分佈選定，見[實驗紀錄](reports/experiments/2026-12-28_staged_responsibility/README.md)。
 
 ## 預測與限制
 

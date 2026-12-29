@@ -62,6 +62,11 @@ class RelativeOvertakingConfig:
     # m；首次並排獎勵的上限：自車仍在比較對象後方時，預測中第一次碰撞框縱向重疊的時間 t₁ 越早，
     # 成本減去 w·(T−t₁)/T 越多；每個候選只給一次。0 表示不加。
     alongside_weight: float = 0.0
+    # s；分段避撞。None：整個預測時域都硬剔除（原本的作法）。設定後只在 0～hard_horizon 硬剔除，
+    # 之後的違反改成成本 soft_violation_weight·(1/N)Σe²（e＝避撞範圍的侵入 1−ρ）。需要 responsibility.overlap_rule。
+    hard_horizon: float | None = None
+    # m；分段避撞的侵入成本權重，hard_horizon 為 None 時不使用。
+    soft_violation_weight: float = 0.0
 
     def __post_init__(self) -> None:
         if self.responsibility is not None and not isinstance(
@@ -71,7 +76,10 @@ class RelativeOvertakingConfig:
                          "decision_period", "prediction_horizon")
         require_nonnegative(self, "safety_margin", "speed_candidate_delta", "safety_weight",
                             "safety_distance", "deviation_weight", "leader_penalty_weight",
-                            "switch_weight", "progress_weight", "alongside_weight")
+                            "switch_weight", "progress_weight", "alongside_weight",
+                            "soft_violation_weight")
+        if self.hard_horizon is not None:
+            require_positive(self, "hard_horizon")
         require_finite_values(self, "candidate_offsets")
         require_nonnegative_values(self, "extra_speed_candidate_deltas")
         check_target_count(self.lateral_target_count)
@@ -90,6 +98,7 @@ class RelativeCandidate:
     switch_cost: float = 0.0  # 換目標 d 時為 switch_weight，否則 0
     progress_weight: float = 1.0  # 乘在 gap_T 上的權重
     alongside_cost: float = 0.0  # ≤0，已乘上 alongside_weight；首次並排越早越負
+    soft_violation_cost: float = 0.0  # 已乘上 soft_violation_weight；分段避撞軟段的侵入成本
 
     def __post_init__(self) -> None:
         validate_speed_limit(self.speed_limit)
@@ -108,7 +117,7 @@ class RelativeCandidate:
         if not self.feasible:
             raise ValueError("collision-rejected candidates do not have a cost")
         return (self.weighted_gap + self.safety_cost + self.deviation_cost + self.leader_cost
-                + self.switch_cost + self.alongside_cost)
+                + self.switch_cost + self.alongside_cost + self.soft_violation_cost)
 
     @property
     def weighted_gap(self) -> float:
@@ -126,6 +135,11 @@ class RelativeOvertakingStrategy:
         other_prediction_configs: Mapping[str, BicyclePredictionConfig],
         gp_routes: Mapping[str, GpRoute] | None = None,
     ) -> None:
+        # 在建立策略時才檢查（而非設定檔），關閉 main 的責任約束時，未指派此策略的場景仍可執行。
+        if config.hard_horizon is not None and (
+                config.responsibility is None or not config.responsibility.overlap_rule):
+            raise ValueError("hard_horizon (staged collision avoidance) requires responsibility with "
+                             "overlap_rule=True; set hard_horizon=None or enable the responsibility constraint")
         self.config = config
         self.prediction_config = prediction_config
         self.other_prediction_configs = dict(other_prediction_configs)
@@ -330,6 +344,7 @@ class RelativeOvertakingStrategy:
         )
         return evaluate_responsibility(
             prediction.times, prediction.states, vehicle.geometry, pairs, config,
+            hard_horizon=self.config.hard_horizon,
         )
 
     def _pair_uncertainty(
@@ -388,12 +403,13 @@ class RelativeOvertakingStrategy:
             speed_limit=speed_limit,
         )
         # 預設用矩形重疊剔除；設定 responsibility 時改用避撞責任約束。
-        leader_penalty = 0.0
+        leader_penalty = soft_penalty = 0.0
         if self.config.responsibility is None:
             collision = first_predicted_collision(prediction, vehicle.geometry, obstacles)
         else:
             result = self._responsibility_result(vehicle, prediction, others, track)
-            collision, leader_penalty = result.violation, result.leader_penalty
+            collision, leader_penalty, soft_penalty = (
+                result.violation, result.leader_penalty, result.soft_penalty)
         if collision is not None:
             return RelativeCandidate(maneuver, prediction, None, collision, speed_limit=speed_limit)
         opponent = self.last_target_prediction
@@ -409,6 +425,7 @@ class RelativeOvertakingStrategy:
             switch_cost=(self.config.switch_weight
                          if maneuver.target_d != self.decision.target_d else 0.0),
             alongside_cost=self._alongside_reward(vehicle, prediction, others, track),
+            soft_violation_cost=self.config.soft_violation_weight * soft_penalty,
         )
 
     def _speed_limits(
@@ -438,6 +455,8 @@ class RelativeOvertakingStrategy:
             extra += (f"switch={best.switch_cost:.2f}",)
         if self.config.alongside_weight > 0.0:
             extra += (f"alongside={best.alongside_cost:.2f}",)
+        if self.config.hard_horizon is not None:
+            extra += (f"soft={best.soft_violation_cost:.2f}",)
         if no_target:
             if not extra:
                 return ("no target vehicle; collision filtering only",)
@@ -462,6 +481,8 @@ class RelativeOvertakingStrategy:
             terms += (("switch", candidate.switch_cost),)
         if self.config.alongside_weight > 0.0:
             terms += (("alongside", candidate.alongside_cost),)
+        if self.config.hard_horizon is not None:
+            terms += (("soft_violation", candidate.soft_violation_cost),)
         # 不另放 total：候選標籤會把各項加總成 J。
         return terms
 

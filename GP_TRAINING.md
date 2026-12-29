@@ -83,7 +83,7 @@ bash reports/experiments/2026-12-07_coverage_gp/collect.sh          # 六份資�
   - 取自訓練輸入：14 欄的最小～最大值，加上後車−前車速度範圍。
   - 第 0 步超出時整段退回定速等 d；之後超出的樣本改為等速等 d 前進。
 - 線上特徵由 `paper_feature_rows` 一次算 Q 列，與訓練用的 `paper_state_features` 逐欄相同（有測試核對）。
-- 策略與設定：`main.py` ⑤-4，`PAPER_GP_MODEL_PATH`、`PAPER_ROLLOUT_OVERTAKING_CONFIG`。版本與雜湊見 [模型登記表](models/registry.md)。
+- 策略與設定：`main.py` ⑤-4，`PAPER_GP_MODEL`（`PAPER_GP_MODELS` 的名稱）、`PAPER_ROLLOUT_OVERTAKING_CONFIG`。版本與雜湊見 [模型登記表](models/registry.md)。
 
 ## 互動歷史 GP：試探反應預測
 

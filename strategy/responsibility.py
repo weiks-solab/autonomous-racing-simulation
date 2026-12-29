@@ -33,6 +33,11 @@ shape="ellipse" 時，基本形狀改為對方車身座標下的橢圓（縱向�
 用來貼近碰撞框：同一條線上要相距 a，並排只需 b，不像圓形兩方向都用 r_col。
 對方帶有不確定性時，軸向改用其賽道切線，半軸為 a+along、b+across。
 leader 懲罰不分形狀，仍以 r_col 的圓計算。
+
+分段檢查（hard_horizon，只用於 overlap_rule）：負責的對象只在 0 < t_k ≤ hard_horizon 硬剔除；
+之後的點改算侵入 e_k = max(0, 1 − ρ_k)，ρ_k 是以避撞範圍正規化的中心距離（g_k = c²(ρ_k² − 1)，
+c 為 shape="ellipse" 的 b 或圓形的 r_col）。回傳未加權的 soft_penalty = (1/N)·Σ_{t_k>hard_horizon} e_k²，
+N 為 k≥1 的點數，等於 ∫e²dt / T；由策略乘上權重加入成本。
 """
 
 from dataclasses import dataclass
@@ -112,6 +117,7 @@ class PairPrediction:
 class ResponsibilityResult:
     violation: PredictedCollision | None  # 後車角色的硬約束；非 None 表示剔除候選
     leader_penalty: float = 0.0           # 前車角色的未加權懲罰，m²
+    soft_penalty: float = 0.0             # 分段檢查時，軟段侵入的未加權懲罰（無單位）
 
 
 def _inverse_logistic(values: NDArray[np.float64] | float) -> NDArray[np.float64]:
@@ -240,16 +246,60 @@ def leader_penalty(
     return float(np.mean(shortage**2))
 
 
+def intrusion(values: NDArray[np.float64], config: ResponsibilityConfig) -> NDArray[np.float64]:
+    """由 g_k（未套 ℓ）換算侵入 e_k = max(0, 1 − ρ_k)；ρ_k = √(1 + g_k/c²)，c 為避撞範圍的基準半軸。"""
+    scale = config.ellipse_lateral if config.shape == "ellipse" else config.collision_radius
+    rho = np.sqrt(np.maximum(1.0 + np.asarray(values, dtype=float) / scale**2, 0.0))
+    return np.maximum(1.0 - rho, 0.0)
+
+
+def staged_violation(
+    times: Sequence[float],
+    own_states: Sequence[VehicleState],
+    own_geometry: VehicleGeometry,
+    others: Sequence[PairPrediction],
+    config: ResponsibilityConfig,
+    hard_horizon: float,
+) -> tuple[PredictedCollision | None, float]:
+    """負責的對象：0 < t ≤ hard_horizon 違反即剔除（最早者，同時間依 ID）；之後累計侵入平方。不套 ℓ。"""
+    if len(times) != len(own_states):
+        raise ValueError("times and own_states must have the same length")
+    times = np.asarray(times, dtype=float)
+    future = np.arange(len(times)) >= 1
+    hard = future & (times <= hard_horizon + 1e-9)
+    soft = future & ~hard
+    count = int(np.sum(future))
+    earliest: PredictedCollision | None = None
+    penalty = 0.0
+    for other in sorted(others, key=lambda item: item.vehicle_id):
+        values = responsibility_constraint(own_states, own_geometry, other, config, use_bound=False)
+        violated = np.flatnonzero(hard & (values < 0.0))
+        if violated.size:
+            time = float(times[violated[0]])
+            if earliest is None or time < earliest.time_seconds:
+                earliest = PredictedCollision(other.vehicle_id, time, kind="responsibility")
+            continue
+        depth = np.where(soft, intrusion(values, config), 0.0)
+        penalty += float(np.sum(depth**2)) / count if count else 0.0
+    return earliest, penalty
+
+
 def evaluate_responsibility(
     times: Sequence[float],
     own_states: Sequence[VehicleState],
     own_geometry: VehicleGeometry,
     others: Sequence[PairPrediction],
     config: ResponsibilityConfig,
+    hard_horizon: float | None = None,
 ) -> ResponsibilityResult:
-    """依設定分配責任：負責的對象硬剔除，不負責的對象只計 leader 懲罰。"""
+    """依設定分配責任：負責的對象硬剔除，不負責的對象只計 leader 懲罰。
+
+    hard_horizon 不為 None 時（需 overlap_rule），負責的對象只在 hard_horizon 內硬剔除，之後改計 soft_penalty。
+    """
+    if hard_horizon is not None and not config.overlap_rule:
+        raise ValueError("hard_horizon requires ResponsibilityConfig.overlap_rule=True")
     if config.overlap_rule:
-        return _evaluate_overlap_rule(times, own_states, own_geometry, others, config)
+        return _evaluate_overlap_rule(times, own_states, own_geometry, others, config, hard_horizon)
     if not config.leader_soft:
         return ResponsibilityResult(first_responsibility_violation(
             times, own_states, own_geometry, others, config,
@@ -280,6 +330,7 @@ def _evaluate_overlap_rule(
     own_geometry: VehicleGeometry,
     others: Sequence[PairPrediction],
     config: ResponsibilityConfig,
+    hard_horizon: float | None = None,
 ) -> ResponsibilityResult:
     """重疊中或自車在後：負責（‖Δc‖≥r_col，不套 ℓ）；自車完全在前：只計懲罰。"""
     responsible, free = [], []
@@ -287,9 +338,13 @@ def _evaluate_overlap_rule(
         half_sum = (collision_length(own_geometry) + collision_length(other.geometry)) / 2.0
         # 自車領先至少一個 L̄ 才算已脫離重疊、不再負責。
         (responsible if center_gap_now(own_geometry, other) > -half_sum else free).append(other)
-    return ResponsibilityResult(
-        first_responsibility_violation(
-            times, own_states, own_geometry, responsible, config, use_bound=False,
-        ),
-        sum(leader_penalty(own_states, own_geometry, other, config) for other in free),
-    )
+    leader = sum(leader_penalty(own_states, own_geometry, other, config) for other in free)
+    if hard_horizon is None:
+        return ResponsibilityResult(
+            first_responsibility_violation(
+                times, own_states, own_geometry, responsible, config, use_bound=False,
+            ),
+            leader,
+        )
+    violation, soft = staged_violation(times, own_states, own_geometry, responsible, config, hard_horizon)
+    return ResponsibilityResult(violation, leader, soft)

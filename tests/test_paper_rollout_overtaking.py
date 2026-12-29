@@ -170,7 +170,7 @@ class PaperRolloutOvertakingTests(unittest.TestCase):
         strategy = self.strategy(model, ellipse_sigma=2.0)
         captured = []
 
-        def capture(times, states, geometry, pairs, config):
+        def capture(times, states, geometry, pairs, config, hard_horizon=None):
             captured.append(pairs)
             return ResponsibilityResult(None)
 

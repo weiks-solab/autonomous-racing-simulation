@@ -221,8 +221,10 @@ class InteractionOvertakingStrategy(RelativeOvertakingStrategy):
                 delta_s = (gap0 + np.interp(prediction.times, band.times, band.progress)
                            - np.asarray(prediction.progress))
                 pair = PairPrediction(label, target.geometry, states_at_times(band, prediction.times), delta_s)
+                # 分段避撞時邊界軌跡也只在硬段剔除；軟段的成本只看平均軌跡。
                 hit = evaluate_responsibility(prediction.times, prediction.states, vehicle.geometry,
-                                              (pair,), self.config.responsibility).violation
+                                              (pair,), self.config.responsibility,
+                                              hard_horizon=self.config.hard_horizon).violation
             if hit is not None:
                 return hit
         return None

@@ -18,7 +18,7 @@ from core.vehicle_geometry import CollisionConfig
 from strategy.responsibility import (
     PairPrediction, PositionUncertainty, ResponsibilityConfig, ResponsibilityResult, body_centers,
     center_gap_now, collision_length, ellipse_clearance, evaluate_responsibility,
-    first_responsibility_violation, leader_penalty, responsibility_bound, responsibility_constraint,
+    first_responsibility_violation, intrusion, leader_penalty, responsibility_bound, responsibility_constraint,
 )
 from tests.test_bicycle_prediction import observation as bicycle_observation, prediction_config
 from tests.test_defending_strategy import observation as defense_observation
@@ -252,6 +252,61 @@ class OverlapRuleTests(unittest.TestCase):
             ResponsibilityConfig(leader_soft=True, overlap_rule=True)
 
 
+class StagedResponsibilityTests(unittest.TestCase):
+    """分段避撞：hard_horizon 內硬剔除，之後累計侵入平方（circle：r_col=0.6，GEOMETRY 無碰撞框）。"""
+
+    times = (0.0, 0.1, 0.2, 0.3, 0.4)
+
+    def closing(self) -> PairPrediction:
+        # 前車中心距離依序 1.5、1.0、0.9、0.48、0.3 m（同一條線，自車在後、須負責）。
+        xs = (1.5, 1.0, 0.9, 0.48, 0.3)
+        return PairPrediction("front", GEOMETRY, tuple(VehicleState(x, 0.0, 0.0, 0.0) for x in xs),
+                              np.array(xs))
+
+    def test_late_violation_becomes_a_squared_intrusion_penalty(self) -> None:
+        own = straight_states(0.0, 0.0, 5)
+        hard = evaluate_responsibility(self.times, own, GEOMETRY, (self.closing(),), OVERLAP)
+        self.assertEqual(hard, ResponsibilityResult(PredictedCollision("front", 0.3, kind="responsibility")))
+        staged = evaluate_responsibility(self.times, own, GEOMETRY, (self.closing(),), OVERLAP, hard_horizon=0.2)
+        self.assertIsNone(staged.violation)
+        # 手算：ρ = 0.48/0.6 = 0.8、0.3/0.6 = 0.5 → e = 0.2、0.5；(0.04 + 0.25)/4 個未來點 = 0.0725。
+        self.assertAlmostEqual(staged.soft_penalty, 0.0725)
+        # 邊界包含在硬段內：0.3 s 的違反仍剔除。
+        boundary = evaluate_responsibility(self.times, own, GEOMETRY, (self.closing(),), OVERLAP, hard_horizon=0.3)
+        self.assertEqual(boundary.violation, PredictedCollision("front", 0.3, kind="responsibility"))
+        # 時域內都硬剔除時與原本相同。
+        self.assertEqual(
+            evaluate_responsibility(self.times, own, GEOMETRY, (self.closing(),), OVERLAP, hard_horizon=0.4), hard)
+
+    def test_intrusion_uses_the_ellipse_lateral_axis(self) -> None:
+        ellipse = ResponsibilityConfig(overlap_rule=True, shape="ellipse", ellipse_longitudinal=0.65,
+                                       ellipse_lateral=0.45)
+        own = (VehicleState(0.0, 0.40, 0.0, 0.0),)
+        other = PairPrediction("side", GEOMETRY, (VehicleState(0.0, 0.0, 0.0, 0.0),), np.zeros(1))
+        values = responsibility_constraint(own, GEOMETRY, other, ellipse, use_bound=False)
+        np.testing.assert_allclose(intrusion(values, ellipse), (1.0 - 0.40 / 0.45,))
+        in_line = PairPrediction("front", GEOMETRY, (VehicleState(0.60, 0.40, 0.0, 0.0),), np.zeros(1))
+        values = responsibility_constraint(own, GEOMETRY, in_line, ellipse, use_bound=False)
+        np.testing.assert_allclose(intrusion(values, ellipse), (1.0 - 0.60 / 0.65,))
+        clear = PairPrediction("far", GEOMETRY, (VehicleState(2.0, 0.40, 0.0, 0.0),), np.zeros(1))
+        self.assertEqual(float(intrusion(responsibility_constraint(own, GEOMETRY, clear, ellipse,
+                                                                   use_bound=False), ellipse)[0]), 0.0)
+
+    def test_free_leader_keeps_only_the_leader_penalty(self) -> None:
+        own = straight_states(0.0, 0.0, 5)
+        catching = PairPrediction("rear", GEOMETRY, straight_states(-0.7, 0.2, 5, 0.15),
+                                  np.array((-0.7, -0.55, -0.4, -0.25, -0.1)))
+        staged = evaluate_responsibility(self.times, own, GEOMETRY, (catching,), OVERLAP, hard_horizon=0.1)
+        plain = evaluate_responsibility(self.times, own, GEOMETRY, (catching,), OVERLAP)
+        self.assertEqual(staged, ResponsibilityResult(None, plain.leader_penalty, 0.0))
+        self.assertGreater(staged.leader_penalty, 0.0)
+
+    def test_hard_horizon_requires_the_overlap_rule(self) -> None:
+        own = straight_states(0.0, 0.0, 5)
+        with self.assertRaisesRegex(ValueError, "overlap_rule"):
+            evaluate_responsibility(self.times, own, GEOMETRY, (self.closing(),), CONFIG, hard_horizon=0.2)
+
+
 class RelativeOvertakingResponsibilityTests(unittest.TestCase):
     def setUp(self) -> None:
         self.track = Track(np.array(((0, 0), (100, 0), (100, 100), (0, 100))), width=2.0)
@@ -353,6 +408,50 @@ class RelativeOvertakingResponsibilityTests(unittest.TestCase):
                 self.assertTrue(center.feasible)
                 if not expected:
                     self.assertEqual(toward.collision.kind, "responsibility")
+
+    def test_staged_avoidance_keeps_a_late_violation_as_a_cost(self) -> None:
+        # 前車慢 3 m/s、相距 2.5 m：中心線候選在 0.64 s 違反，全段硬剔除時不可行。
+        ego = bicycle_observation(self.track, "ego", 20.0, 0.0, 6.0)
+        front = bicycle_observation(self.track, "front", 22.5, 0.0, 3.0)
+        config = replace(self.config, responsibility=OVERLAP)
+
+        def center(strategy):
+            decision = strategy.update(ego, (front,), self.track, 0.0)
+            return decision, next(item for item in strategy.last_candidates if item.maneuver.target_d == 0.0)
+
+        _, hard = center(self.strategy(config))
+        self.assertFalse(hard.feasible)
+        self.assertGreater(hard.collision.time_seconds, 0.6)
+        # 只在 0～0.3 s 硬剔除：仍可行，成本多一項 w·P。
+        staged_strategy = self.strategy(replace(config, hard_horizon=0.3, soft_violation_weight=10.0))
+        decision, staged = center(staged_strategy)
+        self.assertTrue(staged.feasible)
+        self.assertGreater(staged.soft_violation_cost, 0.0)
+        result = staged_strategy._responsibility_result(ego, staged.prediction, (front,), self.track)
+        self.assertAlmostEqual(staged.soft_violation_cost, 10.0 * result.soft_penalty)
+        self.assertAlmostEqual(staged.total_cost, staged.weighted_gap + staged.soft_violation_cost)
+        terms = dict(next(item for item in decision.candidate_snapshot.candidates
+                          if item.maneuver.target_d == 0.0 and item.speed_limit is None).cost_terms)
+        self.assertAlmostEqual(terms["soft_violation"], staged.soft_violation_cost)
+        self.assertTrue(any(text.startswith("soft=") for text in decision.details))
+        # 硬段涵蓋違反時間時仍剔除；權重 0 時可行但不加成本。
+        _, late = center(self.strategy(replace(config, hard_horizon=0.7, soft_violation_weight=10.0)))
+        self.assertFalse(late.feasible)
+        _, free = center(self.strategy(replace(config, hard_horizon=0.3)))
+        self.assertTrue(free.feasible)
+        self.assertEqual(free.soft_violation_cost, 0.0)
+
+    def test_staged_avoidance_settings_are_validated(self) -> None:
+        for kwargs in ({"hard_horizon": 0.0}, {"hard_horizon": -0.3}, {"hard_horizon": math.nan},
+                       {"soft_violation_weight": -1.0}, {"soft_violation_weight": math.inf}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                RelativeOvertakingConfig(**kwargs)
+        # 設定本身可以建立；建立策略時才要求 overlap_rule（責任約束關閉時其他場景仍可執行）。
+        for responsibility in (None, CONFIG):
+            config = RelativeOvertakingConfig(hard_horizon=0.3, responsibility=responsibility)
+            with self.subTest(responsibility=responsibility), self.assertRaisesRegex(ValueError, "overlap_rule"):
+                self.strategy(config)
+        self.assertIsNotNone(self.strategy(replace(self.base, responsibility=OVERLAP, hard_horizon=0.3)))
 
     def test_following_attacker_is_still_rejected_with_leader_soft(self) -> None:
         ego = bicycle_observation(self.track, "ego", 19.45, 0.0, 6.0)

@@ -1,5 +1,23 @@
 # 變更紀錄
 
+## 2026-12-28
+
+### 新增分段避撞 hard_horizon、soft_violation_weight（類別預設與 main 都關閉，既有行為不變）
+
+- `RelativeOvertakingConfig.hard_horizon`（s）：負責的對象只在 0～hard_horizon 違反時剔除；之後不剔除，J 加上 `soft_violation_weight`（m）×(1/N)Σe²，e＝避撞範圍的侵入 1−ρ。None 為原本的全時域硬剔除。
+  - 需要 `responsibility.overlap_rule=True`，建立策略時檢查；relative_overtake 及繼承它的 interaction／rollout／paper_rollout_overtake 都可用。interaction_overtake 的 ±kσ 邊界軌跡也只在硬段剔除。
+  - 成本項與決策說明在啟用時多出 `soft_violation`、`soft=`。
+- `strategy/responsibility.py`：`evaluate_responsibility(..., hard_horizon=None)`、`ResponsibilityResult.soft_penalty`、`intrusion()`、`staged_violation()`。
+- 核對：正式版與 12/28 實驗腳本的 StagedPaper，以及 hard_horizon=None 與原版，閉迴路逐項相同（[official_check.json](reports/experiments/2026-12-28_staged_responsibility/official_check.json)）。
+- 新增 6 項測試（`tests/test_responsibility.py`），`tests/test_paper_rollout_overtaking.py` 的 mock 補上新參數。全套 519 項，9 項失敗，與修改前（`00ae331` 乾淨 worktree）相同。
+
+### main.py 參數區整理（行為不變）
+
+- ⑤-4 模型改為 `PAPER_GP_MODELS` 字典＋`PAPER_GP_MODEL` 名稱切換（`"rbf"`、`"matern"`、`"coverage"`），`PAPER_GP_MODEL_PATH` 由此導出，仍是 Matérn。
+- ⑤-4 `PAPER_ROLLOUT_OVERTAKING_CONFIG` 明列 paper 常調的 `decision_period`（0.2，與原本繼承的值相同）、`hard_horizon`（None）、`soft_violation_weight`；拿掉與 ④ 相同的 `switch_weight=0.0` 覆寫，更新過時的耗時與換目標成本註解。
+- 載入 paper GP 時印出推演方式、決策週期與避撞方式，不再印 mean_only 下用不到的 Q、seed。
+- README、GP_TRAINING.md、models/registry.md 的模型切換說明同步更新。
+
 ## 2026-12-08
 
 ### 新增首次並排獎勵 alongside_weight（類別預設 0，main 也是 0，既有行為不變）

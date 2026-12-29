@@ -14,11 +14,14 @@ RBF paper_gp_v1、共用推演、只用平均、ellipse_sigma 0、並排獎勵 0
     python evaluate.py run --hard 0.3 --weight W [--shard i/n]   20 組，寫入 runs/
     python evaluate.py main --hard 0.3 --weight W                main 預設場景，寫入 runs_main/
     python evaluate.py summarize                        summary.json、per_episode.csv、staged_responsibility.png
+    python evaluate.py official [--hard H --weight W] --episode <main|pv-000|…>
+                                                        用 strategy/ 的正式欄位（hard_horizon、soft_violation_weight）重跑，寫入 official/
+    python evaluate.py official-check                   正式版與實驗版（原版為 12/08）逐項比對，寫入 official_check.json
 """
 
 import argparse
 import csv
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 import importlib.util
 import json
 import math
@@ -490,14 +493,71 @@ def plot(paired: dict) -> None:
     figure.savefig(HERE / "staged_responsibility.png", dpi=150, facecolor=surface)
 
 
+# ---------- 正式版（strategy/ 的 hard_horizon、soft_violation_weight）與實驗版的核對 ----------
+
+OFFICIAL_CASES = ((None, 0.0), (0.3, 300.0), (0.5, 50.0))
+OFFICIAL_EPISODES = ("main", "pv-000", "pv-015")
+
+
+def _official_name(hard: float | None, weight: float) -> str:
+    return "paper" if hard is None else f"staged_h{hard:g}_w{weight:g}"
+
+
+def run_official(hard: float | None, weight: float, episode: str) -> None:
+    """不用 StagedPaper，只改 main 的 PAPER_ROLLOUT_OVERTAKING_CONFIG（正式欄位），其餘同實驗。"""
+    scenario = main_scenario() if episode == "main" else next(
+        item for item in dp.base.scenarios(dp.base.track_length(main.create_demo_track())) if item["episode"] == episode)
+    paper = main.PAPER_ROLLOUT_OVERTAKING_CONFIG
+    official = replace(paper, relative=replace(paper.relative, hard_horizon=hard, soft_violation_weight=weight))
+    with patch.multiple(main, PAPER_GP_MODEL_PATH=RBF, PAPER_ROLLOUT_OVERTAKING_CONFIG=official):
+        result = dp.run_one("paper", scenario, PERIOD)
+    name = _official_name(hard, weight)
+    result["strategy"] = name
+    dp._write(HERE / "official" / f"{name}_{episode}.json", name, PERIOD, [result])
+    print(f"official {name} {episode} done in {result['wall_seconds']:.0f} s", flush=True)
+
+
+def official_check() -> None:
+    """正式版與實驗版（StagedPaper；原版為 12/08）逐項比對：車距序列、碰撞框與車身接觸步數、每次決策的目標與速度。"""
+    experiment = {scope: _load(HERE / folder) for scope, folder in (("pv", "runs"), ("main", "runs_main"))}
+    original = {"pv": dp._load(BASE / "runs"), "main": dp._load(BASE / "runs_main")}
+    report = {}
+    for hard, weight in OFFICIAL_CASES:
+        name = _official_name(hard, weight)
+        for episode in OFFICIAL_EPISODES:
+            path = HERE / "official" / f"{name}_{episode}.json"
+            if not path.exists():
+                continue
+            new = json.loads(path.read_text(encoding="utf-8"))["results"][0]
+            scope = "main" if episode == "main" else "pv"
+            source = original if hard is None else experiment
+            old = source[scope][(name, PERIOD)][episode]
+            report[f"{name}_{episode}"] = {
+                **{key: new[key] == old[key] for key in ("relative_gap", "collision_steps", "body_contact_steps")},
+                "decisions_identical": [(d["target_d"], d["speed_limit"]) for d in new["decisions"]]
+                == [(d["target_d"], d["speed_limit"]) for d in old["decisions"]],
+                "hard_horizon": new["settings"]["attacker"]["hard_horizon"],
+                "soft_violation_weight": new["settings"]["attacker"]["soft_violation_weight"],
+                "paper_model": new["settings"]["paper_model"]}
+    (HERE / "official_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("selftest", "calibrate", "calibrate-main", "weights", "run", "main",
-                                            "summarize"))
+                                            "summarize", "official", "official-check"))
     parser.add_argument("--hard", type=float, choices=(0.3, 0.5))
     parser.add_argument("--weight", type=float)
     parser.add_argument("--shard", default="0/1")
+    parser.add_argument("--episode", default="main")
     args = parser.parse_args()
+    if args.command == "official":
+        run_official(args.hard, args.weight or 0.0, args.episode)
+        raise SystemExit
+    if args.command == "official-check":
+        official_check()
+        raise SystemExit
     if args.command == "selftest":
         selftest()
     elif args.command == "calibrate":

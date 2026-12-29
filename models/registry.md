@@ -47,7 +47,7 @@ main.py 目前用 v2；要改回 v1，把 `INTERACTION_GP_MODEL_PATH` 改成 `mo
 
 ## 論文格式一步 GP v1（main 目前使用；未打 tag）
 
-輸入輸出不同於上面的互動 GP，載入類別是 `strategy/paper_gp.py` 的 `PaperGpModel`，路徑設定為 `main.py` 的 `PAPER_GP_MODEL_PATH`。
+輸入輸出不同於上面的互動 GP，載入類別是 `strategy/paper_gp.py` 的 `PaperGpModel`，路徑在 `main.py` ⑤-4 的 `PAPER_GP_MODELS` 登記，以 `PAPER_GP_MODEL` 選用。
 
 | 項目 | 內容 |
 | --- | --- |
@@ -64,7 +64,7 @@ main.py 目前用 v2；要改回 v1，把 `INTERACTION_GP_MODEL_PATH` 改成 `mo
 
 ## 論文格式一步 GP Matérn v1（未打 tag）
 
-與上面的論文格式 v1 只差 kernel：ARD RBF 改為 ARD Matérn ν=1.5（同論文程式的 MaternKernel(nu=1.5)）。要使用時把 `PAPER_GP_MODEL_PATH` 改成下面的精簡檔。
+與上面的論文格式 v1 只差 kernel：ARD RBF 改為 ARD Matérn ν=1.5（同論文程式的 MaternKernel(nu=1.5)）。要使用時把 `PAPER_GP_MODEL` 設為 `"matern"`。
 
 | 項目 | 內容 |
 | --- | --- |
@@ -82,7 +82,7 @@ main.py 目前用 v2；要改回 v1，把 `INTERACTION_GP_MODEL_PATH` 改成 `mo
 
 只用來確認 coverage 賽道的收集與訓練流程可行，不作為論文結果。
 
-與論文格式 v1 的輸入、答案、kernel、選取規則相同，只換訓練資料：在 coverage 賽道正向＋鏡像上，用 main 當時的設定重新收集。要使用時把 `PAPER_GP_MODEL_PATH` 改成下面的精簡檔（main.py 已附註解行）。
+與論文格式 v1 的輸入、答案、kernel、選取規則相同，只換訓練資料：在 coverage 賽道正向＋鏡像上，用 main 當時的設定重新收集。要使用時把 `PAPER_GP_MODEL` 設為 `"coverage"`。
 
 | 項目 | 內容 |
 | --- | --- |

@@ -162,7 +162,7 @@ RELATIVE_OVERTAKING_CONFIG = RelativeOvertakingConfig(
     lateral_target_count=LATERAL_TARGET_COUNT,
     detection_range=6.0,  # 新前車的選取範圍；超車後仍保留原比較對象。
     transition_length=3.0,
-    decision_period=0.2,
+    decision_period=0.2,  # s；paper_rollout_overtake 在 ⑤-4 另設自己的週期
     prediction_horizon=1.0,
     safety_margin=0.0,
     # 啟用速度候選時，每條橫向路徑都搭配巡航與下列低速，一起比較成本。
@@ -179,6 +179,7 @@ RELATIVE_OVERTAKING_CONFIG = RelativeOvertakingConfig(
     alongside_weight=0.0,
     responsibility=_RESPONSIBILITY,  # 啟用時取代矩形重疊剔除
     leader_penalty_weight=0.0,  # leader_soft 或 overlap_rule 下攻方不負責時的避碰懲罰（1/m）；尚未調參
+    # 分段避撞 hard_horizon、soft_violation_weight 也可加在這裡（說明見 ⑤-4）；目前只在 ⑤-4 給 paper 設定。
 )
 DEFENSE_CONFIG = DefenseConfig(
     q_block=15.0,                  # 越大越想與 ego 當下位置對齊；0 關閉對齊成本
@@ -260,25 +261,34 @@ ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
     band_sigma=2.0,    # 邊界軌跡＝平均 ± 2×累加 σ；0 表示只用平均
 )
 
-# ===== ⑤-4 論文方式：一步 GP 取樣推演＋不確定性橢圓（paper_rollout_overtake）=====
-# 沿上一步選中候選的軌跡，Q 個樣本每 0.1 s 查一次論文格式 GP（14 維 → 前車 [Δs, Δd, Δe_ψ, Δv]）並抽樣前進；
-# 樣本平均當作前車預測，避撞責任的 r_col 沿賽道、橫向各放大 k·σ。第 0 步超出 GP 訓練範圍時退回定速等 d。
-# 每次決策約 0.8 s（10 步 × 4 個 GP × 25 列），21 s 的場景約需 5 分鐘，建議用 --replay。
-# 精簡檔已進 Git；完整 pkl 只在本機（models/gp/paper_format_20261125/model.pkl）。版本見 models/registry.md。
-# Matérn ν=1.5 版只差 kernel，閉迴路碰撞比 RBF 多（reports/experiments/2026-12-02_current_setup）
-# PAPER_GP_MODEL_PATH = "models/compact/paper_gp_v1.npz"
-PAPER_GP_MODEL_PATH = "models/compact/paper_gp_matern_v1.npz"
-# coverage 版（測試用，非正式實驗）：coverage 賽道正向＋鏡像、路寬 1.5 的資料，曲率範圍 ±0.52 1/m（含右彎與 S 彎）；
-# 見 reports/experiments/2026-12-07_coverage_gp。
-# PAPER_GP_MODEL_PATH = "models/compact/paper_gp_coverage_v1.npz"
+# ===== ⑤-4 論文方式：一步 GP 推演前車（paper_rollout_overtake）=====
+# 沿上一步選中候選的軌跡，每 0.1 s 查一次論文格式 GP（14 維 → 前車 [Δs, Δd, Δe_ψ, Δv]）推演前車 1 s；
+# 推演結果當作前車預測，供所有候選共用。第 0 步超出 GP 訓練範圍時退回定速等 d（同 relative_overtake）。
+# 只用平均時每次決策約 0.57 s：21 s 的場景在決策週期 0.05 s 約 3 分鐘、0.2 s 約 1.5 分鐘，建議用 --replay。
+#
+# 模型：只改 PAPER_GP_MODEL 的名稱即可切換。精簡檔已進 Git，版本見 models/registry.md。
+PAPER_GP_MODELS = {
+    "rbf": "models/compact/paper_gp_v1.npz",               # 12/08 決策週期、12/28 分段避撞等實驗所用
+    "matern": "models/compact/paper_gp_matern_v1.npz",     # 只差 kernel（ν=1.5）；20 組零接觸成功率低於 RBF，差異不顯著
+    "coverage": "models/compact/paper_gp_coverage_v1.npz",  # 測試用：coverage 賽道正向＋鏡像，含右彎與 S 彎
+}
+PAPER_GP_MODEL = "rbf"
+PAPER_GP_MODEL_PATH = PAPER_GP_MODELS[PAPER_GP_MODEL]
 PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
-    # 候選、成本與避撞責任同 relative_overtake（沒有 d_target，不限訓練過的目標），另加換目標成本：
-    # 目標 d 與目前不同就加固定值 m。0.5 時預設場景停在前車後方，0.3 會超車但仍有連續換邊與碰撞
-    # （見 reports/experiments/2026-11-25_paper_switch_cost）；未調參。
-    relative=replace(RELATIVE_OVERTAKING_CONFIG, switch_weight=0.0),
-    mean_only=True,     # True：只用 GP 平均推一條前車軌跡（不抽樣，約快 4 倍）；此時 samples、seed 不使用，ellipse_sigma 須為 0
-    samples=25,          # Q：每次決策的前車樣本數（論文 25）
-    ellipse_sigma=0.0,   # k：橢圓半軸＝r_col＋k·σ；0 表示只用平均軌跡，尚未調參
+    # 候選、成本與避撞責任沿用 ④ 的 relative_overtake；下面列出 paper 常調、與 ④ 不同的項目。
+    relative=replace(
+        RELATIVE_OVERTAKING_CONFIG,
+        decision_period=0.05,   # s；實際決策間隔為 0.02 s 模擬步的整數倍（0.05 實為 0.06）。0.05／0.2 的比較見 12/08 決策週期實驗
+        # 分段避撞：None＝整個 1 s 都硬剔除（原本的作法）。設 0.3 或 0.5：0～hard_horizon 硬剔除，
+        # 之後不剔除，改加 soft_violation_weight·(1/N)Σe²（e＝避撞橢圓的侵入 1−ρ，e≈0.1 起碰撞框重疊）。
+        # 20 組實驗（RBF、週期 0.05）：換邊一致減少、領先提前，接觸與成功率沒有一致變化；
+        # 權重越小，換邊越少、但越常接受預測中的重疊（reports/experiments/2026-12-28_staged_responsibility）。
+        hard_horizon=None,
+        soft_violation_weight=300.0,  # m；只在 hard_horizon 不為 None 時使用；實驗測過 50、300、3000
+    ),
+    mean_only=True,      # True：只用 GP 平均推一條前車軌跡（不抽樣，約快 4 倍）；此時 samples、seed 不使用，ellipse_sigma 須為 0
+    samples=25,          # Q：mean_only=False 時每次決策的前車樣本數（論文 25）
+    ellipse_sigma=0.0,   # k：避撞橢圓沿賽道、橫向各放大 k·σ；mean_only=True 時須為 0，尚未調參
     seed=0,              # 抽樣亂數種子，固定後結果可重現
 )
 
@@ -476,9 +486,13 @@ def _load_paper_model(
         print("Paper-format GP was trained on the rounded rectangle only; inputs outside its range fall back.")
     model = PaperGpModel.load(PAPER_GP_MODEL_PATH)
     print(f"Paper-format GP: {PAPER_GP_MODEL_PATH}")
-    print(f"  paper_rollout_overtake: Q={PAPER_ROLLOUT_OVERTAKING_CONFIG.samples}, "
-          f"ellipse={PAPER_ROLLOUT_OVERTAKING_CONFIG.ellipse_sigma:g} sigma, "
-          f"seed={PAPER_ROLLOUT_OVERTAKING_CONFIG.seed}")
+    paper = PAPER_ROLLOUT_OVERTAKING_CONFIG
+    rollout = ("mean only" if paper.mean_only
+               else f"Q={paper.samples}, seed={paper.seed}, ellipse={paper.ellipse_sigma:g} sigma")
+    staged = ("hard over the whole horizon" if paper.relative.hard_horizon is None
+              else f"hard 0-{paper.relative.hard_horizon:g} s, then soft w={paper.relative.soft_violation_weight:g}")
+    print(f"  paper_rollout_overtake: {rollout}; period {paper.relative.decision_period:g} s; "
+          f"collision avoidance {staged}")
     return model
 
 

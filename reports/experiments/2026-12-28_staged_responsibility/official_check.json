@@ -1,0 +1,83 @@
+{
+  "paper_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "paper_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "paper_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "staged_h0.3_w300_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "staged_h0.3_w300_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "staged_h0.3_w300_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "staged_h0.5_w50_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": 0.5,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "staged_h0.5_w50_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": 0.5,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  },
+  "staged_h0.5_w50_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "hard_horizon": 0.5,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz"
+  }
+}

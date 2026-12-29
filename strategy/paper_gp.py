@@ -62,7 +62,7 @@ class PaperGpModel:
             raise ValueError("paper-format GP model must remain inside this repository")
         if not path.is_file():
             raise FileNotFoundError(
-                f"論文格式 GP 模型不存在：{path}；請修改 PAPER_GP_MODEL_PATH 或先訓練模型。")
+                f"論文格式 GP 模型不存在：{path}；請修改 main.py 的 PAPER_GP_MODEL（PAPER_GP_MODELS）或先訓練模型。")
         if path.suffix == ".npz":
             saved = load_paper_compact(path)
         else:

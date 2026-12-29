@@ -138,7 +138,16 @@ python evaluate.py summarize                             # summary.json、per_ep
 - 懲罰只看負責對象的橢圓侵入，不分時間遠近加權，也不使用 GP σ；其他成本項維持 main。
 - 模擬不計計算延遲。
 
+## 接入策略後的核對
+
+這次的作法之後接入 `strategy/`，成為 `RelativeOvertakingConfig.hard_horizon`、`soft_violation_weight` 兩個欄位（類別預設與 main 都關閉）。main.py 改 ⑤-4 即可啟用，見 [README](../../../README.md) 的「分段避撞」。
+
+`python evaluate.py official ...` 不用 StagedPaper，只改 main 的 `PAPER_ROLLOUT_OVERTAKING_CONFIG`，再以 `official-check` 比對：
+
+- 比對了 3 種設定 × 3 個場景（main、pv-000、pv-015）。設定為 hard_horizon=None、0.3／w300、0.5／w50；原版對照 12/08，其餘對照本實驗。
+- 9 場的車距序列、碰撞框步數、車身接觸步數，以及每次決策的目標 d 與速度要求，全部逐項相同（[official_check.json](official_check.json)）。
+
 ## 檔案
 
-- 進 Git：[evaluate.py](evaluate.py)、[README.md](README.md)、[calibration.json](calibration.json)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[staged_responsibility.png](staged_responsibility.png)。
-- 只在本機：`runs/`（39 MB）、`runs_main/`、`calibration/`（7 MB）、`calibration_main/`、`logs/`；原版與定速的原始結果在 12/08 資料夾的 `runs/`、`runs_main/`。
+- 進 Git：[evaluate.py](evaluate.py)、[README.md](README.md)、[calibration.json](calibration.json)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[staged_responsibility.png](staged_responsibility.png)、[official_check.json](official_check.json)。
+- 只在本機：`runs/`（39 MB）、`runs_main/`、`calibration/`（7 MB）、`calibration_main/`、`official/`、`logs/`；原版與定速的原始結果在 12/08 資料夾的 `runs/`、`runs_main/`。
