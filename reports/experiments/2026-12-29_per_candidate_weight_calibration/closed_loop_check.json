@@ -1,0 +1,28 @@
+{
+  "per_candidate": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "own_mode_best_mismatch": 0,
+    "row0_max_diff": null,
+    "wall_seconds": 47.8,
+    "shadow_decisions": 79
+  },
+  "shared": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "own_mode_best_mismatch": 0,
+    "row0_max_diff": 9.00612917575927e-12,
+    "vs_1228": {
+      "decisions_new": 60,
+      "decisions_1228": 60,
+      "same_times": true,
+      "mismatched_decisions": 0
+    },
+    "wall_seconds": 73.9,
+    "shadow_decisions": 60
+  }
+}
