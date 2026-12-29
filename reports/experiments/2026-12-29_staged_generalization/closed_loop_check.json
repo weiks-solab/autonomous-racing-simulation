@@ -1,0 +1,102 @@
+{
+  "relative_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "compared_with": "2026-12-08_decision_period/relative",
+    "paper": null,
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": null,
+    "wall_seconds": 18.2
+  },
+  "own_h0.3_w50_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "compared_with": "2026-12-29_per_candidate_staged/own_staged_h0.3_w50",
+    "paper": {
+      "samples": 25,
+      "ellipse_sigma": 0.0,
+      "seed": 0,
+      "history_margin": 0.1,
+      "mean_only": true,
+      "rollout": "per_candidate"
+    },
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 42.2
+  },
+  "shared_h0.3_w50_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "compared_with": "2026-12-28_staged_responsibility/staged_h0.3_w50",
+    "paper": {
+      "samples": 25,
+      "ellipse_sigma": 0.0,
+      "seed": 0,
+      "history_margin": 0.1,
+      "mean_only": true,
+      "rollout": "shared"
+    },
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 45.4
+  },
+  "own_h0.3_w3000_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "compared_with": "2026-12-29_per_candidate_staged/own_staged_h0.3_w3000",
+    "paper": {
+      "samples": 25,
+      "ellipse_sigma": 0.0,
+      "seed": 0,
+      "history_margin": 0.1,
+      "mean_only": true,
+      "rollout": "per_candidate"
+    },
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 3000.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 50.6
+  },
+  "shared_hard_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "compared_with": "2026-12-08_decision_period/paper",
+    "paper": {
+      "samples": 25,
+      "ellipse_sigma": 0.0,
+      "seed": 0,
+      "history_margin": 0.1,
+      "mean_only": true,
+      "rollout": "shared"
+    },
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 72.9
+  },
+  "gv_scenarios_in_gp_range": {
+    "episodes": 100,
+    "inside": 100
+  },
+  "gv-000": {
+    "episode": "gv-000",
+    "origin": 28.895973410529646,
+    "initial_gap": 4.7338450074181795,
+    "front_speed": 5.724637978046291,
+    "attacker_speed": 6.424455952222014,
+    "origin_curvature": 0.3323
+  }
+}

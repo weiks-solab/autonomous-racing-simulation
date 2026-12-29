@@ -1,0 +1,805 @@
+{
+ "seed": 20261229,
+ "episodes": [
+  {
+   "episode": "gv-000",
+   "origin": 28.895973410529646,
+   "initial_gap": 4.7338450074181795,
+   "front_speed": 5.724637978046291,
+   "attacker_speed": 6.424455952222014,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-001",
+   "origin": 1.275290877375694,
+   "initial_gap": 4.514224985616442,
+   "front_speed": 4.621001442868826,
+   "attacker_speed": 5.5734850679719745,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-002",
+   "origin": 25.48037266652038,
+   "initial_gap": 4.345216532945159,
+   "front_speed": 3.136819966490843,
+   "attacker_speed": 3.6683131414382286,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-003",
+   "origin": 25.57045638592019,
+   "initial_gap": 4.744698085996518,
+   "front_speed": 5.575081691715609,
+   "attacker_speed": 6.083687205098338,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-004",
+   "origin": 55.368801993418145,
+   "initial_gap": 3.486242331717198,
+   "front_speed": 4.804840920772658,
+   "attacker_speed": 5.455026668832844,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-005",
+   "origin": 1.0075506489247075,
+   "initial_gap": 4.353428548779759,
+   "front_speed": 5.598496791145738,
+   "attacker_speed": 6.414680875350239,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-006",
+   "origin": 22.138170653097127,
+   "initial_gap": 4.420603372104295,
+   "front_speed": 5.33530006251811,
+   "attacker_speed": 6.023202800213579,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-007",
+   "origin": 2.9241796191597076,
+   "initial_gap": 3.697890130738406,
+   "front_speed": 4.564846654701515,
+   "attacker_speed": 5.0929187996830265,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-008",
+   "origin": 17.167225797958984,
+   "initial_gap": 4.464615618966823,
+   "front_speed": 3.227155846652136,
+   "attacker_speed": 3.8538129172485287,
+   "origin_curvature": 0.3342
+  },
+  {
+   "episode": "gv-009",
+   "origin": 46.47395885388364,
+   "initial_gap": 4.714128234300967,
+   "front_speed": 5.79026866311538,
+   "attacker_speed": 6.551701400190774,
+   "origin_curvature": 0.3342
+  },
+  {
+   "episode": "gv-010",
+   "origin": 37.08175227892957,
+   "initial_gap": 4.000232299761938,
+   "front_speed": 5.697508891862384,
+   "attacker_speed": 6.581687776051328,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-011",
+   "origin": 5.287035087541187,
+   "initial_gap": 4.442122518865202,
+   "front_speed": 5.844950235676288,
+   "attacker_speed": 6.540277332643591,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-012",
+   "origin": 19.963515255556707,
+   "initial_gap": 2.3224268984983656,
+   "front_speed": 5.4253827396284855,
+   "attacker_speed": 6.364328605109588,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-013",
+   "origin": 1.5187733002706132,
+   "initial_gap": 4.189810217364904,
+   "front_speed": 4.033938344150407,
+   "attacker_speed": 5.003443035091751,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-014",
+   "origin": 26.55710185447671,
+   "initial_gap": 3.4269704215419914,
+   "front_speed": 3.9544181499363407,
+   "attacker_speed": 4.757203342424294,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-015",
+   "origin": 39.698506822047634,
+   "initial_gap": 2.77267202017186,
+   "front_speed": 3.6213760959084462,
+   "attacker_speed": 4.42438779614115,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-016",
+   "origin": 19.402832209461035,
+   "initial_gap": 4.235461961628831,
+   "front_speed": 4.87788593473975,
+   "attacker_speed": 5.4690804967627376,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-017",
+   "origin": 23.638163659835833,
+   "initial_gap": 2.8443779934776394,
+   "front_speed": 4.0838701602007035,
+   "attacker_speed": 5.0765303312210435,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-018",
+   "origin": 39.493146106229354,
+   "initial_gap": 2.385495634737109,
+   "front_speed": 4.082097439690543,
+   "attacker_speed": 4.705859069777745,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-019",
+   "origin": 14.503507252085381,
+   "initial_gap": 4.540802172056544,
+   "front_speed": 5.04938232695718,
+   "attacker_speed": 5.9708157638291475,
+   "origin_curvature": 0.3325
+  },
+  {
+   "episode": "gv-020",
+   "origin": 17.251181649291357,
+   "initial_gap": 2.7632756391359354,
+   "front_speed": 5.215329421750861,
+   "attacker_speed": 5.905231590150958,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-021",
+   "origin": 55.86376797656266,
+   "initial_gap": 3.704108494389925,
+   "front_speed": 4.970660239812252,
+   "attacker_speed": 5.801109481241578,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-022",
+   "origin": 22.121310971984723,
+   "initial_gap": 4.532601660433787,
+   "front_speed": 3.3965018897253927,
+   "attacker_speed": 4.112132868467032,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-023",
+   "origin": 2.5741926156372754,
+   "initial_gap": 4.607445040485469,
+   "front_speed": 3.881371014522974,
+   "attacker_speed": 4.480118235890307,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-024",
+   "origin": 51.0367929219304,
+   "initial_gap": 4.469371412158726,
+   "front_speed": 4.628407465557903,
+   "attacker_speed": 5.142285848491096,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-025",
+   "origin": 7.528763505667301,
+   "initial_gap": 4.049585701175699,
+   "front_speed": 3.1903777129884126,
+   "attacker_speed": 3.943981277805329,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-026",
+   "origin": 55.92979538869761,
+   "initial_gap": 3.748030050972985,
+   "front_speed": 3.1921610788990096,
+   "attacker_speed": 3.7771144112030877,
+   "origin_curvature": 0.3331
+  },
+  {
+   "episode": "gv-027",
+   "origin": 38.88019646630177,
+   "initial_gap": 2.447840335319547,
+   "front_speed": 3.210800407840997,
+   "attacker_speed": 3.7774283327964646,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-028",
+   "origin": 3.8875828880263774,
+   "initial_gap": 3.26055155073694,
+   "front_speed": 4.278295540100696,
+   "attacker_speed": 5.143689077468161,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-029",
+   "origin": 50.190401565700775,
+   "initial_gap": 4.750050454981198,
+   "front_speed": 5.344686896822878,
+   "attacker_speed": 6.128472372216265,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-030",
+   "origin": 15.584979048677395,
+   "initial_gap": 3.0749063471100326,
+   "front_speed": 4.739585583698357,
+   "attacker_speed": 5.337344555752256,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-031",
+   "origin": 14.82951814286742,
+   "initial_gap": 3.679789161176247,
+   "front_speed": 4.821700082537437,
+   "attacker_speed": 5.347851513024704,
+   "origin_curvature": 0.3367
+  },
+  {
+   "episode": "gv-032",
+   "origin": 29.04140988194951,
+   "initial_gap": 3.5313619630496658,
+   "front_speed": 3.0361954132960065,
+   "attacker_speed": 3.9922670950668557,
+   "origin_curvature": 0.323
+  },
+  {
+   "episode": "gv-033",
+   "origin": 46.13178341762289,
+   "initial_gap": 3.2429957735609,
+   "front_speed": 4.87452867565272,
+   "attacker_speed": 5.604533452352414,
+   "origin_curvature": 0.3359
+  },
+  {
+   "episode": "gv-034",
+   "origin": 15.24791048495029,
+   "initial_gap": 2.713685982657184,
+   "front_speed": 4.906589321576724,
+   "attacker_speed": 5.611452263546005,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-035",
+   "origin": 41.82731001299519,
+   "initial_gap": 2.384424026534673,
+   "front_speed": 3.0146750735847267,
+   "attacker_speed": 3.674653699771408,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-036",
+   "origin": 39.42088968139419,
+   "initial_gap": 4.250572903422015,
+   "front_speed": 3.3602816113782015,
+   "attacker_speed": 4.342492940331082,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-037",
+   "origin": 31.33195515230328,
+   "initial_gap": 3.38955943547327,
+   "front_speed": 5.526207479619742,
+   "attacker_speed": 6.285228345307107,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-038",
+   "origin": 5.509565389188995,
+   "initial_gap": 4.884503912164804,
+   "front_speed": 5.574267541999186,
+   "attacker_speed": 6.5164642885542206,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-039",
+   "origin": 18.829714663404744,
+   "initial_gap": 3.851913215002095,
+   "front_speed": 3.077588049317001,
+   "attacker_speed": 3.7357707685945547,
+   "origin_curvature": 0.0993
+  },
+  {
+   "episode": "gv-040",
+   "origin": 52.59221927356128,
+   "initial_gap": 4.422982484542949,
+   "front_speed": 5.205460646254549,
+   "attacker_speed": 6.14513406465764,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-041",
+   "origin": 27.808118559522477,
+   "initial_gap": 3.0686113169847653,
+   "front_speed": 5.328966891658622,
+   "attacker_speed": 6.106084275567439,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-042",
+   "origin": 21.258607710027597,
+   "initial_gap": 2.833173721488566,
+   "front_speed": 4.677392959751577,
+   "attacker_speed": 5.417965909485574,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-043",
+   "origin": 54.11667032515375,
+   "initial_gap": 4.996900643003661,
+   "front_speed": 5.721313587312574,
+   "attacker_speed": 6.5748584226777975,
+   "origin_curvature": 0.1543
+  },
+  {
+   "episode": "gv-044",
+   "origin": 45.453182257392584,
+   "initial_gap": 3.086121525786761,
+   "front_speed": 4.274345073014658,
+   "attacker_speed": 5.079869178002154,
+   "origin_curvature": 0.3334
+  },
+  {
+   "episode": "gv-045",
+   "origin": 39.33892268898304,
+   "initial_gap": 3.1835289124757433,
+   "front_speed": 4.929020539885018,
+   "attacker_speed": 5.82535344319738,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-046",
+   "origin": 48.30827256702878,
+   "initial_gap": 4.165987414110113,
+   "front_speed": 4.975927092709387,
+   "attacker_speed": 5.6360151003497325,
+   "origin_curvature": 0.0732
+  },
+  {
+   "episode": "gv-047",
+   "origin": 30.76181621108495,
+   "initial_gap": 2.553590857268361,
+   "front_speed": 4.471751497132431,
+   "attacker_speed": 5.304660463270745,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-048",
+   "origin": 0.8760267440402191,
+   "initial_gap": 3.7027481593161706,
+   "front_speed": 5.329101750088597,
+   "attacker_speed": 6.201389876744741,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-049",
+   "origin": 50.13919715222526,
+   "initial_gap": 2.9415702222346707,
+   "front_speed": 4.543549171394957,
+   "attacker_speed": 5.162402852859336,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-050",
+   "origin": 7.4648153268282496,
+   "initial_gap": 4.94742898113739,
+   "front_speed": 5.721243720241654,
+   "attacker_speed": 6.549481489835836,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-051",
+   "origin": 18.57099831346937,
+   "initial_gap": 3.418664035993725,
+   "front_speed": 5.710197686289003,
+   "attacker_speed": 6.228004607402814,
+   "origin_curvature": 0.2467
+  },
+  {
+   "episode": "gv-052",
+   "origin": 6.185063220757844,
+   "initial_gap": 4.409626579978193,
+   "front_speed": 4.016457465242501,
+   "attacker_speed": 4.730923693269953,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-053",
+   "origin": 28.101799217824617,
+   "initial_gap": 2.469320961849009,
+   "front_speed": 4.582907952806011,
+   "attacker_speed": 5.244318493485604,
+   "origin_curvature": 0.3325
+  },
+  {
+   "episode": "gv-054",
+   "origin": 46.15693833353025,
+   "initial_gap": 4.870930789130733,
+   "front_speed": 4.755377413031804,
+   "attacker_speed": 5.544252361742847,
+   "origin_curvature": 0.3337
+  },
+  {
+   "episode": "gv-055",
+   "origin": 52.655955879736226,
+   "initial_gap": 2.1556870326648867,
+   "front_speed": 5.4555359237896175,
+   "attacker_speed": 6.367065821862198,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-056",
+   "origin": 49.12960597071752,
+   "initial_gap": 2.7949177116186843,
+   "front_speed": 3.572119881539556,
+   "attacker_speed": 4.141536861437119,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-057",
+   "origin": 44.09577644639359,
+   "initial_gap": 4.112484487868969,
+   "front_speed": 4.198606850099807,
+   "attacker_speed": 4.846225529121867,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-058",
+   "origin": 43.54636292588538,
+   "initial_gap": 2.0678146538260282,
+   "front_speed": 3.164460736052022,
+   "attacker_speed": 3.994848577950349,
+   "origin_curvature": 0.2396
+  },
+  {
+   "episode": "gv-059",
+   "origin": 14.450456631315795,
+   "initial_gap": 2.9674789646156925,
+   "front_speed": 3.1743744773390525,
+   "attacker_speed": 4.160003328820212,
+   "origin_curvature": 0.3287
+  },
+  {
+   "episode": "gv-060",
+   "origin": 54.529483735494246,
+   "initial_gap": 4.521570317480889,
+   "front_speed": 3.1420871659033587,
+   "attacker_speed": 3.7512137277081496,
+   "origin_curvature": 0.3241
+  },
+  {
+   "episode": "gv-061",
+   "origin": 13.438920660743488,
+   "initial_gap": 3.8127369633508668,
+   "front_speed": 3.944383497682958,
+   "attacker_speed": 4.604671287017741,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-062",
+   "origin": 37.64101292075989,
+   "initial_gap": 3.3408255157413804,
+   "front_speed": 3.7598900702789813,
+   "attacker_speed": 4.732772201043575,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-063",
+   "origin": 9.336977117125157,
+   "initial_gap": 3.3470082896514306,
+   "front_speed": 3.4490762740278793,
+   "attacker_speed": 4.296535615434119,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-064",
+   "origin": 21.326427468424036,
+   "initial_gap": 3.6014756189970374,
+   "front_speed": 5.803346458547404,
+   "attacker_speed": 6.4908489213106675,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-065",
+   "origin": 54.01317331681252,
+   "initial_gap": 3.8826776647758536,
+   "front_speed": 4.422135144735683,
+   "attacker_speed": 5.273681159416096,
+   "origin_curvature": 0.096
+  },
+  {
+   "episode": "gv-066",
+   "origin": 57.31593399808518,
+   "initial_gap": 3.2805184132918037,
+   "front_speed": 5.537602252745256,
+   "attacker_speed": 6.200039744841684,
+   "origin_curvature": 0.3364
+  },
+  {
+   "episode": "gv-067",
+   "origin": 38.748172627042685,
+   "initial_gap": 4.6689830533331165,
+   "front_speed": 5.1300948018842805,
+   "attacker_speed": 5.8999227551567355,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-068",
+   "origin": 24.359151342015117,
+   "initial_gap": 2.0828401916527506,
+   "front_speed": 3.8957616991458686,
+   "attacker_speed": 4.88702681046576,
+   "origin_curvature": 0.016
+  },
+  {
+   "episode": "gv-069",
+   "origin": 49.94065980241693,
+   "initial_gap": 2.070442422468783,
+   "front_speed": 3.8945842393112993,
+   "attacker_speed": 4.7047971492678515,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-070",
+   "origin": 29.964445445111338,
+   "initial_gap": 2.76698237707253,
+   "front_speed": 5.234434894657287,
+   "attacker_speed": 6.199057353929917,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-071",
+   "origin": 14.04580414826026,
+   "initial_gap": 4.7804248219606755,
+   "front_speed": 3.663878906972159,
+   "attacker_speed": 4.597277610371276,
+   "origin_curvature": 0.194
+  },
+  {
+   "episode": "gv-072",
+   "origin": 18.40111933960269,
+   "initial_gap": 4.474197016199943,
+   "front_speed": 5.766128326597472,
+   "attacker_speed": 6.289386761600815,
+   "origin_curvature": 0.3062
+  },
+  {
+   "episode": "gv-073",
+   "origin": 14.039145558772745,
+   "initial_gap": 4.853068644257981,
+   "front_speed": 3.9599484668798235,
+   "attacker_speed": 4.747254732361082,
+   "origin_curvature": 0.1904
+  },
+  {
+   "episode": "gv-074",
+   "origin": 48.55639908253996,
+   "initial_gap": 3.010324168637597,
+   "front_speed": 4.607552009021945,
+   "attacker_speed": 5.4189043012591664,
+   "origin_curvature": 0.0062
+  },
+  {
+   "episode": "gv-075",
+   "origin": 20.99978072912299,
+   "initial_gap": 4.607594776632058,
+   "front_speed": 3.642251395443779,
+   "attacker_speed": 4.535340997289934,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-076",
+   "origin": 5.83170700702037,
+   "initial_gap": 3.029021407533329,
+   "front_speed": 3.9422519205608246,
+   "attacker_speed": 4.784096077208923,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-077",
+   "origin": 40.98808616621994,
+   "initial_gap": 4.417363978658961,
+   "front_speed": 5.9255750886843295,
+   "attacker_speed": 6.428119871893455,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-078",
+   "origin": 5.6181549291342305,
+   "initial_gap": 4.563183238205928,
+   "front_speed": 3.182548610137437,
+   "attacker_speed": 3.8445511717073377,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-079",
+   "origin": 17.694497795856897,
+   "initial_gap": 2.887185756144196,
+   "front_speed": 3.4923696385922147,
+   "attacker_speed": 4.030811389911289,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-080",
+   "origin": 58.67242095627897,
+   "initial_gap": 2.5513919893126418,
+   "front_speed": 4.577702437906846,
+   "attacker_speed": 5.479087591960006,
+   "origin_curvature": 0.2605
+  },
+  {
+   "episode": "gv-081",
+   "origin": 20.140700661321965,
+   "initial_gap": 2.2516117607398223,
+   "front_speed": 3.9284708217691744,
+   "attacker_speed": 4.706106852879872,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-082",
+   "origin": 42.427347673739995,
+   "initial_gap": 3.289853237577863,
+   "front_speed": 5.3932450676554655,
+   "attacker_speed": 6.294953870028901,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-083",
+   "origin": 15.908955670808925,
+   "initial_gap": 3.303786205280546,
+   "front_speed": 4.49221924383613,
+   "attacker_speed": 5.213746259216755,
+   "origin_curvature": 0.3337
+  },
+  {
+   "episode": "gv-084",
+   "origin": 43.766615285470564,
+   "initial_gap": 4.102830964739589,
+   "front_speed": 4.398058684589721,
+   "attacker_speed": 5.376379641041443,
+   "origin_curvature": 0.3154
+  },
+  {
+   "episode": "gv-085",
+   "origin": 39.17251230752134,
+   "initial_gap": 4.317144957897129,
+   "front_speed": 4.850730619203022,
+   "attacker_speed": 5.848488083813408,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-086",
+   "origin": 6.918799014638922,
+   "initial_gap": 2.6868402878092956,
+   "front_speed": 5.5346147430961015,
+   "attacker_speed": 6.481474977041692,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-087",
+   "origin": 25.739841048673977,
+   "initial_gap": 2.114970449424275,
+   "front_speed": 4.57865694932317,
+   "attacker_speed": 5.113922870086174,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-088",
+   "origin": 36.30949655696915,
+   "initial_gap": 3.9429343802697323,
+   "front_speed": 3.9720364597807576,
+   "attacker_speed": 4.531123222190181,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-089",
+   "origin": 46.07701257531255,
+   "initial_gap": 2.7125614547678247,
+   "front_speed": 3.795024380851953,
+   "attacker_speed": 4.451430655564617,
+   "origin_curvature": 0.3323
+  },
+  {
+   "episode": "gv-090",
+   "origin": 12.080879544751285,
+   "initial_gap": 2.2594775130621154,
+   "front_speed": 5.422756166288915,
+   "attacker_speed": 6.159615819330125,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-091",
+   "origin": 41.23310805636906,
+   "initial_gap": 4.317049577169056,
+   "front_speed": 3.062375955732674,
+   "attacker_speed": 3.630071028562908,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-092",
+   "origin": 16.98094145593975,
+   "initial_gap": 4.724483918585765,
+   "front_speed": 4.767323677295754,
+   "attacker_speed": 5.687781376469411,
+   "origin_curvature": 0.3322
+  },
+  {
+   "episode": "gv-093",
+   "origin": 0.23469599461850008,
+   "initial_gap": 4.804584820311444,
+   "front_speed": 5.892180821518745,
+   "attacker_speed": 6.564600879166419,
+   "origin_curvature": 0.0487
+  },
+  {
+   "episode": "gv-094",
+   "origin": 17.649678482614565,
+   "initial_gap": 3.464885535732699,
+   "front_speed": 3.840879410361262,
+   "attacker_speed": 4.799414448355516,
+   "origin_curvature": 0.336
+  },
+  {
+   "episode": "gv-095",
+   "origin": 39.92500278064583,
+   "initial_gap": 2.961421533482258,
+   "front_speed": 3.360181715990332,
+   "attacker_speed": 3.9093851495640846,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-096",
+   "origin": 39.64099121176376,
+   "initial_gap": 3.9169631362715673,
+   "front_speed": 5.5644796839562405,
+   "attacker_speed": 6.50715080259032,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-097",
+   "origin": 35.15575702676683,
+   "initial_gap": 4.278025093197149,
+   "front_speed": 5.508133518128892,
+   "attacker_speed": 6.457330512471767,
+   "origin_curvature": 0.0
+  },
+  {
+   "episode": "gv-098",
+   "origin": 53.75772200901223,
+   "initial_gap": 4.234151438542034,
+   "front_speed": 5.228308765706603,
+   "attacker_speed": 5.843417776000434,
+   "origin_curvature": 0.0099
+  },
+  {
+   "episode": "gv-099",
+   "origin": 10.011708850235722,
+   "initial_gap": 2.611540022268348,
+   "front_speed": 5.138653943612139,
+   "attacker_speed": 6.08173445678954,
+   "origin_curvature": 0.0
+  }
+ ]
+}
