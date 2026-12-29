@@ -8,8 +8,10 @@
    - 歷史欄位（τ−0.2、τ−0.4 s 的 d）：不晚於現在用實際紀錄；晚於現在時，自車用計畫值，前車用該樣本自己的推演值。
 3. 預測分佈：各節點的樣本平均縱向進度與 d 組成前車平均軌跡，供成本與避撞檢查；
    避撞責任的圓改成橢圓，沿賽道半軸 r_col+kσ_s、橫向半軸 r_col+kσ_d。
-4. 候選與成本沿用 relative_overtake。所有候選共用同一份前車預測，終點間距成本等同比較自車進度
-   （論文是最大化進度的 MPCC，這裡沿用候選＋Pure Pursuit）。
+4. 候選與成本沿用 relative_overtake（論文是最大化進度的 MPCC，這裡沿用候選＋Pure Pursuit）。
+   rollout="shared"：所有候選共用沿上一步計畫推出的前車預測，終點間距成本等同比較自車進度。
+   rollout="per_candidate"：每條候選以自己的 1 s 軌跡作為自車未來，一起批次推演前車（只用 GP 平均），
+   避撞責任、終點間距、安全與並排項都用該候選自己的前車預測；選中候選的那份成為本步的前車預測。
 
 退回：沒有模型、沒有上一步計畫、歷史不足、非封閉賽道或第 0 步超出訓練範圍時，整段改用定速等 d 預測，
 決策與 relative_overtake 相同；之後某個樣本超出範圍時，只有該樣本改為等速等 d 前進。
@@ -27,7 +29,8 @@ from core.track_geometry import track_length, track_tangent_angle
 from core.validation import require_nonnegative, require_positive
 from strategy.base import CandidateSnapshot, GpPredictionSnapshot, StrategyDecision
 from strategy.bicycle_prediction import BicyclePrediction, BicyclePredictionConfig, prediction_config_for
-from strategy.interaction_features import LateralHistory, heading_error, paper_feature_rows
+from strategy.collision_check import PredictedVehicle
+from strategy.interaction_features import PAPER_FEATURES, LateralHistory, heading_error, paper_feature_rows
 from strategy.interaction_gp import predict_profile_trajectory
 from strategy.observations import VehicleObservation, create_vehicle_observation
 from strategy.paper_gp import PaperGpModel
@@ -38,6 +41,7 @@ from strategy.responsibility import PositionUncertainty, ResponsibilityConfig
 from strategy.rollout_overtaking import PreviousPlan, plan_d_at, plan_state_at
 
 STEP_TOLERANCE = 1e-9
+ROLLOUT_MODES = ("shared", "per_candidate")
 
 
 def _default_relative() -> RelativeOvertakingConfig:
@@ -54,12 +58,19 @@ class PaperRolloutOvertakingConfig:
     history_margin: float = 0.1  # 歷史多保留的秒數
     # True：只用 GP 平均推一條軌跡（1 個分身、不抽亂數），σ 全為 0；samples 與 seed 不使用，不能搭配橢圓。
     mean_only: bool = False
+    # 前車推演所用的自車未來："shared"＝上一步計畫，全部候選共用；"per_candidate"＝各候選自己的軌跡（須 mean_only）。
+    rollout: str = "shared"
 
     def __post_init__(self) -> None:
         if not isinstance(self.relative, RelativeOvertakingConfig):
             raise ValueError("PaperRolloutOvertakingConfig.relative must be a RelativeOvertakingConfig")
         if not isinstance(self.mean_only, bool):
             raise ValueError("PaperRolloutOvertakingConfig.mean_only must be a bool")
+        if self.rollout not in ROLLOUT_MODES:
+            raise ValueError(f"PaperRolloutOvertakingConfig.rollout must be one of {ROLLOUT_MODES} "
+                             f"(got {self.rollout!r})")
+        if self.rollout == "per_candidate" and not self.mean_only:
+            raise ValueError("PaperRolloutOvertakingConfig: rollout='per_candidate' needs mean_only=True")
         for name, low, high in (("samples", 1, None), ("seed", 0, 2**32 - 1)):
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, int) or value < low
@@ -152,6 +163,9 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         self._track: Track | None = None
         self._uncertainty_cache: dict[tuple[float, ...], PositionUncertainty] = {}
         self._vehicle: VehicleObservation | None = None
+        # rollout="per_candidate"：本次決策各候選的 (橫移, 自車軌跡) 與 (前車預測, 推演)，鍵為 (target_d, speed_limit)。
+        self._candidate_plans: dict[tuple[float, float | None], tuple] = {}
+        self._candidate_rollouts: dict[tuple[float, float | None], tuple[BicyclePrediction, PaperRollout]] = {}
 
     def update(
         self, vehicle: VehicleObservation, others: Sequence[VehicleObservation],
@@ -168,6 +182,7 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
     def _select_target(self, vehicle, others, track):
         # 每次決策開始時清掉上一輪的推演。
         self.last_rollout, self.last_reason, self._uncertainty_cache = None, "", {}
+        self._candidate_plans, self._candidate_rollouts = {}, {}
         return super()._select_target(vehicle, others, track)
 
     def _predict_other(self, other: VehicleObservation, track: Track, time_seconds: float) -> BicyclePrediction:
@@ -185,7 +200,8 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         elif not track.closed:
             reason = "open_track"
         else:
-            rollout, reason = self._rollout(self._vehicle, other, track, time_seconds, plan)
+            rollout_fn = self._rollout if self.paper_config.rollout == "shared" else self._rollout_per_candidate
+            rollout, reason = rollout_fn(self._vehicle, other, track, time_seconds, plan)
             if rollout is not None:
                 self.last_rollout, self._origin_s, self._track = rollout, other.track_position.s, track
                 return self._mean_prediction(other, track, rollout)
@@ -202,14 +218,9 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         segment_steps = round(model.segment_seconds / step)
         count = round(self.config.prediction_horizon / step)
         lag = now - plan.time_seconds   # 上一步計畫上對應「現在」的時間
-        # 早於現在的歷史欄位用實際紀錄：兩車在 now−step … now−2·segment 的 d。
-        recorded: dict[tuple[str, int], float] = {}
-        for back in range(1, 2 * segment_steps + 1):
-            for key in (vehicle.vehicle_id, front.vehicle_id):
-                value = self.history.d_at(key, now - back * step)
-                if value is None:
-                    return None, "no_history"
-                recorded[key, -back] = value
+        recorded = self._recorded_history(vehicle, front, now)
+        if recorded is None:
+            return None, "no_history"
         length = track_length(track)
         s = np.full(samples, front.track_position.s)
         d = np.full(samples, front.track_position.d)
@@ -261,6 +272,125 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         nodes = tuple(float(k * step) for k in range(count + 1))
         return PaperRollout(nodes, progress, offsets, tuple(exit_steps), tuple(exit_reasons)), ""
 
+    def _recorded_history(
+        self, vehicle: VehicleObservation, front: VehicleObservation, now: float,
+    ) -> dict[tuple[str, int], float] | None:
+        """早於現在的歷史欄位用實際紀錄：兩車在 now−step … now−2·segment 的 d；不足時回傳 None。"""
+        step = self.model.horizon_seconds
+        recorded: dict[tuple[str, int], float] = {}
+        for back in range(1, 2 * round(self.model.segment_seconds / step) + 1):
+            for key in (vehicle.vehicle_id, front.vehicle_id):
+                value = self.history.d_at(key, now - back * step)
+                if value is None:
+                    return None
+                recorded[key, -back] = value
+        return recorded
+
+    def _rollout_per_candidate(
+        self, vehicle: VehicleObservation, front: VehicleObservation, track: Track,
+        now: float, plan: PreviousPlan,
+    ) -> tuple[PaperRollout | None, str]:
+        """上一步計畫（第 0 列，同共用推演）與各候選軌跡一起批次推演前車。回傳第 0 列，作為評分前的
+        預設前車預測；各候選的推演存在 _candidate_rollouts，評分時換上。"""
+        keys = self._candidate_keys(vehicle, track, front, self.target_state.gap)
+        plans = {key: self._plan_candidate(vehicle, track, *key) for key in keys}   # 快取在 _select_target 已清空
+        rollouts, reason = self._mean_rollouts(
+            vehicle, front, track, now,
+            [(plan.prediction, now - plan.time_seconds), *((plans[key][1], 0.0) for key in keys)])
+        if rollouts is None:
+            return None, reason
+        self._candidate_plans = plans
+        self._candidate_rollouts = {
+            key: (self._mean_prediction(front, track, rollout), rollout) for key, rollout in zip(keys, rollouts[1:])}
+        return rollouts[0], ""
+
+    def _mean_rollouts(
+        self, vehicle: VehicleObservation, front: VehicleObservation, track: Track,
+        now: float, plans: Sequence[tuple[BicyclePrediction, float]],
+    ) -> tuple[list[PaperRollout] | None, str]:
+        """同 _rollout 的只用平均（mean_only），但一次推演多條自車未來：每條各一個前車分身。
+
+        plans：[(自車預測軌跡, 該軌跡上對應「現在」的時間)]。每步把全部分身的特徵一起查 GP。
+        """
+        model = self.model
+        step = model.horizon_seconds
+        segment_steps = round(model.segment_seconds / step)
+        count = round(self.config.prediction_horizon / step)
+        recorded = self._recorded_history(vehicle, front, now)
+        if recorded is None:
+            return None, "no_history"
+        length, n = track_length(track), len(plans)
+        s = np.full(n, front.track_position.s)
+        d = np.full(n, front.track_position.d)
+        psi = np.full(n, heading_error(front, track))
+        speed = np.full(n, max(0.0, front.state.velocity))
+        travelled = np.zeros(n)
+        progress, offsets = np.zeros((n, count + 1)), np.zeros((n, count + 1))
+        offsets[:, 0] = d
+        active = np.ones(n, dtype=bool)
+        exit_steps, exit_reasons = [-1] * n, [""] * n
+        rows = np.empty((n, len(PAPER_FEATURES)))
+        for k in range(count):
+            for i, (prediction, lag) in enumerate(plans):
+                ego = vehicle if k == 0 else create_vehicle_observation(
+                    vehicle.vehicle_id, plan_state_at(prediction, lag + k * step, track), vehicle.geometry, track)
+                ego_past, front_past = [], np.empty((1, 2))
+                for column, back in enumerate((2 * segment_steps, segment_steps)):   # t−2 段、t−1 段
+                    node = k - back
+                    if node < 0:
+                        ego_past.append(recorded[vehicle.vehicle_id, node])
+                        front_past[0, column] = recorded[front.vehicle_id, node]
+                    else:
+                        ego_past.append(vehicle.track_position.d if node == 0
+                                        else plan_d_at(prediction, lag + node * step))
+                        front_past[0, column] = offsets[i, node]
+                rows[i] = paper_feature_rows(ego, (ego_past[0], ego_past[1]), s[i:i + 1], d[i:i + 1],
+                                             psi[i:i + 1], speed[i:i + 1], front_past, track,
+                                             model.curvature_lookahead)[0]
+            reasons = model.check_rows(rows)
+            if k == 0 and reasons[0] is not None:
+                return None, f"out_of_range:{reasons[0]}"
+            for index in np.flatnonzero(active):
+                if reasons[index] is not None:
+                    active[index] = False
+                    exit_steps[index], exit_reasons[index] = k, reasons[index]
+            # 退出的分身：等速、等 d、航向誤差與車速不變。
+            delta = np.zeros((n, 4))
+            delta[:, 0] = speed * step
+            if active.any():
+                delta[active] = model.predict_mean(rows[active])
+            travelled = travelled + delta[:, 0]
+            s = (s + delta[:, 0]) % length
+            d = d + delta[:, 1]
+            psi = np.remainder(psi + delta[:, 2] + math.pi, 2.0 * math.pi) - math.pi
+            speed = np.maximum(speed + delta[:, 3], 0.0)
+            progress[:, k + 1], offsets[:, k + 1] = travelled, d
+        nodes = tuple(float(k * step) for k in range(count + 1))
+        return [PaperRollout(nodes, progress[i:i + 1], offsets[i:i + 1], (exit_steps[i],), (exit_reasons[i],))
+                for i in range(n)], ""
+
+    def _plan_candidate(self, vehicle, track, target_d, speed_limit):
+        # per_candidate：沿用推演時算好的自車軌跡，評分與推演用的是同一條。
+        cached = self._candidate_plans.get((target_d, speed_limit))
+        return cached if cached is not None else super()._plan_candidate(vehicle, track, target_d, speed_limit)
+
+    def _evaluate_candidate(self, vehicle, track, target_d, gap, obstacles, others=(), speed_limit=None):
+        own = self._candidate_rollouts.get((target_d, speed_limit))
+        if own is None:
+            return super()._evaluate_candidate(vehicle, track, target_d, gap, obstacles, others,
+                                               speed_limit=speed_limit)
+        # 評分這條候選時，目標前車的預測換成它自己的那份，評完還原。
+        target_id, prediction = self.target_state.vehicle_id, own[0]
+        saved = self.last_other_predictions[target_id], self.last_target_prediction
+        self.last_other_predictions[target_id] = self.last_target_prediction = prediction
+        obstacles = tuple(PredictedVehicle(item.vehicle_id, item.geometry, prediction)
+                          if item.vehicle_id == target_id else item for item in obstacles)
+        try:
+            return super()._evaluate_candidate(vehicle, track, target_d, gap, obstacles, others,
+                                               speed_limit=speed_limit)
+        finally:
+            self.last_other_predictions[target_id], self.last_target_prediction = saved
+
     def _mean_prediction(
         self, front: VehicleObservation, track: Track, rollout: PaperRollout,
     ) -> BicyclePrediction:
@@ -290,6 +420,11 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         return cached
 
     def _snapshot(self, vehicle, time_seconds, best) -> CandidateSnapshot:
+        own = None if best is None else self._candidate_rollouts.get((best.maneuver.target_d, best.speed_limit))
+        if own is not None:
+            # per_candidate：本步的前車預測（畫面、紀錄與下一步的參考）用選中候選的那份。
+            self.last_other_predictions[self.target_state.vehicle_id] = self.last_target_prediction = own[0]
+            self.last_rollout = own[1]
         snapshot = super()._snapshot(vehicle, time_seconds, best)
         # 保存本步選中候選的預測軌跡，下一步沿它推演前車。
         if best is not None:
@@ -314,6 +449,8 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
             return (*details, f"gp=off({self.last_reason})")
         samples = len(rollout.exit_reasons)
         mode = "mean" if self.paper_config.mean_only else f"Q={samples}"
+        if self._candidate_rollouts:
+            mode += " per_candidate"
         text = (f"paper_gp {mode} +{rollout.node_times[-1]:g}s: ds={rollout.mean_progress[-1]:.2f} "
                 f"std_s={rollout.std_s[-1]:.3f} d={rollout.mean_d[-1]:+.2f} std_d={rollout.std_d[-1]:.3f}")
         if rollout.held_count:

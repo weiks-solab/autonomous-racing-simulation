@@ -275,7 +275,7 @@ GP_MODEL_PATHS = {
 在 `STRATEGY_ASSIGNMENTS` 指派 `StrategyAssignment("paper_rollout_overtake")`。
 它使用論文格式一步 GP，設定在 `main.py` ⑤-4：
 - 模型：`PAPER_GP_MODEL` 填 `PAPER_GP_MODELS` 的名稱（`"rbf"`、`"matern"`、`"coverage"`），精簡檔已進 Git。
-- `PAPER_ROLLOUT_OVERTAKING_CONFIG`：候選、成本與避撞責任沿用 ④ 的 `RELATIVE_OVERTAKING_CONFIG`，常調的項目（決策週期、分段避撞）在 `relative=replace(...)` 中列出，其餘改 ④。
+- `PAPER_ROLLOUT_OVERTAKING_CONFIG`：候選、成本與避撞責任沿用 ④ 的 `RELATIVE_OVERTAKING_CONFIG`，常調的項目（決策週期、分段避撞）在 `relative=replace(...)` 中列出，其餘改 ④；前車推演方式改 `rollout`。
 做法參照 Lee et al.（RA-L 2024），規劃器沿用候選＋Pure Pursuit，不是論文的 MPCC。
 
 1. 取上一次決策選中候選的預測軌跡，對齊到現在（同 rollout_overtake）。
@@ -291,6 +291,10 @@ GP_MODEL_PATHS = {
    - 後段超出範圍的樣本改為等速等 d 前進。
 6. main 用 `mean_only=True`：只用 GP 平均推一條軌跡、不抽樣，推演約快 4 倍，但沒有 σ，不能開橢圓（`ellipse_sigma` 須為 0）。
    - 每次決策約 0.57 s；21 s 的場景在決策週期 0.05 s 約 3 分鐘、0.2 s 約 1.5 分鐘，建議用 `--replay`。
+7. 前車推演 `rollout`（⑤-4）：
+   - `"shared"`（預設）：沿上一步計畫推一次，所有候選共用（上面 1～3 的作法）。
+   - `"per_candidate"`：每條候選以自己的 1 s 軌跡當自車未來，一起批次推演前車，評分時用自己那份；選中候選的那份成為本步的前車預測與畫面顯示。須 `mean_only=True`。
+   - 可與分段避撞同時開啟。20 組比較見[逐條候選推演](reports/experiments/2026-12-09_per_candidate_rollout/README.md)與[逐條×分段](reports/experiments/2026-12-29_per_candidate_staged/README.md)。
 
 模型載入在 `strategy/paper_gp.py`，策略在 `strategy/paper_rollout_overtaking.py`。
 單場示範見 [paper_rollout_overtake 示範](reports/experiments/2026-11-25_paper_rollout_overtake/README.md)。
@@ -584,7 +588,7 @@ STRATEGY_ASSIGNMENTS = {
 | `relative_overtake` | 最小化預測終點的對手 s 減自車 s，加上可選安全距離成本；保留碰撞篩選 | `strategy/relative_overtaking.py` |
 | `interaction_overtake` | 同 `relative_overtake`，但前車改用互動歷史 GP 預測；超出 GP 訓練範圍時退回 | `strategy/interaction_overtaking.py` |
 | `rollout_overtake` | 沿自車上一步的預測軌跡，每 0.1 s 用互動 GP 推演前車軌跡，再選候選 | `strategy/rollout_overtaking.py` |
-| `paper_rollout_overtake` | 依論文方式，沿上一步軌跡用一步 GP 取樣推演前車，避撞半徑依 σ 放大成橢圓 | `strategy/paper_rollout_overtaking.py` |
+| `paper_rollout_overtake` | 依論文方式，用一步 GP 推演前車（沿上一步軌跡共用，或每條候選各自推演），避撞半徑依 σ 放大成橢圓 | `strategy/paper_rollout_overtaking.py` |
 | `defend` | 依成本選擇橫向防守位置 | `strategy/defending.py` |
 
 例如想改成第二台車進攻，第三台車防守第二台，只需改成：

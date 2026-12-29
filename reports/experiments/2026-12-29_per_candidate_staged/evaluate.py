@@ -10,6 +10,9 @@ RelativeOvertakingConfig.hard_horizon、soft_violation_weight（2026-12-28 接�
     python evaluate.py run --hard <0.3|0.5> --weight W [--shard i/n]   20 組，寫入 runs/
     python evaluate.py main --hard <0.3|0.5> --weight W                main 預設場景，寫入 runs_main/
     python evaluate.py summarize                                 summary.json、per_episode.csv、per_candidate_staged.png
+    python evaluate.py official --rollout <shared|per_candidate> [--hard H --weight W] --episode <main|pv-000|pv-015>
+                                                                 正式欄位 PaperRolloutOvertakingConfig.rollout 單場，寫入 official/
+    python evaluate.py official-check                            正式版與實驗版逐項比對，寫入 official_check.json
 """
 
 import argparse
@@ -311,15 +314,68 @@ def plot(paired: dict) -> None:
     figure.savefig(HERE / "per_candidate_staged.png", dpi=150, facecolor=surface)
 
 
+# ---------- 正式版核對（strategy/ 的 rollout 欄位）----------
+
+OFFICIAL_CASES = (("shared", None, 0.0), ("shared", 0.3, 300.0), ("per_candidate", None, 0.0),
+                  ("per_candidate", 0.3, 300.0), ("per_candidate", 0.5, 50.0))
+OFFICIAL_EPISODES = ("main", "pv-000", "pv-015")
+
+
+def _official_name(rollout: str, hard: float | None, weight: float) -> str:
+    return run_name(hard, weight, own=rollout == "per_candidate")
+
+
+def run_official(rollout: str, hard: float | None, weight: float, episode: str) -> None:
+    """不用實驗子類別，只改 main 的 PAPER_ROLLOUT_OVERTAKING_CONFIG（rollout、hard_horizon、soft_violation_weight）。"""
+    scenario = pc.main_scenario() if episode == "main" else next(
+        item for item in dp.base.scenarios(dp.base.track_length(main.create_demo_track())) if item["episode"] == episode)
+    paper = main.PAPER_ROLLOUT_OVERTAKING_CONFIG
+    official = replace(paper, rollout=rollout,
+                       relative=replace(paper.relative, hard_horizon=hard, soft_violation_weight=weight))
+    with patch.multiple(main, PAPER_GP_MODEL_PATH=st.RBF, PAPER_ROLLOUT_OVERTAKING_CONFIG=official):
+        result = dp.run_one("paper", scenario, PERIOD)
+    name = _official_name(rollout, hard, weight)
+    result["strategy"] = name
+    result["official"] = {"rollout": rollout, "hard_horizon": hard, "soft_violation_weight": weight}
+    dp._write(HERE / "official" / f"{name}_{episode}.json", name, PERIOD, [result])
+    print(f"official {name} {episode} done in {result['wall_seconds']:.0f} s", flush=True)
+
+
+def official_check() -> None:
+    """正式版對實驗版：共用×硬＝12/08、共用×分段＝12/28、逐條×硬＝12/09、逐條×分段＝本實驗。"""
+    sources = {"paper": BASE, "paper_own": PER_CANDIDATE}
+    report = {}
+    for rollout, hard, weight in OFFICIAL_CASES:
+        name = _official_name(rollout, hard, weight)
+        folder = sources.get(name, STAGED if rollout == "shared" else HERE)
+        for episode in OFFICIAL_EPISODES:
+            path = HERE / "official" / f"{name}_{episode}.json"
+            if not path.exists():
+                continue
+            new = json.loads(path.read_text(encoding="utf-8"))["results"][0]
+            old = dp._load(folder / ("runs_main" if episode == "main" else "runs"))[(name, PERIOD)][episode]
+            report[f"{name}_{episode}"] = {**_same(new, old), **new["official"],
+                                           "paper_model": new["settings"]["paper_model"],
+                                           "wall_seconds": round(new["wall_seconds"], 1)}
+    (HERE / "official_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("check", "run", "main", "summarize"))
+    parser.add_argument("command", choices=("check", "run", "main", "summarize", "official", "official-check"))
     parser.add_argument("which", nargs="?", choices=("own_hard", "shared_staged"))
     parser.add_argument("--hard", type=float, choices=HARDS)
     parser.add_argument("--weight", type=float, choices=WEIGHTS)
     parser.add_argument("--shard", default="0/1")
+    parser.add_argument("--rollout", choices=("shared", "per_candidate"))
+    parser.add_argument("--episode", choices=OFFICIAL_EPISODES)
     args = parser.parse_args()
-    if args.command == "check":
+    if args.command == "official":
+        run_official(args.rollout, args.hard, args.weight or 0.0, args.episode)
+    elif args.command == "official-check":
+        official_check()
+    elif args.command == "check":
         check(args.which)
     elif args.command == "run":
         run(args.hard, args.weight, args.shard)

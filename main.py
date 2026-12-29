@@ -286,6 +286,10 @@ PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
         hard_horizon=None,
         soft_violation_weight=300.0,  # m；只在 hard_horizon 不為 None 時使用；實驗測過 50、300、3000
     ),
+    # 前車推演："shared"＝沿上一步計畫推一次，所有候選共用；"per_candidate"＝每條候選用自己的軌跡各推一次（須 mean_only）。
+    # 20 組實驗：per_candidate 單用時換邊增加、成功率略降（2026-12-09）；搭配分段避撞時首次領先最早，
+    # 接觸與成功率依設定起伏、沒有一致差異（2026-12-29）。兩者執行時間相近。
+    rollout="shared",
     mean_only=True,      # True：只用 GP 平均推一條前車軌跡（不抽樣，約快 4 倍）；此時 samples、seed 不使用，ellipse_sigma 須為 0
     samples=25,          # Q：mean_only=False 時每次決策的前車樣本數（論文 25）
     ellipse_sigma=0.0,   # k：避撞橢圓沿賽道、橫向各放大 k·σ；mean_only=True 時須為 0，尚未調參
@@ -489,6 +493,7 @@ def _load_paper_model(
     paper = PAPER_ROLLOUT_OVERTAKING_CONFIG
     rollout = ("mean only" if paper.mean_only
                else f"Q={paper.samples}, seed={paper.seed}, ellipse={paper.ellipse_sigma:g} sigma")
+    rollout += f", {paper.rollout} rollout"
     staged = ("hard over the whole horizon" if paper.relative.hard_horizon is None
               else f"hard 0-{paper.relative.hard_horizon:g} s, then soft w={paper.relative.soft_violation_weight:g}")
     print(f"  paper_rollout_overtake: {rollout}; period {paper.relative.decision_period:g} s; "

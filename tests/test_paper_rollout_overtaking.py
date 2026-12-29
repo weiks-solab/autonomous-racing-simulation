@@ -100,6 +100,46 @@ class PaperRolloutOvertakingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             PaperRolloutOvertakingConfig(relative=self.relative, mean_only=1)
 
+    def test_per_candidate_rollout_uses_each_candidate_trajectory(self):
+        # Δd 隨自車 d 改變（假模型看 rear_d 欄位）：各候選推出不同的前車，評分時用自己那份，選中者成為本步預測。
+        model = fake_paper_model(means=(0.25, 0.0, 0.0, 0.0))
+        lateral = model.predictors[1]
+        lateral.predict = lambda X, return_std=False: (0.05 * np.asarray(X)[:, COLUMN["rear_d"]],
+                                                       np.zeros(len(X)))
+        strategy = self.strategy(model, mean_only=True, ellipse_sigma=0.0, rollout="per_candidate")
+        seen = []
+        original = RelativeOvertakingStrategy._evaluate_candidate
+
+        def spy(this, vehicle, track, target_d, gap, obstacles, others=(), speed_limit=None):
+            seen.append((target_d, speed_limit, this.last_target_prediction.offsets[-1]))
+            return original(this, vehicle, track, target_d, gap, obstacles, others, speed_limit=speed_limit)
+
+        with patch.object(RelativeOvertakingStrategy, "_evaluate_candidate", spy):
+            decision = self.run_steps(strategy)
+        rollouts = strategy._candidate_rollouts
+        self.assertEqual(len(rollouts), len(strategy.last_candidates))
+        last = seen[-len(rollouts):]
+        for target_d, speed_limit, front_d in last:
+            prediction, rollout = rollouts[target_d, speed_limit]
+            self.assertEqual(front_d, prediction.offsets[-1])
+            self.assertEqual(rollout.progress.shape, (1, 11))
+        self.assertGreater(len({round(front_d, 9) for *_, front_d in last}), 1)
+        chosen = rollouts[decision.target_d, decision.speed_limit]
+        self.assertIs(strategy.last_target_prediction, chosen[0])
+        self.assertIs(strategy.last_rollout, chosen[1])
+        self.assertIs(strategy.previous_plan.prediction,
+                      strategy._candidate_plans[decision.target_d, decision.speed_limit][1])
+        self.assertTrue(any(text.startswith("paper_gp mean per_candidate") for text in decision.details))
+        # GP 平均與 predict 的平均相同；共用模式不建立逐條推演。
+        rows = np.zeros((3, len(PAPER_FEATURES)))
+        np.testing.assert_array_equal(model.predict_mean(rows), model.predict(rows)[0])
+        shared = self.strategy(model, mean_only=True, ellipse_sigma=0.0)
+        self.run_steps(shared)
+        self.assertFalse(shared._candidate_rollouts)
+        for kwargs in ({"rollout": "own"}, {"rollout": "per_candidate", "mean_only": False}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                PaperRolloutOvertakingConfig(relative=self.relative, **kwargs)
+
     def test_features_use_actual_state_first_then_previous_plan(self):
         model = fake_paper_model(means=(0.25, 0.01, 0.0, 0.0))
         strategy = self.strategy(model, samples=2)

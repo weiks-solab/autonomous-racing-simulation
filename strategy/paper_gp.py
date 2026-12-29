@@ -129,6 +129,25 @@ class PaperGpModel:
             raise ValueError("paper-format GP must return one finite mean and std per row and target")
         return mean, std
 
+    def predict_mean(self, rows: ArrayLike) -> NDArray[np.float64]:
+        """只回傳 (n, 4) 的平均。StandardScaler＋GP 的 Pipeline 直接算 y_std·(k(x, X_train)·α)＋y_mean，
+        省去 sklearn 不要 σ 時仍會做的三角求解；其他預測器沿用 predict。"""
+        X = np.atleast_2d(np.asarray(rows, dtype=float))
+        columns = []
+        for predictor in self.predictors:
+            steps = getattr(predictor, "named_steps", None)
+            if steps is None:
+                value = predictor.predict(X, return_std=True)[0]
+            else:
+                gp = steps["gp"]
+                value = gp._y_train_std * (gp.kernel_(steps["scaler"].transform(X), gp.X_train_) @ gp.alpha_) \
+                    + gp._y_train_mean
+            columns.append(np.asarray(value, dtype=float).reshape(-1))
+        mean = np.column_stack(columns)
+        if mean.shape != (len(X), len(PAPER_TARGETS)) or not np.all(np.isfinite(mean)):
+            raise ValueError("paper-format GP must return one finite mean per row and target")
+        return mean
+
 
 def paper_compact_arrays(bundle: dict, source_sha256: str = "") -> dict[str, NDArray]:
     """把 pkl 內容轉成精簡格式：4 個 GP 各自加前綴，只存重建所需的數字。"""

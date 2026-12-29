@@ -123,7 +123,26 @@ python evaluate.py summarize                                                 # s
 - 2×2 的其他三格取自 12/08、12/09、12/28，都是同一批初始條件與設定，本次以兩個 main 場景逐項重現核對。
 - 模擬不計計算延遲；推演耗時約 0.58～0.59 s／次，超過 0.05 s 的決策週期。
 
+## 正式版核對
+
+逐條推演接入 `strategy/` 後（`PaperRolloutOvertakingConfig.rollout`，基於 `fa8c5b3`，含未提交修改），只改 main 的 `PAPER_ROLLOUT_OVERTAKING_CONFIG`（`rollout`、`hard_horizon`、`soft_violation_weight`），其餘同實驗，與實驗版逐項比對車距序列、碰撞框與車身接觸步數、每次決策的目標與速度：
+
+| 設定 | 比對來源 | main | pv-000 | pv-015 |
+|---|---|---|---|---|
+| 共用 × 硬 | 12/08 `paper_p0.05` | 相同 | 相同 | 相同 |
+| 共用 × 分段 0.3／w300 | 12/28 `staged_h0.3_w300` | 相同 | 相同 | 相同 |
+| 逐條 × 硬 | 12/09 `paper_own_p0.05` | 相同 | 相同 | 相同 |
+| 逐條 × 分段 0.3／w300 | 本實驗 `own_staged_h0.3_w300` | 相同 | 相同 | 相同 |
+| 逐條 × 分段 0.5／w50 | 本實驗 `own_staged_h0.5_w50` | 相同 | 相同 | 相同 |
+
+15 場平行執行時，每場 21 s 模擬耗時 130～262 s，共用與逐條相近。
+
+```
+python reports/experiments/2026-12-29_per_candidate_staged/evaluate.py official --rollout per_candidate --hard 0.3 --weight 300 --episode main
+python reports/experiments/2026-12-29_per_candidate_staged/evaluate.py official-check
+```
+
 ## 檔案
 
-- 進 Git：[evaluate.py](evaluate.py)、[README.md](README.md)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[closed_loop_check.json](closed_loop_check.json)、[per_candidate_staged.png](per_candidate_staged.png)。
-- 只在本機：`runs/`、`runs_main/`、`logs/`；其他三格的原始結果在 12/08、12/09、12/28 資料夾的 `runs/`、`runs_main/`。
+- 進 Git：[evaluate.py](evaluate.py)、[README.md](README.md)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[closed_loop_check.json](closed_loop_check.json)、[official_check.json](official_check.json)、[per_candidate_staged.png](per_candidate_staged.png)。
+- 只在本機：`runs/`、`runs_main/`、`logs/`、`official/`；其他三格的原始結果在 12/08、12/09、12/28 資料夾的 `runs/`、`runs_main/`。

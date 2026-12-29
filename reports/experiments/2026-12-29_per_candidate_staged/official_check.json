@@ -1,0 +1,167 @@
+{
+  "paper_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "shared",
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 261.7
+  },
+  "paper_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "shared",
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 134.4
+  },
+  "paper_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "shared",
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 175.4
+  },
+  "staged_h0.3_w300_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "shared",
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 183.3
+  },
+  "staged_h0.3_w300_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "shared",
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 130.1
+  },
+  "staged_h0.3_w300_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "shared",
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 164.0
+  },
+  "paper_own_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 180.7
+  },
+  "paper_own_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 148.7
+  },
+  "paper_own_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": null,
+    "soft_violation_weight": 0.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 185.2
+  },
+  "own_staged_h0.3_w300_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 254.3
+  },
+  "own_staged_h0.3_w300_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 135.7
+  },
+  "own_staged_h0.3_w300_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": 0.3,
+    "soft_violation_weight": 300.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 157.3
+  },
+  "own_staged_h0.5_w50_main": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": 0.5,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 184.6
+  },
+  "own_staged_h0.5_w50_pv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": 0.5,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 135.9
+  },
+  "own_staged_h0.5_w50_pv-015": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "rollout": "per_candidate",
+    "hard_horizon": 0.5,
+    "soft_violation_weight": 50.0,
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "wall_seconds": 162.6
+  }
+}

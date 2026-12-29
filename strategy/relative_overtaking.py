@@ -180,17 +180,11 @@ class RelativeOvertakingStrategy:
                              self.last_other_predictions[other.vehicle_id])
             for other in others
         )
-        # 每條橫向路徑都搭配巡航 (None) 與各個低速要求，一起比較成本。
-        speed_limits = (None, *self._speed_limits(target, gap))
         self.last_candidates = tuple(
             self._evaluate_candidate(
                 vehicle, track, target_d, gap, obstacles, others, speed_limit=speed_limit,
             )
-            for target_d in lateral_targets(
-                self.config.candidate_offsets, track, vehicle.geometry, self.config.safety_margin,
-                self.config.lateral_target_count,
-            )
-            for speed_limit in speed_limits
+            for target_d, speed_limit in self._candidate_keys(vehicle, track, target, gap)
         )
         feasible = [candidate for candidate in self.last_candidates if candidate.feasible]
         # 同分優先保留原目標，再保留原速度要求。
@@ -394,14 +388,7 @@ class RelativeOvertakingStrategy:
         obstacles: Sequence[PredictedVehicle], others: Sequence[VehicleObservation] = (),
         speed_limit: float | None = None,
     ) -> RelativeCandidate:
-        maneuver = start_or_continue_maneuver(
-            self.decision.maneuver, vehicle.track_position, target_d,
-            self.config.transition_length, track,
-        )
-        prediction = predict_bicycle_trajectory(
-            vehicle, track, maneuver, self.prediction_config, self.config.prediction_horizon,
-            speed_limit=speed_limit,
-        )
+        maneuver, prediction = self._plan_candidate(vehicle, track, target_d, speed_limit)
         # 預設用矩形重疊剔除；設定 responsibility 時改用避撞責任約束。
         leader_penalty = soft_penalty = 0.0
         if self.config.responsibility is None:
@@ -427,6 +414,34 @@ class RelativeOvertakingStrategy:
             alongside_cost=self._alongside_reward(vehicle, prediction, others, track),
             soft_violation_cost=self.config.soft_violation_weight * soft_penalty,
         )
+
+    def _candidate_keys(
+        self, vehicle: VehicleObservation, track: Track, target: VehicleObservation | None, gap: float,
+    ) -> tuple[tuple[float, float | None], ...]:
+        """本次決策的候選 (target_d, speed_limit)：每條橫向路徑都搭配巡航 (None) 與各個低速要求。"""
+        speed_limits = (None, *self._speed_limits(target, gap))
+        return tuple(
+            (target_d, speed_limit)
+            for target_d in lateral_targets(
+                self.config.candidate_offsets, track, vehicle.geometry, self.config.safety_margin,
+                self.config.lateral_target_count,
+            )
+            for speed_limit in speed_limits
+        )
+
+    def _plan_candidate(
+        self, vehicle: VehicleObservation, track: Track, target_d: float, speed_limit: float | None,
+    ) -> tuple[LateralManeuver, BicyclePrediction]:
+        """候選的橫移規劃與自車 1 s 預測軌跡。"""
+        maneuver = start_or_continue_maneuver(
+            self.decision.maneuver, vehicle.track_position, target_d,
+            self.config.transition_length, track,
+        )
+        prediction = predict_bicycle_trajectory(
+            vehicle, track, maneuver, self.prediction_config, self.config.prediction_horizon,
+            speed_limit=speed_limit,
+        )
+        return maneuver, prediction
 
     def _speed_limits(
         self, target: VehicleObservation | None, gap: float,

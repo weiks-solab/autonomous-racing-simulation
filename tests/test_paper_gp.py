@@ -125,6 +125,9 @@ class PaperGpModelTests(unittest.TestCase):
             mean_a, std_a = model.predict(X[:5])
             np.testing.assert_allclose(mean_b, mean_a, rtol=0.0, atol=1e-9)
             np.testing.assert_allclose(std_b, std_a, rtol=0.0, atol=1e-9)
+            # 只算平均的捷徑（逐條候選推演用）與 predict 的平均相同。
+            np.testing.assert_allclose(rebuilt.predict_mean(X[:5]), mean_b, rtol=0.0, atol=1e-12)
+            np.testing.assert_allclose(model.predict_mean(X[:5]), mean_a, rtol=0.0, atol=1e-12)
             np.testing.assert_array_equal(rebuilt.lower, model.lower)
             self.assertEqual(rebuilt.relative_speed_range, model.relative_speed_range)
             arrays = paper_compact_arrays(bundle)
@@ -155,6 +158,7 @@ class PaperGpModelTests(unittest.TestCase):
                 gp = rebuilt.predictors[column].named_steps["gp"]
                 self.assertEqual(gp.kernel_.k1.k2.nu, 1.5)
             mean_b, std_b = rebuilt.predict(X[:5])
+            np.testing.assert_allclose(rebuilt.predict_mean(X[:5]), mean_b, rtol=0.0, atol=1e-12)
             for column, name in enumerate(PAPER_TARGETS):
                 expected_mean, expected_std = bundle["pipelines"][name].predict(X[:5], return_std=True)
                 np.testing.assert_allclose(mean_b[:, column], expected_mean, rtol=0.0, atol=1e-9)

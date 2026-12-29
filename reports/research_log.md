@@ -23,6 +23,7 @@
   - 換邊相對逐條×硬減少（285 → 99～184），「原側同速度被剔除」幾乎消失；但 6 組合計都多於共用×分段（53～126），剩下的是原側帶軟懲罰仍可行的成本比較型換邊，兩者沒有互補。
   - 首次領先中位數 6.08～7.56 s，是四格中最早，相對原版 5 組 p ≤ 0.02。
   - 車身接觸 5～59 步、零接觸成功 12～18 場，逐組都不一致（p ≥ 0.34）。0.3 w50、0.3 w3000 達 18／20，是否穩定尚待換一批初始條件確認。（[紀錄](experiments/2026-12-29_per_candidate_staged/README.md)）
+  - 逐條推演已接入策略：`PaperRolloutOvertakingConfig.rollout`（`"shared"`／`"per_candidate"`），類別預設與 main 都是 `"shared"`。正式版在 2×2 共 5 種設定 × 3 場與四份實驗結果逐項相同。（[CHANGELOG](../CHANGELOG.md)）
 - 已接入策略：`RelativeOvertakingConfig.hard_horizon`、`soft_violation_weight`，類別預設與 main 都關閉，main.py ⑤-4 可直接切換。正式版與實驗腳本在 3 種設定 × 3 場的閉迴路逐項相同。同時整理 ⑤-4：模型改用名稱切換，並明列 paper 的決策週期與分段避撞，行為不變。（[CHANGELOG](../CHANGELOG.md)）
 
 ## 2026-12-07～2026-12-13｜paper_rollout_overtake 推演前提的反事實、換邊成因與決策週期、曲率涵蓋賽道與 coverage 版 GP

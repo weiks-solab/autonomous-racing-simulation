@@ -1,5 +1,17 @@
 # 變更紀錄
 
+## 2026-12-29
+
+### paper_rollout_overtake 新增逐條候選推演 rollout="per_candidate"（類別預設與 main 都是 "shared"，既有行為不變）
+
+- `PaperRolloutOvertakingConfig.rollout`：`"shared"` 沿上一步計畫推一次前車、所有候選共用；`"per_candidate"` 把上一步計畫與各候選的 1 s 軌跡一起批次推演（只用 GP 平均，須 `mean_only=True`），評分時每條候選換上自己的前車預測，選中者的那份成為本步預測與下一步參考。
+  - 可與分段避撞 `hard_horizon`、`soft_violation_weight` 同時使用。決策說明在啟用時為 `paper_gp mean per_candidate`。
+- `RelativeOvertakingStrategy` 抽出 `_candidate_keys()`（候選 (target_d, speed_limit) 清單）與 `_plan_candidate()`（橫移與自車軌跡），計算不變；paper 逐條推演沿用同一份候選與軌跡。
+- `PaperGpModel.predict_mean()`：只算平均，Pipeline 直接用 k(x, X_train)·α，不做 σ 的三角求解。
+- main.py ⑤-4 加入 `rollout="shared"` 與說明；載入 paper GP 時印出推演方式。
+- 核對：正式版與 12/08、12/09、12/28、12/29 實驗版（共用／逐條 × 全段硬剔除／分段），main 與 pv-000、pv-015 共 15 場閉迴路逐項相同（[official_check.json](reports/experiments/2026-12-29_per_candidate_staged/official_check.json)）。
+- 新增 1 項測試（`tests/test_paper_rollout_overtaking.py`），`tests/test_paper_gp.py` 補 predict_mean 一致性。全套 520 項，9 項失敗，與 12/28 的基線失敗相同。
+
 ## 2026-12-28
 
 ### 新增分段避撞 hard_horizon、soft_violation_weight（類別預設與 main 都關閉，既有行為不變）
