@@ -153,3 +153,7 @@ main 預設場景（單場）：共用 0.05 s 在 20.26 s 領先、車身接觸 
 - 並排獎勵只測 w=4、只在 0.05 s。
 - 每場耗時受並行程序數影響（本次最多約 34 個程序同時執行，12/08 約 18 個）。
 - 原始結果 `runs/`、`runs_main/` 與 `logs/` 只在本機；[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[per_candidate.png](per_candidate.png)、[closed_loop_check.json](closed_loop_check.json) 為彙整。
+
+## 後續
+
+- 12/29 與分段避撞結合（[逐條推演＋分段避撞](../2026-12-29_per_candidate_staged/README.md)）：分段避撞讓換邊從 285 降到 99～184 次，但仍多於共用推演＋分段避撞；剩下的多是原側帶軟懲罰仍可行的成本比較型換邊。

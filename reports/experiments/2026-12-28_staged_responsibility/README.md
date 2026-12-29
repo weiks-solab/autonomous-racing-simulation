@@ -151,3 +151,7 @@ python evaluate.py summarize                             # summary.json、per_ep
 
 - 進 Git：[evaluate.py](evaluate.py)、[README.md](README.md)、[calibration.json](calibration.json)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[staged_responsibility.png](staged_responsibility.png)、[official_check.json](official_check.json)。
 - 只在本機：`runs/`（39 MB）、`runs_main/`、`calibration/`（7 MB）、`calibration_main/`、`official/`、`logs/`；原版與定速的原始結果在 12/08 資料夾的 `runs/`、`runs_main/`。
+
+## 後續
+
+- 12/29 改用逐條候選推演、同 6 組設定與權重（[逐條推演＋分段避撞](../2026-12-29_per_candidate_staged/README.md)）：換邊 99～184 次，6 組合計都多於這裡的共用推演；首次領先更早（6.08～7.56 s）；車身接觸與成功率仍逐組不一致。

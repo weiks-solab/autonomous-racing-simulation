@@ -1,0 +1,32 @@
+{
+  "own_hard": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "settings": {
+      "hard_horizon": null,
+      "soft_violation_weight": 0.0,
+      "own": true,
+      "max_soft_mismatch": 0.0
+    },
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "decision_period": 0.05,
+    "wall_seconds": 164.9
+  },
+  "shared_staged": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "settings": {
+      "hard_horizon": 0.3,
+      "soft_violation_weight": 300.0,
+      "own": false,
+      "max_soft_mismatch": 0.0
+    },
+    "paper_model": "models/compact/paper_gp_v1.npz",
+    "decision_period": 0.05,
+    "wall_seconds": 173.2
+  }
+}
