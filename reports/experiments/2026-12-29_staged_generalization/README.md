@@ -246,6 +246,8 @@ python evaluate.py summarize             # summary.json、per_episode.csv、三�
 
 [逐條推演的權重重新校準](../2026-12-29_per_candidate_weight_calibration/README.md)（12/28 的影子評估，T_hard 0.3 s，12/02 的 20 組）：單次決策的臨界權重在兩種推演下沒有明顯的系統性偏移，但逐條推演可勝出的決策多 14～35%，同一權重下單步改變選擇的比例較高。依逐條自己的分佈，建議權重為 50／400／4000 m，尚未做閉迴路驗證。
 
+[no_feasible 與接觸的時間序列診斷](../2026-12-29_no_feasible_contact/README.md)（本實驗 900 場，601 場重跑補記）：逐條推演的側面接觸，71% 的場次在接觸前就出現過 no_feasible，但起點前 0.1 s 內只有 33%。首次 no_feasible 時兩車大多剛在避撞橢圓邊界外，最後 0.3 s 主要是前車向後車靠近；逐條推演在此之前更常於近距離換邊。
+
 ## 檔案
 
 - 進 Git：

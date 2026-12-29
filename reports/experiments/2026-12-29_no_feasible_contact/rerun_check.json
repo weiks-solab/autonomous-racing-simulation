@@ -1,0 +1,28 @@
+{
+  "relative_gv-000": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "body_steps_match": true,
+    "decision_count_match": true,
+    "steps": 1050,
+    "relative_gap_len": 1051,
+    "no_feasible_with_tcol": 6,
+    "no_feasible_decisions": 6,
+    "wall_seconds": 24.3
+  },
+  "own_h0.3_w300_gv-011": {
+    "relative_gap": true,
+    "collision_steps": true,
+    "body_contact_steps": true,
+    "decisions_identical": true,
+    "body_steps_match": true,
+    "decision_count_match": true,
+    "steps": 1050,
+    "relative_gap_len": 1051,
+    "no_feasible_with_tcol": 14,
+    "no_feasible_decisions": 14,
+    "wall_seconds": 96.4
+  }
+}
