@@ -1,0 +1,191 @@
+{
+  "t0.3_vs_v1": {
+    "compared": 21,
+    "identical": 21,
+    "episodes": {
+      "main": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-000": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-001": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-002": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-003": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-004": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-005": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-006": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-007": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-008": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-009": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-010": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-011": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-012": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-013": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-014": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-015": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-016": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-017": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-018": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      },
+      "pv-019": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true,
+        "branch_records": true
+      }
+    }
+  },
+  "same_t0.1_vs_original": {
+    "compared": 2,
+    "identical": 2,
+    "episodes": {
+      "pv-004": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-015": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      }
+    }
+  },
+  "same_t0.2_vs_original": {
+    "compared": 2,
+    "identical": 2,
+    "episodes": {
+      "pv-004": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-015": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      }
+    }
+  }
+}

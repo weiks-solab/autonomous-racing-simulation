@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "runs": {
+    "same_0.1_pv-004": {
+      "early_rejected": 196,
+      "branches": 2296,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 0,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 2296,
+      "hard_check_b_differs": 0,
+      "ego_same_speed_differs": 0,
+      "front_same_speed_max": 2.9061197892588098e-12,
+      "violation_time_differs": 0
+    },
+    "same_0.1_pv-016": {
+      "early_rejected": 188,
+      "branches": 2416,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 0,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 2416,
+      "hard_check_b_differs": 0,
+      "ego_same_speed_differs": 0,
+      "front_same_speed_max": 7.179146166436112e-12,
+      "violation_time_differs": 0
+    },
+    "same_0.2_pv-004": {
+      "early_rejected": 220,
+      "branches": 2272,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 0,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 2272,
+      "hard_check_b_differs": 0,
+      "ego_same_speed_differs": 0,
+      "front_same_speed_max": 3.247180302423658e-12,
+      "violation_time_differs": 0
+    },
+    "same_0.2_pv-016": {
+      "early_rejected": 270,
+      "branches": 2334,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 0,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 2334,
+      "hard_check_b_differs": 0,
+      "ego_same_speed_differs": 0,
+      "front_same_speed_max": 7.179146166436112e-12,
+      "violation_time_differs": 0
+    },
+    "decel_0.1_pv-004": {
+      "early_rejected": 196,
+      "branches": 1722,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 11,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 1722,
+      "hard_check_b_differs": 0
+    },
+    "decel_0.1_pv-016": {
+      "early_rejected": 0,
+      "branches": 1953,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 59,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 1953,
+      "hard_check_b_differs": 0
+    },
+    "decel_0.2_pv-004": {
+      "early_rejected": 220,
+      "branches": 1704,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 1,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 1704,
+      "hard_check_b_differs": 0
+    },
+    "decel_0.2_pv-016": {
+      "early_rejected": 92,
+      "branches": 1862,
+      "ego_shared_part_differs": 0,
+      "front_shared_part_max": 0.0,
+      "rescued": 10,
+      "wrong_choice": 0,
+      "hard_check_b_compared": 1862,
+      "hard_check_b_differs": 0
+    }
+  }
+}
