@@ -1,0 +1,111 @@
+{
+  "speed_levels": [
+    {
+      "limit": null,
+      "front_now": 4.0,
+      "front_split": 3.9,
+      "level": 0,
+      "got": [
+        3.9,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "limit": 4.0,
+      "front_now": 4.0,
+      "front_split": 3.9,
+      "level": 1,
+      "got": [
+        2.9,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "limit": 3.0,
+      "front_now": 4.0,
+      "front_split": 3.9,
+      "level": 2,
+      "got": [
+        0.0,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "limit": 0.0,
+      "front_now": 4.0,
+      "front_split": 3.9,
+      "level": 3,
+      "got": [
+        null,
+        null
+      ],
+      "ok": true
+    },
+    {
+      "limit": null,
+      "front_now": 4.6,
+      "front_split": 4.6,
+      "level": 0,
+      "got": [
+        3.5999999999999996,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "limit": 4.0,
+      "front_now": 4.0,
+      "front_split": 5.2,
+      "level": 1,
+      "got": [
+        1.2000000000000002,
+        3
+      ],
+      "ok": true
+    }
+  ],
+  "rollouts": {
+    "same_main": {
+      "rollouts": 3190,
+      "a_vs_official_max": 0.0,
+      "exits_differ": 0,
+      "branches": 2869,
+      "ego_first_part_differs": 0,
+      "front_first_part_max": 0.0,
+      "ego_same_speed_differs": 0,
+      "front_same_speed_max": 7.541522961673763e-12,
+      "cost_same_speed_max": 2.871374249480141e-10
+    },
+    "same_pv-004": {
+      "rollouts": 3074,
+      "a_vs_official_max": 0.0,
+      "exits_differ": 0,
+      "branches": 2540,
+      "ego_first_part_differs": 0,
+      "front_first_part_max": 0.0,
+      "ego_same_speed_differs": 0,
+      "front_same_speed_max": 2.871924920100355e-12,
+      "cost_same_speed_max": 1.1482903516935039e-10
+    },
+    "decel_main": {
+      "rollouts": 3190,
+      "a_vs_official_max": 0.0,
+      "exits_differ": 0,
+      "branches": 2080,
+      "ego_first_part_differs": 0,
+      "front_first_part_max": 0.0
+    },
+    "decel_pv-004": {
+      "rollouts": 3074,
+      "a_vs_official_max": 0.0,
+      "exits_differ": 0,
+      "branches": 1855,
+      "ego_first_part_differs": 0,
+      "front_first_part_max": 0.0
+    }
+  },
+  "ok": true
+}

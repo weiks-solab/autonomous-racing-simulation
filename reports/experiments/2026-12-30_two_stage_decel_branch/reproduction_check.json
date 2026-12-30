@@ -1,0 +1,158 @@
+{
+  "none": {
+    "compared": 21,
+    "identical": 21,
+    "episodes": {
+      "main": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-000": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-001": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-002": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-003": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-004": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-005": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-006": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-007": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-008": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-009": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-010": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-011": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-012": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-013": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-014": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-015": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-016": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-017": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-018": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-019": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      }
+    }
+  },
+  "same": {
+    "compared": 3,
+    "identical": 3,
+    "episodes": {
+      "main": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-000": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      },
+      "pv-015": {
+        "relative_gap": true,
+        "collision_steps": true,
+        "body_contact_steps": true,
+        "decisions_identical": true
+      }
+    }
+  }
+}

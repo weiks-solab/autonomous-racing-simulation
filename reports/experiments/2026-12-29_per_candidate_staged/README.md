@@ -146,6 +146,8 @@ python reports/experiments/2026-12-29_per_candidate_staged/evaluate.py official-
 
 [100 組獨立驗證](../2026-12-29_staged_generalization/README.md)（新 seed 20261229，同分布，9 種策略，設定固定）：逐條 0.3 w50／w3000 的零接觸成功為 67／65 對原版 73（p 0.43、0.27），本實驗 18／20 的結果沒有重現；逐條 0.3 w300 為 75。
 
+[兩階段推演 V1](../2026-12-30_two_stage_decel_branch/README.md)（逐條 0.3 w300 加上 0.3 s 後降一級速度的分支）：同一批 20 組沒有一致改善，零接觸成功同為 15／20。
+
 ## 檔案
 
 - 進 Git：[evaluate.py](evaluate.py)、[README.md](README.md)、[summary.json](summary.json)、[per_episode.csv](per_episode.csv)、[closed_loop_check.json](closed_loop_check.json)、[official_check.json](official_check.json)、[per_candidate_staged.png](per_candidate_staged.png)。
