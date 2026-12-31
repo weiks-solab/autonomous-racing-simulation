@@ -138,7 +138,7 @@ def generate_offset_track(
         base_length,
     )
 
-    distances = _sample_distances(config.path_length, config.sample_spacing)
+    distances = sample_distances(config.path_length, config.sample_spacing)
     fraction = ((progress + distances) / maneuver.transition_length).clip(0.0, 1.0)
     offsets = maneuver.start_d + (maneuver.target_d - maneuver.start_d) * (
         3.0 * fraction**2 - 2.0 * fraction**3
@@ -152,7 +152,7 @@ def generate_offset_track(
 
 
 @lru_cache(maxsize=32)
-def _sample_distances(path_length: float, sample_spacing: float) -> NDArray[np.float64]:
+def sample_distances(path_length: float, sample_spacing: float) -> NDArray[np.float64]:
     """臨時路徑各點距目前位置的縱向距離；同一設定每次都相同，只算一次（唯讀）。"""
     distances = np.arange(0.0, path_length, sample_spacing)
     distances = np.append(distances, path_length)

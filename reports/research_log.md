@@ -68,7 +68,8 @@
   - GP 剩餘接觸：放大後 17 次中 15 次已侵入橢圓，不再是車角缺口。攻方目標都是 +0.6 m，前車同時跟進，13 次 GP 對 0.5 s 後的前車橫移低估 0.28 m 以上；攻方都負責避撞，14 次守方依規則不負責，14 次最後一次決策已無可行候選。
   - 判斷：放大橢圓的好處取決於前車預測；以目前的 GP 不宜直接放大。w300 未重新校準，等於同時加重軟懲罰，兩者的影響尚未區分；Oracle 的 20／20 尚未用新場景驗證。main.py 與策略預設未改。（[紀錄](experiments/2026-12-31_ellipse_size/README.md)）
 - **已接入策略**：
-  - `PaperRolloutOvertakingConfig.opponent_model`（`"gp"`／`"oracle"`），main.py ⑤-4 以 `OPPONENT_MODEL` 切換，類別預設與 main 都是 `"gp"`；`"oracle"` 只支援共用推演。
+  - Oracle 逐條候選推演與批次計算（基於 `047ad16`，含未提交修改）：main.py ⑤-4 以 `OPPONENT_ROLLOUT`、`ORACLE_BATCH` 切換，預設為共用推演。40 個時刻、868 條推演與逐條計算完全相同，28 條候選每次決策 11.7 → 1.16 s；共用推演 21 場與原紀錄逐項相同。逐條推演的超車表現尚未量測。（[CHANGELOG](../CHANGELOG.md)）
+  - `PaperRolloutOvertakingConfig.opponent_model`（`"gp"`／`"oracle"`），main.py ⑤-4 以 `OPPONENT_MODEL` 切換，類別預設與 main 都是 `"gp"`。
   - `RelativeOvertakingConfig.hard_horizon`、`soft_violation_weight`，類別預設與 main 都關閉，main.py ⑤-4 可直接切換。正式版與實驗腳本在 3 種設定 × 3 場的閉迴路逐項相同。同時整理 ⑤-4：模型改用名稱切換，並明列 paper 的決策週期與分段避撞，行為不變。
   - `PaperRolloutOvertakingConfig.rollout`（`"shared"`／`"per_candidate"`），類別預設與 main 都是 `"shared"`。正式版在 2×2 共 5 種設定 × 3 場與四份實驗結果逐項相同。（[CHANGELOG](../CHANGELOG.md)）
 

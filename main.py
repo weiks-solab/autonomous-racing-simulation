@@ -268,8 +268,14 @@ ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
 # 只用平均時每次決策約 0.57 s：21 s 的場景在決策週期 0.05 s 約 3 分鐘、0.2 s 約 1.5 分鐘，建議用 --replay。
 #
 # 前車預測模型："gp"＝下方選用的 GP；"oracle"＝直接執行前車真正的防守策略與車輛模型，沒有預測模型誤差，
-# 只供研究規劃架構（實車無法取得）。候選、成本與避撞設定兩者相同；oracle 只支援 rollout="shared"，不載入 GP。
+# 只供研究規劃架構（實車無法取得）。候選、成本與避撞設定兩者相同；oracle 不載入 GP。
 OPPONENT_MODEL = "gp"
+# 前車推演方式（GP 與 Oracle 都適用）："shared"＝沿自車上一步計畫推一次，所有候選共用；
+# "per_candidate"＝每條候選用自己的軌跡各推一次前車（GP 須 mean_only=True）。
+OPPONENT_ROLLOUT = "shared"
+# Oracle 的批次計算：True＝所有候選同步推進、前車的自行車推演合併計算；False＝逐條計算（慢，核對用）。
+# 只影響計算時間，兩者結果相同。預測時域、MODEL_CONFIG.time_step 與攻守決策週期都直接讀取各自的設定，可任意修改。
+ORACLE_BATCH = True
 # GP 模型：只改 PAPER_GP_MODEL 的名稱即可切換。精簡檔已進 Git，版本見 models/registry.md。
 PAPER_GP_MODELS = {
     "rbf": "models/compact/paper_gp_v1.npz",               # 12/08 決策週期、12/28 分段避撞等實驗所用
@@ -290,10 +296,9 @@ PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
         hard_horizon=None,
         soft_violation_weight=300.0,  # m；只在 hard_horizon 不為 None 時使用；實驗測過 50、300、3000
     ),
-    # 前車推演："shared"＝沿上一步計畫推一次，所有候選共用；"per_candidate"＝每條候選用自己的軌跡各推一次（須 mean_only）。
-    # 20 組實驗：per_candidate 單用時換邊增加、成功率略降（2026-12-09）；搭配分段避撞時首次領先最早，
+    # 20 組 GP 實驗：per_candidate 單用時換邊增加、成功率略降（2026-12-09）；搭配分段避撞時首次領先最早，
     # 接觸與成功率依設定起伏、沒有一致差異（2026-12-29）。兩者執行時間相近。
-    rollout="shared",
+    rollout=OPPONENT_ROLLOUT,
     mean_only=True,      # True：只用 GP 平均推一條前車軌跡（不抽樣，約快 4 倍）；此時 samples、seed 不使用，ellipse_sigma 須為 0
     samples=25,          # Q：mean_only=False 時每次決策的前車樣本數（論文 25）
     ellipse_sigma=0.0,   # k：避撞橢圓沿賽道、橫向各放大 k·σ；mean_only=True 時須為 0，尚未調參
@@ -511,7 +516,7 @@ def _create_oracle(
         return None
     print("Opponent model: oracle (the front vehicle's real strategy and motion model; no GP)")
     _print_paper_settings()
-    return OracleOpponentSource(prediction_configs)
+    return OracleOpponentSource(prediction_configs, ORACLE_BATCH)
 
 
 def _print_paper_settings() -> None:

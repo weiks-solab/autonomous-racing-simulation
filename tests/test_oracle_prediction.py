@@ -20,11 +20,12 @@ from sim.simulated_vehicle import SimulatedVehicle
 from strategy.assignment import StrategyAssignment, StrategyManager
 from strategy.base import StrategyDecision
 from strategy.bicycle_prediction import (
-    BicyclePredictionConfig, constant_offset_maneuver, predict_bicycle_trajectory,
+    BicyclePredictionConfig, constant_offset_maneuver, predict_bicycle_batch, predict_bicycle_trajectory, rollout_times,
 )
 from strategy.defending import DefenseConfig
 from strategy.observations import create_vehicle_observation
 from strategy.offset_path import OffsetPathConfig, generate_offset_track, start_or_continue_maneuver
+from strategy import oracle_prediction
 from strategy.oracle_prediction import OracleOpponentModel, OracleOpponentSource, capture_opponent
 from strategy.overtaking import OvertakingConfig
 from strategy.paper_rollout_overtaking import PaperRollout, PaperRolloutOvertakingConfig, PaperRolloutOvertakingStrategy
@@ -59,8 +60,10 @@ class CommittedRear:
 class Scene:
     """小型模擬：每步的順序同 main.run_simulation（觀測 → 全部決策 → 臨時路徑 → 各車前進）。"""
 
-    def __init__(self, specs, front_assignment=StrategyAssignment("defend", target_vehicle_id="rear")):
-        model = VehicleModelConfig(0.33, DT, math.radians(50.0), 0.0, 30.0)
+    def __init__(self, specs, front_assignment=StrategyAssignment("defend", target_vehicle_id="rear"),
+                 dt=DT, defense=DEFENSE):
+        self.dt = dt
+        model = VehicleModelConfig(0.33, dt, math.radians(50.0), 0.0, 30.0)
         self.path = OffsetPathConfig(0.2, 4.0)
         self.vehicles = []
         for vehicle_id, s, d, speed, target_speed in specs:
@@ -75,14 +78,14 @@ class Scene:
         self.rear = CommittedRear()
         self.manager = StrategyManager(
             [v.vehicle_id for v in self.vehicles],
-            {"rear": StrategyAssignment("committed"), "front": front_assignment}, OvertakingConfig(), DEFENSE,
+            {"rear": StrategyAssignment("committed"), "front": front_assignment}, OvertakingConfig(), defense,
             strategy_factories={"committed": lambda vehicle_id: self.rear}, prediction_configs=self.configs)
         self.step_index, self.maneuvers = 0, {}
         self.front_modes, self.front_targets = [], []
 
     @property
     def now(self):
-        return self.step_index * DT
+        return self.step_index * self.dt
 
     def observations(self):
         return {v.vehicle_id: create_vehicle_observation(v.vehicle_id, v.state, v.geometry, TRACK,
@@ -105,14 +108,14 @@ class Scene:
     def capture(self):
         return capture_opponent(self.manager.strategies["front"], self.observations()["front"], self.now)
 
-    def plan(self, target_d, speed_limit=None):
+    def plan(self, target_d, speed_limit=None, horizon=1.0):
         rear = self.observations()["rear"]
         maneuver = start_or_continue_maneuver(None, rear.track_position, target_d, TRANSITION, TRACK)
-        return predict_bicycle_trajectory(rear, TRACK, maneuver, self.configs["rear"], 1.0, speed_limit=speed_limit)
+        return predict_bicycle_trajectory(rear, TRACK, maneuver, self.configs["rear"], horizon, speed_limit=speed_limit)
 
-    def oracle(self, plans, snapshot=None, others=()):
-        return OracleOpponentModel(self.configs).rollouts(
-            self.capture() if snapshot is None else snapshot, self.observations()["rear"], plans, TRACK, others=others)
+    def oracle(self, plans, snapshot=None, others=(), horizon=1.0, batch=True):
+        return OracleOpponentModel(self.configs, batch).rollouts(
+            self.capture() if snapshot is None else snapshot, self.observations()["rear"], plans, TRACK, horizon, others)
 
     def states(self, vehicle_id):
         return next(v for v in self.vehicles if v.vehicle_id == vehicle_id).trajectory
@@ -127,12 +130,13 @@ def table(states):
 
 
 class OracleOpponentModelTests(unittest.TestCase):
-    def assert_matches_simulation(self, scene, target_d, speed_limit=None, others=()):
-        plan = scene.plan(target_d, speed_limit)
-        rollout, = scene.oracle([(plan, 0.0)], others=others)
+    def assert_matches_simulation(self, scene, target_d, speed_limit=None, others=(), horizon=1.0):
+        plan = scene.plan(target_d, speed_limit, horizon)
+        rollout, = scene.oracle([(plan, 0.0)], others=others, horizon=horizon)
+        self.assertEqual(rollout.prediction.times, plan.times)   # 時間格點與候選相同，規劃器不需內插
         start = scene.step_index
         scene.rear.plan = (target_d, speed_limit)
-        scene.advance(STEPS)
+        scene.advance(round(horizon / scene.dt))
         # 先確認後車真的走在候選上，再比較前車。
         np.testing.assert_allclose(table(scene.states("rear")[start:]), table(plan.states), rtol=0.0, atol=1e-9)
         np.testing.assert_allclose(table(scene.states("front")[start:]), table(rollout.prediction.states),
@@ -296,13 +300,91 @@ class OracleOpponentModelTests(unittest.TestCase):
                     own = planner._candidate_rollouts[decision.target_d, chosen.speed_limit][0]
                     self.assertIs(prediction, own)
 
-    def test_rejects_unsupported_strategies_and_partial_steps(self):
+    def test_matches_the_simulation_with_other_time_settings(self):
+        # 時間步、前車決策週期、前車自身的評估時域與推演時域都不寫死。
+        for dt, period, own_horizon, horizon in (
+                (0.01, 0.05, 1.0, 0.6), (0.04, 0.05, 1.0, 1.0), (0.02, 0.2, 0.7, 1.5), (0.03, 0.1, 1.0, 0.9),
+                (0.05, 0.05, 1.3, 0.5)):
+            with self.subTest(dt=dt, period=period, own_horizon=own_horizon, horizon=horizon):
+                defense = replace(DEFENSE, decision_period=period, prediction_horizon=own_horizon)
+                scene = two_cars(dt=dt, defense=defense)
+                scene.advance(3)
+                self.assert_matches_simulation(scene, 0.6, horizon=horizon)
+
+    def test_horizon_that_is_not_a_whole_number_of_steps_ends_exactly_at_the_horizon(self):
+        scene = two_cars()
+        scene.advance(6)
+        plan = scene.plan(0.6, horizon=0.55)
+        for batch in (True, False):
+            rollout, = scene.oracle([(plan, 0.0)], horizon=0.55, batch=batch)
+            self.assertEqual(rollout.prediction.times, plan.times)
+            self.assertEqual((len(rollout.prediction.times), rollout.prediction.times[-1]), (29, 0.55))
+            # 完整的 27 步與整數步的推演相同，最後一步只走 0.01 s。
+            whole, = scene.oracle([(plan, 0.0)], horizon=0.54, batch=batch)
+            self.assertEqual(rollout.prediction.states[:28], whole.prediction.states)
+            travelled = rollout.prediction.progress[-1] - rollout.prediction.progress[-2]
+            self.assertAlmostEqual(travelled, 0.01 * rollout.prediction.states[-2].velocity, delta=0.005)
+
+    def test_batch_gives_the_same_rollouts_as_single_evaluation(self):
+        others = DEFENSE, replace(DEFENSE, responsibility=None, collision_check_enabled=True, collision_horizon=1.4)
+        for start, dt, defense in ((6, 0.02, others[0]), (7, 0.02, others[1]), (4, 0.03, others[0]),
+                                   (8, 0.02, replace(DEFENSE, decision_period=0.12, prediction_horizon=0.55))):
+            with self.subTest(start=start, dt=dt, defense=defense):
+                scene = two_cars(front_s=1.0, dt=dt, defense=defense)
+                scene.advance(start)
+                plans = [(scene.plan(d, speed), 0.0) for d in (-0.6, 0.0, 0.6) for speed in (None, 3.0)]
+                single = scene.oracle(plans, batch=False)
+                # 批次模式不應再有單條推演：planned_rollouts 列出的正是決策器會用到的。
+                with patch.object(oracle_prediction, "predict_bicycle_trajectory",
+                                  side_effect=AssertionError("rollout missing from the batch")):
+                    batch = scene.oracle(plans, batch=True)
+                self.assertEqual(single, batch)
+                self.assertGreater(len({item.prediction.states for item in batch}), 1)
+
+    def test_batch_bicycle_prediction_matches_the_single_version(self):
+        rng = np.random.default_rng(0)
+        for name, horizon, dt in (("rounded_rectangle", 1.0, 0.02), ("oval", 0.55, 0.02), ("kmdkl", 1.2, 0.05),
+                                  ("coverage", 0.9, 0.03)):
+            with self.subTest(track=name, horizon=horizon, dt=dt), \
+                    patch.multiple(main, TRACK_NAME=name, MODEL_CONFIG=replace(main.MODEL_CONFIG, time_step=dt)):
+                track = main.create_demo_track()
+                config = BicyclePredictionConfig(main.MODEL_CONFIG, PurePursuitConfig(1.0, 4.5, 1.5, 5.0, 0.8, 5.0),
+                                                 main.OFFSET_PATH_CONFIG)
+                length = track.segments.total_length
+                vehicles, maneuvers = [], []
+                for s in (*rng.uniform(0.0, length, 30), 0.0, length - 1e-3, length - 0.5):   # 含跨越起終點
+                    d, speed = rng.uniform(-0.6, 0.6), rng.uniform(0.0, 8.0)
+                    x, y = track_to_world(s, d, track)
+                    state = VehicleState(float(x), float(y), track_tangent_angle(s, track) + rng.uniform(-0.3, 0.3), speed)
+                    vehicles.append(create_vehicle_observation("a", state, main.VEHICLE_GEOMETRY, track))
+                    position = vehicles[-1].track_position
+                    # 一部分已走過一段，推演中會完成橫移。
+                    maneuvers.append(start_or_continue_maneuver(None, position, rng.uniform(-0.6, 0.6), 2.0, track))
+                    maneuvers[-1] = replace(maneuvers[-1], start_s=(position.s - rng.uniform(0.0, 2.5)) % length)
+                batch = predict_bicycle_batch(vehicles, track, maneuvers, config, horizon)
+                for vehicle, maneuver, found in zip(vehicles, maneuvers, batch):
+                    single = predict_bicycle_trajectory(vehicle, track, maneuver, config, horizon)
+                    self.assertEqual(found.times, single.times)
+                    for a, b in ((table(found.states)[:, [0, 1, 3]], table(single.states)[:, [0, 1, 3]]),
+                                 (np.exp(1j * table(found.states)[:, 2]), np.exp(1j * table(single.states)[:, 2])),
+                                 (found.progress, single.progress), (found.offsets, single.offsets)):
+                        np.testing.assert_allclose(a, b, rtol=0.0, atol=1e-9)
+
+    def test_rollout_times_do_not_add_a_zero_length_step(self):
+        self.assertEqual(len(rollout_times(1.0, 0.02)), 51)
+        self.assertEqual(len(rollout_times(0.9, 0.03)), 31)   # 0.9/0.03 = 30.000000000000004
+        self.assertEqual(rollout_times(0.05, 0.02), (0.0, 0.02, 0.04, 0.05))
+        self.assertEqual(rollout_times(0.01, 0.02), (0.0, 0.01))
+        for horizon in (0.0, -1.0, math.inf):
+            with self.assertRaises(ValueError):
+                rollout_times(horizon, 0.02)
+
+    def test_rejects_unsupported_strategies(self):
         scene = two_cars()
         with self.assertRaises(TypeError):
             capture_opponent(CommittedRear(), scene.observations()["front"], 0.0)
         with self.assertRaises(ValueError):
-            OracleOpponentModel(scene.configs).rollouts(
-                scene.capture(), scene.observations()["rear"], [(scene.plan(0.0), 0.0)], TRACK, horizon=0.05)
+            OracleOpponentModel(scene.configs, batch="yes")
 
 
 RELATIVE = RelativeOvertakingConfig(
@@ -314,13 +396,14 @@ ORACLE = PaperRolloutOvertakingConfig(RELATIVE, mean_only=True, ellipse_sigma=0.
 class OracleScene(Scene):
     """後車改用 opponent_model="oracle" 的 paper_rollout_overtake；order 決定策略更新的先後。"""
 
-    def __init__(self, order=("rear", "front"), specs=(("rear", 0.0, 0.1, 4.6, 5.0), ("front", 1.6, 0.0, 4.0, 4.0))):
-        super().__init__(specs)
-        self.source = OracleOpponentSource(self.configs)
-        self.planner = PaperRolloutOvertakingStrategy(ORACLE, self.configs["rear"], self.configs, oracle=self.source)
+    def __init__(self, order=("rear", "front"), specs=(("rear", 0.0, 0.1, 4.6, 5.0), ("front", 1.6, 0.0, 4.0, 4.0)),
+                 config=ORACLE, batch=True, **kwargs):
+        super().__init__(specs, **kwargs)
+        self.source = OracleOpponentSource(self.configs, batch)
+        self.planner = PaperRolloutOvertakingStrategy(config, self.configs["rear"], self.configs, oracle=self.source)
         self.manager = StrategyManager(
             order, {"rear": StrategyAssignment("planner"), "front": StrategyAssignment("defend", "rear")},
-            OvertakingConfig(), DEFENSE, strategy_factories={"planner": lambda vehicle_id: self.planner},
+            OvertakingConfig(), kwargs.get("defense", DEFENSE), strategy_factories={"planner": lambda vehicle_id: self.planner},
             prediction_configs=self.configs, oracle=self.source)
 
 
@@ -379,12 +462,62 @@ class OraclePlannerTests(unittest.TestCase):
         self.assertEqual(observed.vehicle_id, "third")
         self.assertEqual({state.velocity for state in path.states}, {observed.state.velocity})
 
+    def test_per_candidate_scores_each_candidate_with_its_own_opponent(self):
+        config = replace(ORACLE, rollout="per_candidate")
+        scene = OracleScene(config=config)
+        scene.advance(1)
+        # 逐條推演不需要上一步計畫，第一次決策就使用 Oracle。
+        self.assertIsNotNone(scene.planner.last_rollout)
+        scene.advance(5)
+        seen, snapshot = scene.observations(), scene.capture()
+        scored = {}
+        real = PaperRolloutOvertakingStrategy._responsibility_result
+
+        def spy(planner, vehicle, prediction, others, track):
+            scored[prediction.states] = planner.last_other_predictions["front"]
+            return real(planner, vehicle, prediction, others, track)
+
+        with patch.object(PaperRolloutOvertakingStrategy, "_responsibility_result", spy):
+            scene.advance(1)
+        planner = scene.planner
+        self.assertAlmostEqual(planner.last_evaluation_time, scene.now - DT)
+        self.assertGreater(len(planner.last_candidates), 1)
+        expected = OracleOpponentModel(scene.configs, batch=False).rollouts(
+            snapshot, seen["rear"], [(c.prediction, 0.0) for c in planner.last_candidates], TRACK)
+        for candidate, own in zip(planner.last_candidates, expected):
+            self.assertEqual(scored[candidate.prediction.states], own.prediction)
+        self.assertGreater(len({own.prediction.states for own in expected}), 1)
+        # 決策後保留的是選中候選的那份，畫面與紀錄也使用它。
+        chosen = next(i for i, c in enumerate(planner.decision.candidate_snapshot.candidates) if c.selected)
+        self.assertEqual(planner.last_target_prediction, expected[chosen].prediction)
+        gp = planner.decision.candidate_snapshot.gp_predictions[-1]
+        self.assertEqual((gp.source, gp.states), ("Oracle", expected[chosen].prediction.states))
+        self.assertTrue(any(text.startswith("oracle per_candidate +1s") for text in planner.decision.details))
+
+    def test_batch_switch_does_not_change_the_closed_loop(self):
+        # 攻守雙方的時域、週期與模擬步長都換掉時，兩種計算方式仍走出相同的結果。
+        changed = dict(dt=0.03, defense=replace(DEFENSE, decision_period=0.1, prediction_horizon=0.8))
+        relative = replace(RELATIVE, prediction_horizon=0.7, decision_period=0.1)
+        for rollout, base, kwargs, steps in (("shared", RELATIVE, {}, 10), ("per_candidate", RELATIVE, {}, 10),
+                                             ("per_candidate", relative, changed, 9)):
+            with self.subTest(rollout=rollout, kwargs=kwargs):
+                scenes = [OracleScene(config=replace(ORACLE, relative=base, rollout=rollout), batch=batch, **kwargs)
+                          for batch in (True, False)]
+                for scene in scenes:
+                    scene.advance(steps)
+                    self.assertEqual(scene.planner.last_target_prediction.times[-1], base.prediction_horizon)
+                for vehicle_id in ("rear", "front"):
+                    self.assertEqual(scenes[0].states(vehicle_id), scenes[1].states(vehicle_id))
+                self.assertEqual([c.total_cost if c.feasible else c.collision for c in scenes[0].planner.last_candidates],
+                                 [c.total_cost if c.feasible else c.collision for c in scenes[1].planner.last_candidates])
+
     def test_configuration_errors_are_reported(self):
         scene = two_cars()
         build = lambda config, **kw: PaperRolloutOvertakingStrategy(  # noqa: E731
             config, scene.configs["rear"], scene.configs, **kw)
         source = OracleOpponentSource(scene.configs)
-        for changes in ({"rollout": "per_candidate"}, {"opponent_model": "unknown"}):
+        for changes in ({"rollout": "unknown"}, {"opponent_model": "unknown"},
+                        {"opponent_model": "gp", "rollout": "per_candidate", "mean_only": False}):
             with self.subTest(changes), self.assertRaises(ValueError):
                 replace(ORACLE, **changes)
         with self.assertRaises(ValueError):
@@ -402,14 +535,15 @@ class OraclePlannerTests(unittest.TestCase):
             source.predict("front", rear, plan, 0.0, TRACK, DT, 1.0)
 
     def test_main_switches_to_the_oracle_without_loading_the_gp(self):
-        config = replace(main.PAPER_ROLLOUT_OVERTAKING_CONFIG, opponent_model="oracle", rollout="shared")
         assignments = {"vehicle-1": StrategyAssignment("paper_rollout_overtake"),
                        "vehicle-2": StrategyAssignment("defend", target_vehicle_id="vehicle-1")}
-        for defense in (True, False):
-            with self.subTest(defense=defense), \
+        for defense, rollout, batch in ((True, "shared", True), (False, "shared", True), (True, "per_candidate", True),
+                                        (True, "shared", False)):
+            config = replace(main.PAPER_ROLLOUT_OVERTAKING_CONFIG, opponent_model="oracle", rollout=rollout)
+            with self.subTest(defense=defense, rollout=rollout, batch=batch), \
                     patch.multiple(main, PAPER_ROLLOUT_OVERTAKING_CONFIG=config, STRATEGY_ASSIGNMENTS=assignments,
                                    VEHICLE_SPECS=main.VEHICLE_SPECS[:2], SIMULATION_SECONDS=0.2,
-                                   TRACK_NAME="rounded_rectangle"), \
+                                   TRACK_NAME="rounded_rectangle", ORACLE_BATCH=batch), \
                     patch("main.PaperGpModel.load", side_effect=AssertionError("GP must not be loaded")), \
                     patch("main.SimulationVisualizer") as visualizer, redirect_stdout(io.StringIO()) as output:
                 main.run_simulation(defense_enabled=defense)

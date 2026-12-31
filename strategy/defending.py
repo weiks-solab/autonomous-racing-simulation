@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from enum import Enum
 import math
-from typing import Sequence
+from typing import Callable, Sequence
 
 import numpy as np
 
@@ -11,7 +11,9 @@ from core.track import Track
 from core.track_geometry import signed_longitudinal_gap, track_length
 from core.validation import require_finite_values, require_nonnegative, require_positive
 from core.vehicle_state import VehicleState
-from strategy.bicycle_prediction import BicyclePredictionConfig, predict_bicycle_trajectory
+from strategy.bicycle_prediction import (
+    BicyclePrediction, BicyclePredictionConfig, predict_bicycle_trajectory,
+)
 from strategy.collision_check import PredictedCollision, states_at_times
 from strategy.common import (
     check_other_ids, check_target_count, check_track_and_time, decision_due, lateral_targets,
@@ -131,6 +133,8 @@ class CostBasedDefenseStrategy:
         self.ego_id = ego_id
         # 有設定時，自車候選改用 Pure Pursuit＋自行車模型 rollout；否則沿用幾何預測。
         self.prediction_config = prediction_config
+        # 自車候選的推演函式，介面同 predict_bicycle_trajectory；None 為直接推演。Oracle 用它換成批次算好的結果。
+        self.bicycle_rollout: Callable[..., BicyclePrediction] | None = None
         self.decision = DefenseDecision(
             DefenseMode.CRUISE, 0.0, None, None, "following centerline"
         )
@@ -191,13 +195,9 @@ class CostBasedDefenseStrategy:
 
         # 可關閉的碰撞條件先篩選，通過後才參與成本比較。
         # 中心線固定列入候選；不加入對方位置或臨時目標。
-        targets = lateral_targets(
-            self.config.candidate_offsets, track, defender.geometry, self.config.safety_margin,
-            self.config.lateral_target_count,
-        )
         self.last_candidates = tuple(
             self._evaluate_candidate(defender, track, target, ego_d)
-            for target in targets
+            for target in self._targets(defender, track)
         )
         feasible = [candidate for candidate in self.last_candidates if candidate.feasible]
         if not feasible:
@@ -231,6 +231,37 @@ class CostBasedDefenseStrategy:
         self.last_evaluation_time = time_seconds
         return self.decision
 
+    def _targets(self, defender: VehicleObservation, track: Track) -> tuple[float, ...]:
+        return tuple(lateral_targets(
+            self.config.candidate_offsets, track, defender.geometry, self.config.safety_margin,
+            self.config.lateral_target_count,
+        ))
+
+    def _maneuver(self, defender: VehicleObservation, track: Track, target_d: float) -> LateralManeuver:
+        # 保留未完成動作的起點，避免每次更新都重新開始過渡；
+        # 完成橫移後改為等偏移線，同一目標保持超過一圈時才不會重播過渡。
+        return start_or_continue_maneuver(
+            self.decision.maneuver, defender.track_position, target_d,
+            self.config.transition_length, track,
+        )
+
+    def _rollout_horizon(self, check_end: float | None) -> float:
+        """自車推演時長；碰撞條件的時長可能較長，需同時涵蓋兩者。"""
+        horizon = self.config.prediction_horizon
+        return horizon if check_end is None else max(horizon, check_end)
+
+    def planned_rollouts(
+        self, defender: VehicleObservation, others: Sequence[VehicleObservation], track: Track, time_seconds: float,
+    ) -> tuple[tuple[LateralManeuver, ...], float]:
+        """以同樣輸入呼叫 update() 時會做的自行車推演：各候選的橫移與時長；這一步不決策時為空。只讀取狀態。"""
+        if self.prediction_config is None or not decision_due(
+                time_seconds, self.last_evaluation_time, self.config.decision_period):
+            return (), 0.0
+        checks = bool(others) if self.config.responsibility is not None else (
+            self.config.collision_check_enabled and any(other.vehicle_id == self.ego_id for other in others))
+        horizon = self._rollout_horizon(self.config.collision_horizon if checks else None)
+        return tuple(self._maneuver(defender, track, target) for target in self._targets(defender, track)), horizon
+
     def _evaluate_candidate(
         self,
         defender: VehicleObservation,
@@ -238,12 +269,7 @@ class CostBasedDefenseStrategy:
         target_d: float,
         ego_d: float | None,
     ) -> DefenseCandidate:
-        # 保留未完成動作的起點，避免每次更新都重新開始過渡；
-        # 完成橫移後改為等偏移線，同一目標保持超過一圈時才不會重播過渡。
-        maneuver = start_or_continue_maneuver(
-            self.decision.maneuver, defender.track_position, target_d,
-            self.config.transition_length, track,
-        )
+        maneuver = self._maneuver(defender, track, target_d)
         step_count = math.ceil(self.config.prediction_horizon / self.config.prediction_step)
         cost_times = np.linspace(0.0, self.config.prediction_horizon, step_count + 1)
         rear = self.last_rear_prediction
@@ -351,13 +377,9 @@ class CostBasedDefenseStrategy:
         """以防守車自己的 Pure Pursuit 與自行車模型 rollout，再插值到成本與碰撞時間點。"""
         if self.prediction_config is None:
             raise ValueError("bicycle prediction requires prediction_config")
-        horizon = self.config.prediction_horizon
-        if check_times is not None:
-            # 碰撞條件的時長可能較長，rollout 需同時涵蓋兩者。
-            horizon = max(horizon, check_times[-1])
-        prediction = predict_bicycle_trajectory(
-            defender, track, maneuver, self.prediction_config, horizon,
-        )
+        horizon = self._rollout_horizon(None if check_times is None else check_times[-1])
+        rollout = self.bicycle_rollout or predict_bicycle_trajectory
+        prediction = rollout(defender, track, maneuver, self.prediction_config, horizon)
         times = np.asarray(prediction.times)
         offsets = np.interp(cost_times, times, prediction.offsets)
         # 防守車依巡航速度加減速，進度取成本時域終點的 s_end - s_start。

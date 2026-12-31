@@ -2,6 +2,20 @@
 
 ## 2026-12-31
 
+### Oracle 支援逐條候選推演，並以批次計算加速（預設仍為共用推演，推演結果不變）
+
+- main.py ⑤-4 新增 `OPPONENT_ROLLOUT`（`"shared"`／`"per_candidate"`，GP 與 Oracle 共用）與 `ORACLE_BATCH`（預設 True）。
+- 逐條推演時，每條候選以自己的軌跡推演前車並用自己那份評分，選中候選的那份成為本步預測；不需要上一步計畫。
+- `OracleOpponentModel`／`OracleOpponentSource` 新增 `batch`：所有候選同步推進，前車每次決策要做的自行車推演去掉重複後，由 `predict_bicycle_batch()` 一次算完。`batch=False` 走同一份流程，但逐條計算。
+- 時域、時間步、決策週期與候選數都讀取設定。Oracle 的時域可以不是時間步的整數倍（原本會報錯）；步數與時間格點統一由 `rollout_times()` 決定，步長 0.03 s 配 0.9 s 時不再多出長度近 0 的一步。
+- `CostBasedDefenseStrategy` 新增 `planned_rollouts()` 與可替換的 `bicycle_rollout`，防守決策不變。
+- 核對（獨立副本，防守設定同 `047ad16`）：
+  - 12/31 `oracle_shared` 的 21 場重跑，兩車狀態、接觸與每次決策逐項相同；每場中位數 201 → 75 s（兩次的平行程序數不同）。
+  - 1000 個起點與真實模擬比較，誤差仍為 0。
+  - 40 個時刻、868 條逐條推演，批次與逐條計算完全相同；28 條候選每次決策中位數 11.7 → 1.16 s。
+  - 逐條推演閉迴路 3 場各前 2.4 s，兩種計算方式逐步相同；完整 21 s 的 3 場各需 187～232 s。逐條推演的超車表現尚未量測。
+- `tests/test_oracle_prediction.py` 新增 7 項並更新 2 項。全套 543 項，9 項失敗，與基線相同。
+
 ### paper_rollout_overtake 可切換 GP／Oracle 前車模型（預設仍為 GP，既有行為不變）
 
 - main.py ⑤-4 新增 `OPPONENT_MODEL`（`"gp"`／`"oracle"`），對應 `PaperRolloutOvertakingConfig.opponent_model`。選 `"oracle"` 時不載入 GP。

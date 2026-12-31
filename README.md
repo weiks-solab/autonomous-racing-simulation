@@ -276,7 +276,8 @@ GP_MODEL_PATHS = {
 它預設使用論文格式一步 GP，設定在 `main.py` ⑤-4：
 - 前車模型：`OPPONENT_MODEL` 選 `"gp"`（預設）或 `"oracle"`（見下方[理想的前車預測](#理想的前車預測oracle)）。
 - GP 模型：`PAPER_GP_MODEL` 填 `PAPER_GP_MODELS` 的名稱（`"rbf"`、`"matern"`、`"coverage"`），精簡檔已進 Git。
-- `PAPER_ROLLOUT_OVERTAKING_CONFIG`：候選、成本與避撞責任沿用 ④ 的 `RELATIVE_OVERTAKING_CONFIG`，常調的項目（決策週期、分段避撞）在 `relative=replace(...)` 中列出，其餘改 ④；前車推演方式改 `rollout`。
+- `PAPER_ROLLOUT_OVERTAKING_CONFIG`：候選、成本與避撞責任沿用 ④ 的 `RELATIVE_OVERTAKING_CONFIG`，常調的項目（決策週期、分段避撞）在 `relative=replace(...)` 中列出，其餘改 ④。
+- 前車推演方式：`OPPONENT_ROLLOUT` 選 `"shared"`（預設）或 `"per_candidate"`，GP 與 Oracle 都適用。
 做法參照 Lee et al.（RA-L 2024），規劃器沿用候選＋Pure Pursuit，不是論文的 MPCC。
 
 1. 取上一次決策選中候選的預測軌跡，對齊到現在（同 rollout_overtake）。
@@ -292,9 +293,9 @@ GP_MODEL_PATHS = {
    - 後段超出範圍的樣本改為等速等 d 前進。
 6. main 用 `mean_only=True`：只用 GP 平均推一條軌跡、不抽樣，推演約快 4 倍，但沒有 σ，不能開橢圓（`ellipse_sigma` 須為 0）。
    - 每次決策約 0.57 s；21 s 的場景在決策週期 0.05 s 約 3 分鐘、0.2 s 約 1.5 分鐘，建議用 `--replay`。
-7. 前車推演 `rollout`（⑤-4）：
+7. 前車推演 `OPPONENT_ROLLOUT`（⑤-4）：
    - `"shared"`（預設）：沿上一步計畫推一次，所有候選共用（上面 1～3 的作法）。
-   - `"per_candidate"`：每條候選以自己的 1 s 軌跡當自車未來，一起批次推演前車，評分時用自己那份；選中候選的那份成為本步的前車預測與畫面顯示。須 `mean_only=True`。
+   - `"per_candidate"`：每條候選以自己的 1 s 軌跡當自車未來，一起批次推演前車，評分時用自己那份；選中候選的那份成為本步的前車預測與畫面顯示。GP 須 `mean_only=True`。
    - 可與分段避撞同時開啟。20 組比較見[逐條候選推演](reports/experiments/2026-12-09_per_candidate_rollout/README.md)與[逐條×分段](reports/experiments/2026-12-29_per_candidate_staged/README.md)。
 
 模型載入在 `strategy/paper_gp.py`，策略在 `strategy/paper_rollout_overtaking.py`。
@@ -305,9 +306,17 @@ GP_MODEL_PATHS = {
 `strategy/oracle_prediction.py` 直接執行前車真正的防守策略、Pure Pursuit 與自行車模型，用來排除 GP 誤差、單獨研究規劃架構。
 把 `main.py` ⑤-4 的 `OPPONENT_MODEL` 改為 `"oracle"`，`paper_rollout_overtake` 就改用 Oracle，候選、成本與避撞設定不變，也不載入 GP。
 
-- 每一步在所有車更新決策前複製前車狀態，沿自車上一步計畫推演 1 s，所有候選共用。第一次決策沒有上一步計畫，退回定速。
-- 只支援 `rollout="shared"` 與 `ellipse_sigma=0`，其他組合會報錯。
-- 每次決策約 0.7 s，建議用 `--replay`。
+每一步在所有車更新決策前複製前車狀態，再推演前車的反應。`main.py` ⑤-4 的三個開關：
+
+| 開關 | 選項 |
+|---|---|
+| `OPPONENT_MODEL` | `"oracle"` 使用 Oracle；`"gp"` 使用 GP |
+| `OPPONENT_ROLLOUT` | `"shared"`：沿自車上一步計畫推一次，所有候選共用，第一次決策退回定速。`"per_candidate"`：每條候選用自己的軌跡各推一次，第一次決策就能使用 |
+| `ORACLE_BATCH` | `True`（預設）：所有候選同步推進，前車的自行車推演合併計算。`False`：逐條計算，只供核對。兩者結果相同 |
+
+- 28 條候選逐條推演，每次決策約 1.2 s（`ORACLE_BATCH=False` 約 12 s）；21 s 的場景約 3～4 分鐘，共用推演約 1～1.5 分鐘。建議用 `--replay`。
+- 預測時域（攻方與守方的 `prediction_horizon`）、`MODEL_CONFIG.time_step`、攻守雙方的 `decision_period` 與候選數都直接讀取設定，修改後不必改 Oracle。時域不是時間步的整數倍時，最後一步較短，與候選軌跡的時間格點一致。時間步越小或決策越密，計算時間越長。
+- 沒有 σ，`ellipse_sigma` 須為 0。
 - 與 GP、定速的比較見 [Oracle 共用推演](reports/experiments/2026-12-31_oracle_shared/README.md)。
 
 也可以直接呼叫模型：
@@ -318,9 +327,10 @@ rollouts = OracleOpponentModel(prediction_configs).rollouts(snapshot, rear_obser
 ```
 
 - `plans` 為 `[(後車預測軌跡, 該軌跡上對應現在的時間), ...]`：共用推演給一條上一步計畫，逐條推演給各候選與 `0.0`。
-- 每條各自推演 1 s，不影響真實模擬；前車每步只看得到後車當下的狀態。
+- 每條各自推演 `horizon` 秒（預設 1 s），不影響真實模擬；前車每步只看得到後車當下的狀態。
 - `rollouts[i].prediction` 是 `BicyclePrediction`，可直接當作規劃器的前車預測。
-- 前車只支援 `defend` 與 `centerline`。單條約 0.36 s，驗證見 [Oracle 前車模型](reports/experiments/2026-12-31_oracle_opponent/README.md)。
+- `OracleOpponentModel(prediction_configs, batch=False)` 改為逐條計算。
+- 前車只支援 `defend` 與 `centerline`。驗證見 [Oracle 前車模型](reports/experiments/2026-12-31_oracle_opponent/README.md)。
 
 ### 顯示 GP 路線與即時預測
 

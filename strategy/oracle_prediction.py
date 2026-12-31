@@ -7,19 +7,21 @@
 2. OracleOpponentModel.rollouts()：每條候選各用一份決策器副本，逐步執行：
    兩車第 k 步的觀測 → 前車依自己的週期決策 → 臨時路徑 → Pure Pursuit → 自行車模型，順序同 main.run_simulation。
    前車在第 k 步只收到後車第 k 步的觀測，候選軌跡與後車的 maneuver 都不會交給決策器。
+   多條候選同步推進；batch=True 時把各候選在該步需要的前車自行車推演合併批次計算，只影響計算時間。
 
 候選的格式 (自車預測軌跡, 該軌跡上對應「現在」的時間) 與 PaperRolloutOvertakingStrategy._mean_rollouts 相同：
 共用推演給一條 (上一步計畫, lag)，逐條推演給各候選 (候選軌跡, 0.0)。
 輸出的 prediction 是 BicyclePrediction，可直接當作規劃器 last_other_predictions 的前車預測。
 
 3. OracleOpponentSource：模擬中的接法。StrategyManager 在每一步、任何一台車更新之前呼叫 capture()，
-   進攻策略決策時再呼叫 predict() 使用當步的快照，因此不受車輛更新順序影響。
+   進攻策略決策時再呼叫 predict()（共用推演）或 predict_plans()（逐條推演）使用當步的快照，
+   因此不受車輛更新順序影響。
 """
 
 import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
-from typing import Mapping, Sequence
+from typing import Iterable, Mapping, Sequence
 
 from core.pure_pursuit import PurePursuitController
 from core.track import Track
@@ -27,11 +29,14 @@ from core.track_geometry import signed_longitudinal_gap, track_length
 from core.vehicle_model import KinematicBicycleModel
 from core.vehicle_state import VehicleState
 from strategy.base import VehicleStrategy
-from strategy.bicycle_prediction import BicyclePrediction, BicyclePredictionConfig, prediction_config_for
+from strategy.bicycle_prediction import (
+    BicyclePrediction, BicyclePredictionConfig, predict_bicycle_batch, predict_bicycle_trajectory,
+    prediction_config_for, rollout_times,
+)
 from strategy.centerline import CenterlineStrategy
 from strategy.defending import CostBasedDefenseStrategy
 from strategy.observations import VehicleObservation, create_vehicle_observation
-from strategy.offset_path import generate_offset_track
+from strategy.offset_path import LateralManeuver, generate_offset_track
 from strategy.rollout_overtaking import plan_state_at
 
 TIME_TOLERANCE = 1e-9
@@ -91,10 +96,17 @@ def _fork(algorithm: OpponentAlgorithm) -> OpponentAlgorithm:
 
 
 class OracleOpponentModel:
-    """以前車自己的 BicyclePredictionConfig（車輛模型、控制器、臨時路徑）推演；本身不保存任何狀態。"""
+    """以前車自己的 BicyclePredictionConfig（車輛模型、控制器、臨時路徑）推演；本身不保存任何狀態。
 
-    def __init__(self, prediction_configs: Mapping[str, BicyclePredictionConfig]) -> None:
+    batch=True：所有候選同步推進，前車每次決策要做的自行車推演去掉重複後一次批次算完；
+    batch=False：前車的決策器自行逐條推演。兩者的決策流程、觀測與車輛更新是同一份程式，結果相同，只差計算時間。
+    """
+
+    def __init__(self, prediction_configs: Mapping[str, BicyclePredictionConfig], batch: bool = True) -> None:
+        if not isinstance(batch, bool):
+            raise ValueError("OracleOpponentModel.batch must be a bool")
         self.prediction_configs = dict(prediction_configs)
+        self.batch = batch
 
     def rollouts(
         self,
@@ -109,60 +121,127 @@ class OracleOpponentModel:
 
         rear 是後車當下的觀測（第 0 步使用）。others 是第三台以上的車：(當下的觀測, 從現在起算的預測軌跡)，
         前車同樣逐步觀察它們。
-        """
-        return [self._rollout(snapshot, ((rear, plan, lag), *((other, path, 0.0) for other, path in others)),
-                              track, horizon)
-                for plan, lag in plans]
 
-    def _rollout(
+        步長取前車模型的 time_step，決策時機由前車自己的 decision_period 決定，horizon 可為任意正值；
+        時間格點與 predict_bicycle_trajectory 相同，不能整除時最後一步較短。
+        """
+        config = prediction_config_for(self.prediction_configs, snapshot.observation.vehicle_id)
+        times = rollout_times(horizon, config.model.time_step)
+        third = tuple((other, path, 0.0) for other, path in others)
+        cache = _RolloutCache(track, config) if self.batch else None
+        lanes = [_Lane(snapshot, ((rear, plan, lag), *third), track, config, cache) for plan, lag in plans]
+        for step in range(len(times) - 1):
+            now = snapshot.time_seconds + step * config.model.time_step
+            for lane in lanes:
+                lane.observe(step)
+            if cache is not None:
+                cache.fill(lane.planned_rollouts(now) for lane in lanes)
+            for lane in lanes:
+                lane.advance(now, horizon - times[step] if step == len(times) - 2 else None)
+        return [lane.result(times) for lane in lanes]
+
+
+class _RolloutCache:
+    """一步內各候選的前車決策會用到的自行車推演；相同的 (前車狀態, 橫移, 時長) 只算一次。
+
+    沒有預先算到的組合直接改用單條推演，因此結果不依賴 planned_rollouts() 是否列得完整。
+    """
+
+    def __init__(self, track: Track, config: BicyclePredictionConfig) -> None:
+        self.track, self.config = track, config
+        self.results: dict[tuple, BicyclePrediction] = {}
+
+    def fill(self, requests: Iterable[tuple[VehicleObservation, tuple[LateralManeuver, ...], float]]) -> None:
+        # 時間前進後狀態就不同，上一步的結果不會再用到。
+        self.results = {}
+        groups: dict[float, dict[tuple, tuple[VehicleObservation, LateralManeuver]]] = {}
+        for front, maneuvers, horizon in requests:
+            for maneuver in maneuvers:
+                groups.setdefault(horizon, {})[self._key(front, maneuver, horizon)] = front, maneuver
+        for horizon, items in groups.items():
+            fronts, maneuvers = zip(*items.values())
+            self.results.update(zip(items, predict_bicycle_batch(
+                fronts, self.track, maneuvers, self.config, horizon)))
+
+    def __call__(
+        self, front: VehicleObservation, track: Track, maneuver: LateralManeuver,
+        config: BicyclePredictionConfig, horizon: float,
+    ) -> BicyclePrediction:
+        found = self.results.get(self._key(front, maneuver, horizon))
+        if found is None or track is not self.track or config != self.config:
+            return predict_bicycle_trajectory(front, track, maneuver, config, horizon)
+        return found
+
+    @staticmethod
+    def _key(front: VehicleObservation, maneuver: LateralManeuver, horizon: float) -> tuple:
+        # track_position 由狀態投影得到，狀態相同即相同。
+        return front.state, maneuver, horizon
+
+
+class _Lane:
+    """一條候選的推演：前車決策器副本與目前狀態，每步依 main.run_simulation 的順序推進。"""
+
+    def __init__(
         self,
         snapshot: OpponentSnapshot,
         observed: Sequence[tuple[VehicleObservation, BicyclePrediction, float]],
         track: Track,
-        horizon: float,
-    ) -> OracleRollout:
-        start = snapshot.observation
-        config = prediction_config_for(self.prediction_configs, start.vehicle_id)
-        dt = config.model.time_step
-        count = round(horizon / dt)
-        if count < 1 or not math.isclose(count * dt, horizon, rel_tol=0.0, abs_tol=TIME_TOLERANCE):
-            raise ValueError(f"oracle horizon must be a whole number of simulation steps ({dt:g} s)")
-        controller, model = PurePursuitController(config.controller), KinematicBicycleModel(config.model)
-        algorithm = _fork(snapshot.algorithm)
-        length = track_length(track)
+        config: BicyclePredictionConfig,
+        cache: _RolloutCache | None,
+    ) -> None:
+        self.front, self.observed, self.track, self.config = snapshot.observation, observed, track, config
+        self.algorithm = _fork(snapshot.algorithm)
+        if cache is not None and isinstance(self.algorithm, CostBasedDefenseStrategy):
+            self.algorithm.bicycle_rollout = cache   # 只換掉副本的推演函式，真實前車與快照不受影響
+        self.controller, self.model = PurePursuitController(config.controller), KinematicBicycleModel(config.model)
+        self.length = track_length(track)
+        self.others: tuple[VehicleObservation, ...] = ()
+        self.states, self.progress = [self.front.state], [0.0]
+        self.offsets = [self.front.track_position.d]
+        self.modes: list[str] = []
+        self.targets: list[float] = []
 
-        front = start
-        states, progress, times = [start.state], [0.0], [0.0]
-        offsets = [start.track_position.d]
-        modes, targets = [], []
-        for step in range(count):
-            others = tuple(_observe(vehicle, plan, lag, step, dt, track) for vehicle, plan, lag in observed)
-            decision = algorithm.update(front, others, track, snapshot.time_seconds + step * dt)
-            maneuver = decision.maneuver
-            modes.append(str(getattr(decision.mode, "value", decision.mode)))
-            targets.append(decision.target_d)
-            path = track if maneuver is None else generate_offset_track(
-                track, front.track_position, maneuver, config.path)
-            # defend 與 centerline 都不輸出速度要求，沿用巡航目標。
-            command, _ = controller.compute_command(states[-1], path, config.model.wheelbase)
-            state = model.step(states[-1], command)
-            following = create_vehicle_observation(start.vehicle_id, state, start.geometry, track, maneuver)
-            progress.append(progress[-1] + signed_longitudinal_gap(
-                front.track_position, following.track_position, length))
-            front = following
-            states.append(state)
-            offsets.append(front.track_position.d)
-            # 與 predict_bicycle_trajectory 相同的時間格點，規劃器比對兩車狀態時不需要內插。
-            times.append(min((step + 1) * dt, horizon))
-        return OracleRollout(BicyclePrediction(tuple(states), tuple(progress), tuple(times), tuple(offsets)),
-                             tuple(modes), tuple(targets))
+    def observe(self, step: int) -> None:
+        dt = self.config.model.time_step
+        self.others = tuple(_observe(vehicle, plan, lag, step, dt, self.track) for vehicle, plan, lag in self.observed)
+
+    def planned_rollouts(self, now: float) -> tuple[VehicleObservation, tuple[LateralManeuver, ...], float]:
+        if not isinstance(self.algorithm, CostBasedDefenseStrategy):
+            return self.front, (), 0.0
+        return self.front, *self.algorithm.planned_rollouts(self.front, self.others, self.track, now)
+
+    def advance(self, now: float, last_step: float | None) -> None:
+        """last_step 不為 None 時是最後一步的長度（可能短於 time_step）。"""
+        front, config = self.front, self.config
+        decision = self.algorithm.update(front, self.others, self.track, now)
+        maneuver = decision.maneuver
+        self.modes.append(str(getattr(decision.mode, "value", decision.mode)))
+        self.targets.append(decision.target_d)
+        path = self.track if maneuver is None else generate_offset_track(
+            self.track, front.track_position, maneuver, config.path)
+        # defend 與 centerline 都不輸出速度要求，沿用巡航目標。
+        command, _ = self.controller.compute_command(front.state, path, config.model.wheelbase)
+        model = self.model
+        if last_step is not None and not math.isclose(
+                last_step, config.model.time_step, rel_tol=0.0, abs_tol=TIME_TOLERANCE):
+            model = KinematicBicycleModel(replace(config.model, time_step=last_step))
+        state = model.step(front.state, command)
+        self.front = create_vehicle_observation(front.vehicle_id, state, front.geometry, self.track, maneuver)
+        self.progress.append(self.progress[-1] + signed_longitudinal_gap(
+            front.track_position, self.front.track_position, self.length))
+        self.states.append(state)
+        self.offsets.append(self.front.track_position.d)
+
+    def result(self, times: tuple[float, ...]) -> OracleRollout:
+        prediction = BicyclePrediction(tuple(self.states), tuple(self.progress), times, tuple(self.offsets))
+        return OracleRollout(prediction, tuple(self.modes), tuple(self.targets))
 
 
 class OracleOpponentSource:
     """把模擬中各車當步更新前的快照提供給進攻策略；只讀取真實策略，不更新它們。"""
 
-    def __init__(self, prediction_configs: Mapping[str, BicyclePredictionConfig]) -> None:
-        self.model = OracleOpponentModel(prediction_configs)
+    def __init__(self, prediction_configs: Mapping[str, BicyclePredictionConfig], batch: bool = True) -> None:
+        self.model = OracleOpponentModel(prediction_configs, batch)
         self.snapshots: dict[str, OpponentSnapshot] = {}
 
     def capture(
@@ -187,6 +266,19 @@ class OracleOpponentSource:
         others: Sequence[tuple[VehicleObservation, BicyclePrediction]] = (),
     ) -> OracleRollout:
         """後車沿 plan（lag 為該軌跡上對應現在的時間）行駛時，指定前車的反應。"""
+        return self.predict_plans(vehicle_id, rear, [(plan, lag)], track, time_seconds, horizon, others)[0]
+
+    def predict_plans(
+        self,
+        vehicle_id: str,
+        rear: VehicleObservation,
+        plans: Sequence[tuple[BicyclePrediction, float]],
+        track: Track,
+        time_seconds: float,
+        horizon: float,
+        others: Sequence[tuple[VehicleObservation, BicyclePrediction]] = (),
+    ) -> list[OracleRollout]:
+        """plans 為 [(後車軌跡, 該軌跡上對應現在的時間)]；每條各自得到前車的反應，順序相同。"""
         snapshot = self.snapshots.get(vehicle_id)
         if snapshot is None:
             raise ValueError(f"no oracle snapshot for {vehicle_id}: the opponent must be assigned defend or "
@@ -194,7 +286,7 @@ class OracleOpponentSource:
         if snapshot.time_seconds != time_seconds:
             raise ValueError(f"stale oracle snapshot for {vehicle_id}: captured at {snapshot.time_seconds:g} s, "
                              f"used at {time_seconds:g} s")
-        return self.model.rollouts(snapshot, rear, [(plan, lag)], track, horizon, others)[0]
+        return self.model.rollouts(snapshot, rear, plans, track, horizon, others)
 
 
 def _observe(

@@ -16,11 +16,12 @@
 前車模型 opponent_model：
 - "gp"：上面的一步 GP。
 - "oracle"：步驟 2 改用前車真正的策略與車輛模型推演（strategy/oracle_prediction.py），排除預測模型誤差，供研究規劃架構用。
-  同樣沿上一步計畫推一次、所有候選共用；候選、成本與避撞完全相同。只支援 rollout="shared"、ellipse_sigma=0。
+  rollout 兩種都支援："shared" 同樣沿上一步計畫推一次；"per_candidate" 沿各候選自己的軌跡各推一次。
+  候選、成本與避撞完全相同。沒有 σ，ellipse_sigma 須為 0。
 
 退回：沒有模型、沒有上一步計畫、歷史不足、非封閉賽道或第 0 步超出訓練範圍時，整段改用定速等 d 預測，
 決策與 relative_overtake 相同；之後某個樣本超出範圍時，只有該樣本改為等速等 d 前進。
-Oracle 沒有訓練範圍與歷史的限制，只有還沒有上一步計畫（第一次決策）時退回。
+Oracle 沒有訓練範圍與歷史的限制，只有共用推演還沒有上一步計畫（第一次決策）時退回；逐條推演不需要上一步計畫。
 """
 
 from dataclasses import dataclass, field, replace
@@ -66,7 +67,7 @@ class PaperRolloutOvertakingConfig:
     history_margin: float = 0.1  # 歷史多保留的秒數
     # True：只用 GP 平均推一條軌跡（1 個分身、不抽亂數），σ 全為 0；samples 與 seed 不使用，不能搭配橢圓。
     mean_only: bool = False
-    # 前車推演所用的自車未來："shared"＝上一步計畫，全部候選共用；"per_candidate"＝各候選自己的軌跡（須 mean_only）。
+    # 前車推演所用的自車未來："shared"＝上一步計畫，全部候選共用；"per_candidate"＝各候選自己的軌跡（GP 須 mean_only）。
     rollout: str = "shared"
     # 前車預測模型："gp"＝論文格式一步 GP；"oracle"＝前車真正的策略與車輛模型（samples、seed、mean_only 不使用）。
     opponent_model: str = "gp"
@@ -79,13 +80,11 @@ class PaperRolloutOvertakingConfig:
         if self.rollout not in ROLLOUT_MODES:
             raise ValueError(f"PaperRolloutOvertakingConfig.rollout must be one of {ROLLOUT_MODES} "
                              f"(got {self.rollout!r})")
-        if self.rollout == "per_candidate" and not self.mean_only:
-            raise ValueError("PaperRolloutOvertakingConfig: rollout='per_candidate' needs mean_only=True")
         if self.opponent_model not in OPPONENT_MODELS:
             raise ValueError(f"PaperRolloutOvertakingConfig.opponent_model must be one of {OPPONENT_MODELS} "
                              f"(got {self.opponent_model!r})")
-        if self.opponent_model == "oracle" and self.rollout != "shared":
-            raise ValueError("PaperRolloutOvertakingConfig: opponent_model='oracle' supports rollout='shared' only")
+        if self.opponent_model == "gp" and self.rollout == "per_candidate" and not self.mean_only:
+            raise ValueError("PaperRolloutOvertakingConfig: rollout='per_candidate' needs mean_only=True with the GP")
         for name, low, high in (("samples", 1, None), ("seed", 0, 2**32 - 1)):
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, int) or value < low
@@ -218,7 +217,7 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
             return fallback
         plan = self.previous_plan
         self.last_plan = plan
-        if self.oracle is not None and plan is not None:
+        if self.oracle is not None and (plan is not None or self.paper_config.rollout == "per_candidate"):
             return self._oracle_prediction(other, track, time_seconds, plan)
         if self.model is None and self.oracle is None:
             reason = "no_model"
@@ -236,16 +235,31 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
         return fallback
 
     def _oracle_prediction(
-        self, front: VehicleObservation, track: Track, now: float, plan: PreviousPlan,
+        self, front: VehicleObservation, track: Track, now: float, plan: PreviousPlan | None,
     ) -> BicyclePrediction:
-        """前車對「自車沿上一步計畫行駛」的真實反應；第三台以上的車以定速等 d 的預測交給前車觀察。"""
+        """前車的真實反應：shared 為自車沿上一步計畫行駛，per_candidate 為自車沿各候選行駛。
+
+        第三台以上的車以定速等 d 的預測交給前車觀察。per_candidate 的各份存在 _candidate_rollouts，評分時換上；
+        回傳第一條候選的那份作為評分前的暫用值，決策後由選中候選的那份取代。
+        """
         others = tuple((item, super(PaperRolloutOvertakingStrategy, self)._predict_other(item, track, now))
                        for item in self._others if item.vehicle_id != front.vehicle_id)
-        prediction = self.oracle.predict(front.vehicle_id, self._vehicle, plan.prediction, now - plan.time_seconds,
-                                         track, now, self.config.prediction_horizon, others).prediction
-        self.last_rollout = PaperRollout(prediction.times, np.array([prediction.progress]),
-                                         np.array([prediction.offsets]), (-1,), ("",))
+        keys = []
+        if self.paper_config.rollout == "shared":
+            plans = [(plan.prediction, now - plan.time_seconds)]
+        else:
+            keys = self._candidate_keys(self._vehicle, track, front, self.target_state.gap)
+            self._candidate_plans = {key: self._plan_candidate(self._vehicle, track, *key) for key in keys}
+            plans = [(self._candidate_plans[key][1], 0.0) for key in keys]
+        results = []
+        for item in self.oracle.predict_plans(front.vehicle_id, self._vehicle, plans, track, now,
+                                              self.config.prediction_horizon, others):
+            path = item.prediction
+            results.append((path, PaperRollout(path.times, np.array([path.progress]), np.array([path.offsets]),
+                                               (-1,), ("",))))
+        self._candidate_rollouts = dict(zip(keys, results))
         self._origin_s, self._track = front.track_position.s, track
+        prediction, self.last_rollout = results[0]
         return prediction
 
     def _rollout(
@@ -486,8 +500,9 @@ class PaperRolloutOvertakingStrategy(RelativeOvertakingStrategy):
             return details
         rollout = self.last_rollout
         if self.oracle is not None:
+            mode = "oracle per_candidate" if self._candidate_rollouts else "oracle"
             text = (f"oracle=off({self.last_reason})" if rollout is None else
-                    f"oracle +{rollout.node_times[-1]:g}s: ds={rollout.mean_progress[-1]:.2f} d={rollout.mean_d[-1]:+.2f}")
+                    f"{mode} +{rollout.node_times[-1]:g}s: ds={rollout.mean_progress[-1]:.2f} d={rollout.mean_d[-1]:+.2f}")
             return (*details, text)
         if rollout is None:
             return (*details, f"gp=off({self.last_reason})")
