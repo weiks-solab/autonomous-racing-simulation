@@ -1,0 +1,44 @@
+[
+  {
+    "episode": "close-001",
+    "steps": 1000,
+    "steps_alongside": 194,
+    "max_abs_d_diff_m": 0.0,
+    "max_abs_speed_diff": 0.0
+  },
+  {
+    "episode": "close-007",
+    "steps": 1000,
+    "steps_alongside": 161,
+    "max_abs_d_diff_m": 0.0,
+    "max_abs_speed_diff": 0.0
+  },
+  {
+    "episode": "close-013",
+    "steps": 1000,
+    "steps_alongside": 102,
+    "max_abs_d_diff_m": 0.0,
+    "max_abs_speed_diff": 0.0
+  },
+  {
+    "episode": "close-019",
+    "steps": 1000,
+    "steps_alongside": 148,
+    "max_abs_d_diff_m": 0.0,
+    "max_abs_speed_diff": 0.0
+  },
+  {
+    "episode": "close-025",
+    "steps": 1000,
+    "steps_alongside": 44,
+    "max_abs_d_diff_m": 0.0,
+    "max_abs_speed_diff": 0.0
+  },
+  {
+    "episode": "close-031",
+    "steps": 1000,
+    "steps_alongside": 47,
+    "max_abs_d_diff_m": 0.0,
+    "max_abs_speed_diff": 0.0
+  }
+]

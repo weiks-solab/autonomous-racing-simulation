@@ -1,0 +1,146 @@
+{
+  "defense_config_same_in_all_sources": true,
+  "defense": {
+    "lateral_target_count": {
+      "training": "（當時沒有此欄位）",
+      "current": 7
+    },
+    "responsibility.collision_radius": {
+      "training": 0.6,
+      "current": 0.5
+    },
+    "responsibility.ellipse_lateral": {
+      "training": "（當時沒有此欄位）",
+      "current": 0.45
+    },
+    "responsibility.ellipse_longitudinal": {
+      "training": "（當時沒有此欄位）",
+      "current": 0.65
+    },
+    "responsibility.shape": {
+      "training": "（當時沒有此欄位）",
+      "current": "ellipse"
+    },
+    "safety_margin": {
+      "training": 0.1,
+      "current": 0.0
+    }
+  },
+  "vehicle_model": {},
+  "geometry": {},
+  "offset_path": {},
+  "controller": {
+    "lookahead_distance": [
+      1.0,
+      1.0
+    ],
+    "speed_gain": [
+      1.5,
+      1.5
+    ],
+    "max_acceleration": [
+      5.0,
+      5.0
+    ],
+    "max_deceleration": [
+      5.0,
+      5.0
+    ]
+  },
+  "track": {
+    "centerline_identical": true,
+    "width": {
+      "training": 2.0,
+      "current": 1.5
+    }
+  },
+  "attacker_close_range": {
+    "alongside_weight": {
+      "training": "（當時沒有此欄位）",
+      "current": 0.0
+    },
+    "candidate_offsets": {
+      "training": [
+        -0.6,
+        -0.45,
+        -0.3,
+        0.0,
+        0.3,
+        0.45,
+        0.6
+      ],
+      "current": [
+        -0.6,
+        -0.4,
+        -0.2,
+        0.0,
+        0.2,
+        0.4,
+        0.6
+      ]
+    },
+    "hard_horizon": {
+      "training": "（當時沒有此欄位）",
+      "current": null
+    },
+    "lateral_target_count": {
+      "training": "（當時沒有此欄位）",
+      "current": 7
+    },
+    "progress_weight": {
+      "training": "（當時沒有此欄位）",
+      "current": 4.0
+    },
+    "responsibility.collision_radius": {
+      "training": 0.6,
+      "current": 0.5
+    },
+    "responsibility.ellipse_lateral": {
+      "training": "（當時沒有此欄位）",
+      "current": 0.45
+    },
+    "responsibility.ellipse_longitudinal": {
+      "training": "（當時沒有此欄位）",
+      "current": 0.65
+    },
+    "responsibility.shape": {
+      "training": "（當時沒有此欄位）",
+      "current": "ellipse"
+    },
+    "safety_margin": {
+      "training": 0.1,
+      "current": 0.0
+    },
+    "safety_weight": {
+      "training": 10.0,
+      "current": 0.0
+    },
+    "soft_violation_weight": {
+      "training": "（當時沒有此欄位）",
+      "current": 300.0
+    },
+    "switch_weight": {
+      "training": "（當時沒有此欄位）",
+      "current": 0.0
+    }
+  },
+  "front_target_speed_range": {
+    "close_range_20261124": [
+      3.188,
+      6.907
+    ],
+    "history_gp_20261124": [
+      3.255,
+      6.902
+    ],
+    "history_speed06_20261124": [
+      3.02,
+      6.943
+    ]
+  },
+  "initial_speed_zero_episodes": {
+    "close_range_20261124": 0,
+    "history_gp_20261124": 10,
+    "history_speed06_20261124": 8
+  }
+}

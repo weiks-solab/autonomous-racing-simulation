@@ -58,6 +58,7 @@ main.py 目前用 v2；要改回 v1，把 `INTERACTION_GP_MODEL_PATH` 改成 `mo
 | GP 設定 | 同 v2；擬合 Δs 331 s、Δd 346 s、Δe_ψ 473 s、Δv 212 s。Δs、Δe_ψ、Δv 有界限警告，未重新調整 |
 | 適用範圍 | 圓角矩形、單一防守設定；車距 −1.99～6.79 m、前車 1.38～6.90 m/s、後車−前車速度 −1.79～1.47 m/s（由訓練輸入自動取得） |
 | 離線指標（一步） | 近距離 0≤gap≤2 m（803 筆）：Δd MAE 0.0050 m（等速 0.0250）、Δs 0.0021 m、Δe_ψ 0.0131 rad；Δv 在所有測試集都比「車速不變」差 |
+| 離線指標（多步，目前防守設定，12/31） | 100 組驗證、給定後車實際軌跡，+0.5 s 的 d MAE（GP／定速）：車距 ≥ 0.6 m 為 0.044～0.080／0.154～0.170 m；0～0.6 m 0.092／0.086 m；−0.6～0 m 0.060／0.040 m。車距 < 0.6 m 不比定速好，建議補近距離資料後重新訓練（[紀錄](../reports/experiments/2026-12-31_gp_defense_mismatch/README.md)） |
 | 閉迴路 | 單場示範（rear 7／front 6 m/s，20 s）：k=2 未超車、換目標 184 次、碰撞重疊 122 步；只用平均（k=0）7.54 s 超車。k=2 決策時前車 d 的 ±2σ 涵蓋 +1 s 為 57%；每次決策平均 0.79 s。20 組成對（12/02，只用平均、換目標 0.3）：r_col 0.5 超車 20／20、碰撞框重疊 509 步，r_col 0.6 為 18／20、1147 步；r_col 0.5 的 relative_overtake 也是 20／20、622 步（[紀錄](../reports/experiments/2026-12-02_current_setup/README.md)） |
 | 重建 | 需本機三份資料；執行 [train_eval.py](../reports/experiments/2026-11-25_paper_format_gp/train_eval.py)，再用上面的 export 命令產生精簡檔 |
 | 紀錄 | [論文格式 GP 第一版](../reports/experiments/2026-11-25_paper_format_gp/README.md)、[paper_rollout_overtake 示範](../reports/experiments/2026-11-25_paper_rollout_overtake/README.md) |

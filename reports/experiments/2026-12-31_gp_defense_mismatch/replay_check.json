@@ -1,0 +1,15 @@
+{
+  "strategy": "own_h0.3_w300",
+  "episodes": 100,
+  "gap_identical": 100,
+  "front_d_identical": 100,
+  "box_steps_identical": 100,
+  "body_steps_identical": 100,
+  "same_defender_targets": 100,
+  "moments": 6720,
+  "shadow_verified": 317,
+  "shadow_current_max_abs_diff": 0.0,
+  "shadow_shortcut_max_abs_diff": 0.0,
+  "wall_seconds": 349.2,
+  "slowest_episode_seconds": 96.6
+}
