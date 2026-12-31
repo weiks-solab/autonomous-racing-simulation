@@ -299,6 +299,21 @@ GP_MODEL_PATHS = {
 模型載入在 `strategy/paper_gp.py`，策略在 `strategy/paper_rollout_overtaking.py`。
 單場示範見 [paper_rollout_overtake 示範](reports/experiments/2026-11-25_paper_rollout_overtake/README.md)。
 
+### 理想的前車預測：Oracle
+
+`strategy/oracle_prediction.py` 直接執行前車真正的防守策略、Pure Pursuit 與自行車模型，用來排除 GP 誤差、單獨研究規劃架構。
+目前只有模型，尚未接到規劃器，`main.py` 沒有切換選項。
+
+```python
+snapshot = capture_opponent(manager.strategies["vehicle-2"], front_observation, time_seconds)
+rollouts = OracleOpponentModel(prediction_configs).rollouts(snapshot, rear_observation, plans, track)
+```
+
+- `plans` 為 `[(後車預測軌跡, 該軌跡上對應現在的時間), ...]`：共用推演給一條上一步計畫，逐條推演給各候選與 `0.0`。
+- 每條各自推演 1 s，不影響真實模擬；前車每步只看得到後車當下的狀態。
+- `rollouts[i].prediction` 是 `BicyclePrediction`，可直接當作規劃器的前車預測。
+- 前車只支援 `defend` 與 `centerline`。單條約 0.36 s，驗證見 [Oracle 前車模型](reports/experiments/2026-12-31_oracle_opponent/README.md)。
+
 ### 顯示 GP 路線與即時預測
 
 離線產生涵蓋整圈賽道的 GP 平均路線，不需要執行模擬：

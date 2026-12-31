@@ -1,0 +1,84 @@
+{
+  "episodes": 100,
+  "starts": 1000,
+  "steps_compared": 50000,
+  "max_abs_difference": {
+    "x_m": 0.0,
+    "y_m": 0.0,
+    "yaw_rad": 0.0,
+    "velocity_mps": 0.0,
+    "progress_m": 0.0,
+    "d_m": 0.0
+  },
+  "decision_mismatches": 0,
+  "starts_identical": 1000,
+  "by_subset": {
+    "gap>=2": {
+      "starts": 129,
+      "identical": 129
+    },
+    "1~2": {
+      "starts": 120,
+      "identical": 120
+    },
+    "0.8~1": {
+      "starts": 116,
+      "identical": 116
+    },
+    "0.6~0.8": {
+      "starts": 132,
+      "identical": 132
+    },
+    "0~0.6": {
+      "starts": 137,
+      "identical": 137
+    },
+    "-0.6~0": {
+      "starts": 108,
+      "identical": 108
+    },
+    "gap<-0.6": {
+      "starts": 258,
+      "identical": 258
+    },
+    "front_no_feasible": {
+      "starts": 53,
+      "identical": 53
+    },
+    "body_contact": {
+      "starts": 57,
+      "identical": 57
+    },
+    "lap_crossing": {
+      "starts": 156,
+      "identical": 156
+    }
+  },
+  "steps_since_decision": {
+    "1": 313,
+    "2": 340,
+    "3": 347
+  },
+  "front_d_change_m": {
+    "median": 0.1288,
+    "max": 0.9086
+  },
+  "starts_with_target_change": 600,
+  "control_without_memory": {
+    "starts": 200,
+    "identical": 94,
+    "max_d_difference_m": {
+      "median": 0.0017200889875881309,
+      "max": 0.39056854811143776
+    }
+  },
+  "inserted_rollouts": 600,
+  "replay_identical_after_insertion": {
+    "gap_identical": 100,
+    "front_d_identical": 100,
+    "box_steps_identical": 100,
+    "body_steps_identical": 100
+  },
+  "wall_seconds": 119.4,
+  "slowest_episode_seconds": 20.9
+}

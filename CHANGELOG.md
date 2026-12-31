@@ -1,5 +1,14 @@
 # 變更紀錄
 
+## 2026-12-31
+
+### 新增 Oracle 前車模型 strategy/oracle_prediction.py（尚未接到規劃器，既有行為不變）
+
+- `capture_opponent()` 複製前車當下的完整狀態（含決策器內部狀態與 maneuver）；`OracleOpponentModel.rollouts()` 給定後車候選軌跡，以真實的防守策略、Pure Pursuit 與自行車模型同步推演 1 s（0.02 s × 50 步）。
+- 輸入格式與 GP 逐條推演相同，輸出為 `BicyclePrediction`，共用與逐條推演都能使用。支援 `defend` 與 `centerline` 的前車。
+- 核對：100 場、1000 個起點的推演與實際紀錄逐步相同（誤差 0），插入推演後整場模擬不變；單條候選約 0.36 s（[紀錄](reports/experiments/2026-12-31_oracle_opponent/README.md)）。
+- 新增 10 項測試（`tests/test_oracle_prediction.py`）。全套 530 項，9 項失敗，都在基線既有的 5 個模組。
+
 ## 2026-12-29
 
 ### paper_rollout_overtake 新增逐條候選推演 rollout="per_candidate"（類別預設與 main 都是 "shared"，既有行為不變）

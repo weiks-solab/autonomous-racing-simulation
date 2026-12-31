@@ -1,0 +1,63 @@
+{
+  "rollouts": 119,
+  "steps_per_rollout": 50,
+  "single_seconds": {
+    "median": 0.356,
+    "p90": 0.651,
+    "min": 0.29,
+    "max": 0.704
+  },
+  "front_bicycle_rollouts_repeated": 0.584,
+  "moments": [
+    {
+      "episode": "gv-000",
+      "t": 3.56,
+      "gap": 2.488,
+      "candidates": 28,
+      "total_seconds": 11.95,
+      "median_seconds": 0.354,
+      "front_bicycle_rollouts": 3136,
+      "distinct": 1057
+    },
+    {
+      "episode": "gv-000",
+      "t": 5.08,
+      "gap": 1.524,
+      "candidates": 28,
+      "total_seconds": 10.9,
+      "median_seconds": 0.355,
+      "front_bicycle_rollouts": 3332,
+      "distinct": 1218
+    },
+    {
+      "episode": "gv-001",
+      "t": 11.98,
+      "gap": 0.896,
+      "candidates": 28,
+      "total_seconds": 9.43,
+      "median_seconds": 0.335,
+      "front_bicycle_rollouts": 3332,
+      "distinct": 1279
+    },
+    {
+      "episode": "gv-001",
+      "t": 13.24,
+      "gap": 0.501,
+      "candidates": 28,
+      "total_seconds": 13.2,
+      "median_seconds": 0.465,
+      "front_bicycle_rollouts": 3332,
+      "distinct": 1960
+    },
+    {
+      "episode": "gv-001",
+      "t": 14.38,
+      "gap": -0.302,
+      "candidates": 7,
+      "total_seconds": 4.55,
+      "median_seconds": 0.689,
+      "front_bicycle_rollouts": 833,
+      "distinct": 294
+    }
+  ]
+}
