@@ -510,7 +510,7 @@ class SimulationVisualizer:
                 on_right = endpoint.x > self._label_mid_x
                 artists.label.set_position((-8 if on_right else 8, 8))
                 artists.label.set_horizontalalignment("right" if on_right else "left")
-                text = (f"GP {observer_id} -> {prediction.vehicle_id}\n"
+                text = (f"{prediction.source} {observer_id} -> {prediction.vehicle_id}\n"
                         f"@ {snapshot.evaluated_at:.2f}s, +{prediction.times[-1]:.2f}s")
                 if prediction.delta_d_mean is not None and prediction.delta_d_std is not None:
                     text += (f"\nΔd(+{prediction.horizon_seconds:g}s)={prediction.delta_d_mean:+.2f}"
@@ -534,7 +534,7 @@ class SimulationVisualizer:
             ))
         if self.config.show_gp_predictions:
             handles.append(Line2D([], [], color="tab:purple", linestyle="-.", linewidth=2.5,
-                                  marker="o", label="GP opponent prediction (end: circle)"))
+                                  marker="o", label="opponent prediction (end: circle)"))
         self.axes.legend(handles=handles, fontsize=8, loc="upper right")
 
     def _plot_closed_line(

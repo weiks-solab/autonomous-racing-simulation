@@ -18,6 +18,7 @@ from strategy.gp_prediction import GpRoute
 from strategy.interaction_gp import InteractionGpModel
 from strategy.interaction_overtaking import InteractionOvertakingConfig, InteractionOvertakingStrategy
 from strategy.rollout_overtaking import RolloutOvertakingConfig, RolloutOvertakingStrategy
+from strategy.oracle_prediction import OracleOpponentSource
 from strategy.paper_gp import PaperGpModel
 from strategy.paper_rollout_overtaking import PaperRolloutOvertakingConfig, PaperRolloutOvertakingStrategy
 from strategy.observations import VehicleObservation
@@ -207,16 +208,18 @@ def create_strategy_factories(
     gp_routes: Mapping[str, GpRoute] | None = None,
     interaction_model: InteractionGpModel | None = None,
     paper_model: PaperGpModel | None = None,
+    oracle: OracleOpponentSource | None = None,
 ) -> dict[str, Callable[[str], VehicleStrategy]]:
     """以 bicycle 模型預測的策略。每次呼叫工廠都建立新物件，各車狀態互相獨立。
 
     interaction_model 為 None 時，interaction_overtake 與 rollout_overtake 一律退回定速等 d；
     paper_model 為 None 時，paper_rollout_overtake 也是如此。退回時行為與 relative_overtake 相同。
+    oracle 只有 paper_rollout_overtake 的 opponent_model="oracle" 使用，須與交給 StrategyManager 的是同一個物件。
     """
     return {
         "paper_rollout_overtake": lambda vehicle_id: PaperRolloutOvertakingStrategy(
             configs.paper_rollout_overtake, prediction_configs[vehicle_id], prediction_configs,
-            paper_model,
+            paper_model, oracle,
         ),
         "rollout_overtake": lambda vehicle_id: RolloutOvertakingStrategy(
             configs.rollout_overtake, prediction_configs[vehicle_id], prediction_configs,
@@ -254,8 +257,13 @@ class StrategyManager:
         defense_enabled: bool = True,
         strategy_factories: Mapping[str, Callable[[str], VehicleStrategy]] | None = None,
         prediction_configs: Mapping[str, BicyclePredictionConfig] | None = None,
+        oracle: OracleOpponentSource | None = None,
     ) -> None:
-        """prediction_configs 提供時，defend 依自己的 ID 取用並改用 bicycle 預測自車。"""
+        """prediction_configs 提供時，defend 依自己的 ID 取用並改用 bicycle 預測自車。
+
+        oracle 提供時，每一步在任何一台車更新之前先取得各車快照。
+        """
+        self.oracle = oracle
         if not vehicle_ids or len(set(vehicle_ids)) != len(vehicle_ids):
             raise ValueError("vehicle_ids must be non-empty and unique")
         unknown_ids = sorted(set(assignments) - set(vehicle_ids))
@@ -307,6 +315,8 @@ class StrategyManager:
         if any(key != value.vehicle_id for key, value in observations.items()):
             raise ValueError("observation keys must match their vehicle IDs")
 
+        if self.oracle is not None:
+            self.oracle.capture(self.strategies, observations, time_seconds)
         decisions: dict[str, StrategyDecision] = {}
         # 所有車讀取同一步觀測；防守車不接收其他車的規劃路徑。
         for vehicle_id, strategy in self.strategies.items():

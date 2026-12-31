@@ -1,0 +1,46 @@
+{
+  "runs": {
+    "oracle": 21,
+    "gp": 21,
+    "constant": 21,
+    "constant_hard": 2
+  },
+  "gp_vs_12_28": {
+    "compared": 21,
+    "identical": 21,
+    "items": [
+      "body_contact_steps",
+      "collision_steps",
+      "decisions_identical",
+      "relative_gap"
+    ]
+  },
+  "constant_hard_vs_12_08": {
+    "compared": 2,
+    "identical": 2,
+    "items": [
+      "body_contact_steps",
+      "collision_steps",
+      "decisions_identical",
+      "relative_gap"
+    ]
+  },
+  "settings": {
+    "differences": [],
+    "attacker": {
+      "decision_period": 0.05,
+      "hard_horizon": 0.3,
+      "soft_violation_weight": 300.0,
+      "progress_weight": 4.0,
+      "safety_weight": 0.0,
+      "switch_weight": 0.0,
+      "alongside_weight": 0.0,
+      "lateral_target_count": 7,
+      "prediction_horizon": 1.0
+    }
+  },
+  "oracle_replay_without_oracle": {
+    "compared": 21,
+    "identical": 21
+  }
+}

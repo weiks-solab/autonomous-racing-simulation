@@ -1,11 +1,15 @@
 """Oracle 前車模型：與真實模擬一致、不影響真實前車、不偷看候選的未來，以及與規劃器的介面。"""
 
+from contextlib import redirect_stdout
 from dataclasses import replace
+import io
 import math
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
+import main
 from core.pure_pursuit import PurePursuitConfig, PurePursuitController
 from core.track_factory import TrackConfig, create_track
 from core.track_geometry import track_tangent_angle, track_to_world
@@ -21,7 +25,7 @@ from strategy.bicycle_prediction import (
 from strategy.defending import DefenseConfig
 from strategy.observations import create_vehicle_observation
 from strategy.offset_path import OffsetPathConfig, generate_offset_track, start_or_continue_maneuver
-from strategy.oracle_prediction import OracleOpponentModel, capture_opponent
+from strategy.oracle_prediction import OracleOpponentModel, OracleOpponentSource, capture_opponent
 from strategy.overtaking import OvertakingConfig
 from strategy.paper_rollout_overtaking import PaperRollout, PaperRolloutOvertakingConfig, PaperRolloutOvertakingStrategy
 from strategy.relative_overtaking import RelativeOvertakingConfig
@@ -299,6 +303,119 @@ class OracleOpponentModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             OracleOpponentModel(scene.configs).rollouts(
                 scene.capture(), scene.observations()["rear"], [(scene.plan(0.0), 0.0)], TRACK, horizon=0.05)
+
+
+RELATIVE = RelativeOvertakingConfig(
+    candidate_offsets=(-0.6, 0.0, 0.6), transition_length=TRANSITION, decision_period=0.05, prediction_horizon=1.0,
+    safety_margin=0.0, responsibility=RESPONSIBILITY, hard_horizon=0.3, soft_violation_weight=300.0)
+ORACLE = PaperRolloutOvertakingConfig(RELATIVE, mean_only=True, ellipse_sigma=0.0, opponent_model="oracle")
+
+
+class OracleScene(Scene):
+    """後車改用 opponent_model="oracle" 的 paper_rollout_overtake；order 決定策略更新的先後。"""
+
+    def __init__(self, order=("rear", "front"), specs=(("rear", 0.0, 0.1, 4.6, 5.0), ("front", 1.6, 0.0, 4.0, 4.0))):
+        super().__init__(specs)
+        self.source = OracleOpponentSource(self.configs)
+        self.planner = PaperRolloutOvertakingStrategy(ORACLE, self.configs["rear"], self.configs, oracle=self.source)
+        self.manager = StrategyManager(
+            order, {"rear": StrategyAssignment("planner"), "front": StrategyAssignment("defend", "rear")},
+            OvertakingConfig(), DEFENSE, strategy_factories={"planner": lambda vehicle_id: self.planner},
+            prediction_configs=self.configs, oracle=self.source)
+
+
+class OraclePlannerTests(unittest.TestCase):
+    def test_result_does_not_depend_on_the_update_order(self):
+        first, second = OracleScene(), OracleScene(order=("front", "rear"))
+        for scene in (first, second):
+            scene.advance(16)
+        for vehicle_id in ("rear", "front"):
+            self.assertEqual(first.states(vehicle_id), second.states(vehicle_id))
+        self.assertEqual(first.planner.last_target_prediction, second.planner.last_target_prediction)
+
+    def test_all_candidates_share_the_rollout_along_the_previous_plan(self):
+        scene = OracleScene()
+        scene.advance(1)
+        # 第一次決策沒有上一步計畫：退回定速等 d。
+        self.assertIsNone(scene.planner.last_rollout)
+        self.assertTrue(any("no_previous_plan" in text for text in scene.planner.decision.details))
+        self.assertEqual({state.velocity for state in scene.planner.last_target_prediction.states}, {4.0})
+        previous = scene.planner.previous_plan
+        scene.advance(2)
+        seen, snapshot = scene.observations(), scene.capture()   # 第 3 步：週期 0.05 s 的下一次決策
+        expected, = OracleOpponentModel(scene.configs).rollouts(
+            snapshot, seen["rear"], [(previous.prediction, scene.now - previous.time_seconds)], TRACK)
+        calls = []
+        real = scene.source.model.rollouts
+        with patch.object(scene.source.model, "rollouts", lambda *args, **kw: calls.append(args) or real(*args, **kw)):
+            scene.advance(1)
+        self.assertEqual(len(calls), 1)
+        self.assertGreater(len(scene.planner.last_candidates), 1)
+        self.assertEqual(scene.planner.last_target_prediction, expected.prediction)
+        self.assertTrue(any(text.startswith("oracle +1s") for text in scene.planner.decision.details))
+        gp = scene.planner.decision.candidate_snapshot.gp_predictions[-1]
+        self.assertEqual((gp.source, gp.states), ("Oracle", expected.prediction.states))
+
+    def test_oracle_does_not_change_the_real_opponent(self):
+        # 後車照同一串決策行駛、但完全不執行 Oracle：前車的真實軌跡必須相同。
+        scene, decisions = OracleScene(), []
+        update = scene.planner.update
+        with patch.object(scene.planner, "update", lambda *args: decisions.append(update(*args)) or decisions[-1]):
+            scene.advance(16)
+        replayed = two_cars()
+        with patch.object(replayed.rear, "update", lambda *args: decisions[replayed.step_index]):
+            replayed.advance(16)
+        for vehicle_id in ("rear", "front"):
+            self.assertEqual(scene.states(vehicle_id), replayed.states(vehicle_id))
+
+    def test_third_vehicle_is_observed_with_a_constant_speed_prediction(self):
+        scene = OracleScene(order=("rear", "front", "third"), specs=(
+            ("rear", 0.0, 0.1, 4.6, 5.0), ("front", 1.6, 0.0, 4.0, 4.0), ("third", 2.4, 0.0, 3.0, 3.0)))
+        received = []
+        real = scene.source.model.rollouts
+        with patch.object(scene.source.model, "rollouts", lambda *args, **kw: received.append(args) or real(*args, **kw)):
+            scene.advance(4)
+        (observed, path), = received[0][-1]
+        self.assertEqual(observed.vehicle_id, "third")
+        self.assertEqual({state.velocity for state in path.states}, {observed.state.velocity})
+
+    def test_configuration_errors_are_reported(self):
+        scene = two_cars()
+        build = lambda config, **kw: PaperRolloutOvertakingStrategy(  # noqa: E731
+            config, scene.configs["rear"], scene.configs, **kw)
+        source = OracleOpponentSource(scene.configs)
+        for changes in ({"rollout": "per_candidate"}, {"opponent_model": "unknown"}):
+            with self.subTest(changes), self.assertRaises(ValueError):
+                replace(ORACLE, **changes)
+        with self.assertRaises(ValueError):
+            build(ORACLE)   # 沒有提供 Oracle 來源時不默默退回
+        with self.assertRaises(ValueError):
+            build(replace(ORACLE, mean_only=False, ellipse_sigma=2.0), oracle=source)
+        self.assertIsNone(build(replace(ORACLE, opponent_model="gp")).oracle)
+        # 快照不存在或不是當步取得時報錯。
+        rear, plan = scene.observations()["rear"], scene.plan(0.6)
+        with self.assertRaises(ValueError):
+            source.predict("front", rear, plan, 0.0, TRACK, 0.0, 1.0)
+        source.capture(scene.manager.strategies, scene.observations(), 0.0)
+        self.assertEqual(set(source.snapshots), {"front"})
+        with self.assertRaises(ValueError):
+            source.predict("front", rear, plan, 0.0, TRACK, DT, 1.0)
+
+    def test_main_switches_to_the_oracle_without_loading_the_gp(self):
+        config = replace(main.PAPER_ROLLOUT_OVERTAKING_CONFIG, opponent_model="oracle", rollout="shared")
+        assignments = {"vehicle-1": StrategyAssignment("paper_rollout_overtake"),
+                       "vehicle-2": StrategyAssignment("defend", target_vehicle_id="vehicle-1")}
+        for defense in (True, False):
+            with self.subTest(defense=defense), \
+                    patch.multiple(main, PAPER_ROLLOUT_OVERTAKING_CONFIG=config, STRATEGY_ASSIGNMENTS=assignments,
+                                   VEHICLE_SPECS=main.VEHICLE_SPECS[:2], SIMULATION_SECONDS=0.2,
+                                   TRACK_NAME="rounded_rectangle"), \
+                    patch("main.PaperGpModel.load", side_effect=AssertionError("GP must not be loaded")), \
+                    patch("main.SimulationVisualizer") as visualizer, redirect_stdout(io.StringIO()) as output:
+                main.run_simulation(defense_enabled=defense)
+                snapshot = visualizer.return_value.update_vehicles.call_args.kwargs["candidate_snapshots"]["vehicle-1"]
+            self.assertEqual([item.source for item in snapshot.gp_predictions], ["Oracle"])
+            self.assertIn("Opponent model: oracle", output.getvalue())
 
 
 if __name__ == "__main__":

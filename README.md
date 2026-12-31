@@ -273,8 +273,9 @@ GP_MODEL_PATHS = {
 ### 論文方式：paper_rollout_overtake
 
 在 `STRATEGY_ASSIGNMENTS` 指派 `StrategyAssignment("paper_rollout_overtake")`。
-它使用論文格式一步 GP，設定在 `main.py` ⑤-4：
-- 模型：`PAPER_GP_MODEL` 填 `PAPER_GP_MODELS` 的名稱（`"rbf"`、`"matern"`、`"coverage"`），精簡檔已進 Git。
+它預設使用論文格式一步 GP，設定在 `main.py` ⑤-4：
+- 前車模型：`OPPONENT_MODEL` 選 `"gp"`（預設）或 `"oracle"`（見下方[理想的前車預測](#理想的前車預測oracle)）。
+- GP 模型：`PAPER_GP_MODEL` 填 `PAPER_GP_MODELS` 的名稱（`"rbf"`、`"matern"`、`"coverage"`），精簡檔已進 Git。
 - `PAPER_ROLLOUT_OVERTAKING_CONFIG`：候選、成本與避撞責任沿用 ④ 的 `RELATIVE_OVERTAKING_CONFIG`，常調的項目（決策週期、分段避撞）在 `relative=replace(...)` 中列出，其餘改 ④；前車推演方式改 `rollout`。
 做法參照 Lee et al.（RA-L 2024），規劃器沿用候選＋Pure Pursuit，不是論文的 MPCC。
 
@@ -302,7 +303,14 @@ GP_MODEL_PATHS = {
 ### 理想的前車預測：Oracle
 
 `strategy/oracle_prediction.py` 直接執行前車真正的防守策略、Pure Pursuit 與自行車模型，用來排除 GP 誤差、單獨研究規劃架構。
-目前只有模型，尚未接到規劃器，`main.py` 沒有切換選項。
+把 `main.py` ⑤-4 的 `OPPONENT_MODEL` 改為 `"oracle"`，`paper_rollout_overtake` 就改用 Oracle，候選、成本與避撞設定不變，也不載入 GP。
+
+- 每一步在所有車更新決策前複製前車狀態，沿自車上一步計畫推演 1 s，所有候選共用。第一次決策沒有上一步計畫，退回定速。
+- 只支援 `rollout="shared"` 與 `ellipse_sigma=0`，其他組合會報錯。
+- 每次決策約 0.7 s，建議用 `--replay`。
+- 與 GP、定速的比較見 [Oracle 共用推演](reports/experiments/2026-12-31_oracle_shared/README.md)。
+
+也可以直接呼叫模型：
 
 ```python
 snapshot = capture_opponent(manager.strategies["vehicle-2"], front_observation, time_seconds)

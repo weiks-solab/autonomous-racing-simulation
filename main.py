@@ -37,6 +37,7 @@ from strategy.cost_overtaking import CostOvertakingConfig
 from strategy.observations import VehicleObservation, create_vehicle_observation
 from strategy.defending import DefenseConfig
 from strategy.offset_path import LateralManeuver, OffsetPathConfig, generate_offset_track
+from strategy.oracle_prediction import OracleOpponentSource
 from strategy.overtaking import OvertakingConfig
 from strategy.progress import ProgressConfig
 from strategy.probe_following import ProbeFollowingConfig
@@ -266,7 +267,10 @@ ROLLOUT_OVERTAKING_CONFIG = RolloutOvertakingConfig(
 # 推演結果當作前車預測，供所有候選共用。第 0 步超出 GP 訓練範圍時退回定速等 d（同 relative_overtake）。
 # 只用平均時每次決策約 0.57 s：21 s 的場景在決策週期 0.05 s 約 3 分鐘、0.2 s 約 1.5 分鐘，建議用 --replay。
 #
-# 模型：只改 PAPER_GP_MODEL 的名稱即可切換。精簡檔已進 Git，版本見 models/registry.md。
+# 前車預測模型："gp"＝下方選用的 GP；"oracle"＝直接執行前車真正的防守策略與車輛模型，沒有預測模型誤差，
+# 只供研究規劃架構（實車無法取得）。候選、成本與避撞設定兩者相同；oracle 只支援 rollout="shared"，不載入 GP。
+OPPONENT_MODEL = "gp"
+# GP 模型：只改 PAPER_GP_MODEL 的名稱即可切換。精簡檔已進 Git，版本見 models/registry.md。
 PAPER_GP_MODELS = {
     "rbf": "models/compact/paper_gp_v1.npz",               # 12/08 決策週期、12/28 分段避撞等實驗所用
     "matern": "models/compact/paper_gp_matern_v1.npz",     # 只差 kernel（ν=1.5）；20 組零接觸成功率低於 RBF，差異不顯著
@@ -294,6 +298,7 @@ PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
     samples=25,          # Q：mean_only=False 時每次決策的前車樣本數（論文 25）
     ellipse_sigma=0.0,   # k：避撞橢圓沿賽道、橫向各放大 k·σ；mean_only=True 時須為 0，尚未調參
     seed=0,              # 抽樣亂數種子，固定後結果可重現
+    opponent_model=OPPONENT_MODEL,
 )
 
 # ===== ⑥ 畫面顯示：True 顯示、False 隱藏 =====
@@ -483,22 +488,41 @@ def _load_interaction_model(
 def _load_paper_model(
     assignments: dict[str, StrategyAssignment], imported_track: bool,
 ) -> PaperGpModel | None:
-    """有車指派 paper_rollout_overtake 時才載入論文格式一步 GP。"""
-    if not any(assignment.name == "paper_rollout_overtake" for assignment in assignments.values()):
+    """有車指派 paper_rollout_overtake 且前車模型為 GP 時才載入論文格式一步 GP。"""
+    if not _uses_paper(assignments) or PAPER_ROLLOUT_OVERTAKING_CONFIG.opponent_model != "gp":
         return None
     if imported_track:
         print("Paper-format GP was trained on the rounded rectangle only; inputs outside its range fall back.")
     model = PaperGpModel.load(PAPER_GP_MODEL_PATH)
     print(f"Paper-format GP: {PAPER_GP_MODEL_PATH}")
+    _print_paper_settings()
+    return model
+
+
+def _uses_paper(assignments: dict[str, StrategyAssignment]) -> bool:
+    return any(assignment.name == "paper_rollout_overtake" for assignment in assignments.values())
+
+
+def _create_oracle(
+    assignments: dict[str, StrategyAssignment], prediction_configs: dict[str, BicyclePredictionConfig],
+) -> OracleOpponentSource | None:
+    """有車指派 paper_rollout_overtake 且前車模型為 oracle 時，建立供策略與 StrategyManager 共用的 Oracle。"""
+    if not _uses_paper(assignments) or PAPER_ROLLOUT_OVERTAKING_CONFIG.opponent_model != "oracle":
+        return None
+    print("Opponent model: oracle (the front vehicle's real strategy and motion model; no GP)")
+    _print_paper_settings()
+    return OracleOpponentSource(prediction_configs)
+
+
+def _print_paper_settings() -> None:
     paper = PAPER_ROLLOUT_OVERTAKING_CONFIG
-    rollout = ("mean only" if paper.mean_only
+    rollout = ("oracle" if paper.opponent_model == "oracle" else "mean only" if paper.mean_only
                else f"Q={paper.samples}, seed={paper.seed}, ellipse={paper.ellipse_sigma:g} sigma")
     rollout += f", {paper.rollout} rollout"
     staged = ("hard over the whole horizon" if paper.relative.hard_horizon is None
               else f"hard 0-{paper.relative.hard_horizon:g} s, then soft w={paper.relative.soft_violation_weight:g}")
     print(f"  paper_rollout_overtake: {rollout}; period {paper.relative.decision_period:g} s; "
           f"collision avoidance {staged}")
-    return model
 
 
 def _print_replay_progress(done_steps: int, total_steps: int) -> None:
@@ -583,6 +607,7 @@ def run_simulation(
         )
         for vehicle in vehicles
     }
+    oracle = _create_oracle(assignments, prediction_configs)
     # 策略名稱與建構方式集中在 strategy/assignment.py；新增策略不必修改這裡。
     manager = StrategyManager(
         [vehicle.vehicle_id for vehicle in vehicles],
@@ -591,8 +616,9 @@ def run_simulation(
         configs.defend,
         defense_enabled=defense_enabled,
         strategy_factories=create_strategy_factories(configs, prediction_configs, gp_routes,
-                                                     interaction_model, paper_model),
+                                                     interaction_model, paper_model, oracle),
         prediction_configs=prediction_configs,  # defend 以 bicycle model 預測自車候選
+        oracle=oracle,  # 每一步在各車更新前取得快照
     )
     live = realtime and not replay
     display_options = create_display_options(realtime or replay)

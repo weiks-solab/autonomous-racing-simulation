@@ -2,7 +2,16 @@
 
 ## 2026-12-31
 
-### 新增 Oracle 前車模型 strategy/oracle_prediction.py（尚未接到規劃器，既有行為不變）
+### paper_rollout_overtake 可切換 GP／Oracle 前車模型（預設仍為 GP，既有行為不變）
+
+- main.py ⑤-4 新增 `OPPONENT_MODEL`（`"gp"`／`"oracle"`），對應 `PaperRolloutOvertakingConfig.opponent_model`。選 `"oracle"` 時不載入 GP。
+- `OracleOpponentSource`：`StrategyManager` 每一步在任何車更新前複製 `defend`／`centerline` 車的狀態，規劃器沿上一步計畫推演 1 s，所有候選共用。第一次決策退回定速。
+- 只支援 `rollout="shared"`、`ellipse_sigma=0`；其他組合或沒有提供 Oracle 來源時報錯。
+- 畫面的預測標籤改依來源顯示 GP 或 Oracle，圖例改為 `opponent prediction`。
+- 核對：GP 21 場與 12/28 逐項相同；Oracle 21 場照紀錄重放，兩車狀態逐步相同。閉迴路比較見[紀錄](reports/experiments/2026-12-31_oracle_shared/README.md)。
+- 新增 6 項測試（`tests/test_oracle_prediction.py`）。全套 536 項，9 項失敗，與基線相同。
+
+### 新增 Oracle 前車模型 strategy/oracle_prediction.py（既有行為不變）
 
 - `capture_opponent()` 複製前車當下的完整狀態（含決策器內部狀態與 maneuver）；`OracleOpponentModel.rollouts()` 給定後車候選軌跡，以真實的防守策略、Pure Pursuit 與自行車模型同步推演 1 s（0.02 s × 50 步）。
 - 輸入格式與 GP 逐條推演相同，輸出為 `BicyclePrediction`，共用與逐條推演都能使用。支援 `defend` 與 `centerline` 的前車。

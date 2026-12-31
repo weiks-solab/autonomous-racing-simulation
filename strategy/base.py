@@ -32,7 +32,7 @@ class CandidatePath:
 
 @dataclass(frozen=True)
 class GpPredictionSnapshot:
-    """實際用於碰撞檢查的對手 GP 預測，只供視覺化讀取。"""
+    """實際用於碰撞檢查的對手預測（GP 或 Oracle），只供視覺化讀取。"""
 
     vehicle_id: str
     states: tuple[VehicleState, ...]
@@ -42,6 +42,7 @@ class GpPredictionSnapshot:
     delta_d_std: float | None = None
     horizon_seconds: float | None = None
     d_target: float | None = None
+    source: str = "GP"  # 畫面標籤顯示的預測來源
 
 
 @dataclass(frozen=True)

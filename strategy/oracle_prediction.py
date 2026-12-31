@@ -11,6 +11,9 @@
 候選的格式 (自車預測軌跡, 該軌跡上對應「現在」的時間) 與 PaperRolloutOvertakingStrategy._mean_rollouts 相同：
 共用推演給一條 (上一步計畫, lag)，逐條推演給各候選 (候選軌跡, 0.0)。
 輸出的 prediction 是 BicyclePrediction，可直接當作規劃器 last_other_predictions 的前車預測。
+
+3. OracleOpponentSource：模擬中的接法。StrategyManager 在每一步、任何一台車更新之前呼叫 capture()，
+   進攻策略決策時再呼叫 predict() 使用當步的快照，因此不受車輛更新順序影響。
 """
 
 import copy
@@ -68,12 +71,18 @@ def capture_opponent(
     """
     # DefendingStrategy 的外層只轉換輸出格式，內層 algorithm 才是決策器；
     # 只淺複製外層會共用內層，推演時就會改到真實前車。
-    algorithm = getattr(strategy, "algorithm", strategy)
-    if not isinstance(algorithm, (CostBasedDefenseStrategy, CenterlineStrategy)):
+    algorithm = _algorithm_of(strategy)
+    if algorithm is None:
         # 其他策略可能有就地修改的狀態（歷史、亂數），未確認能安全複製前不支援。
         raise TypeError(f"oracle prediction supports defend and centerline opponents only "
                         f"(got {type(strategy).__name__})")
     return OpponentSnapshot(observation, _fork(algorithm), time_seconds)
+
+
+def _algorithm_of(strategy: VehicleStrategy) -> OpponentAlgorithm | None:
+    """取出可安全淺複製的決策器；不支援的策略回傳 None。"""
+    algorithm = getattr(strategy, "algorithm", strategy)
+    return algorithm if isinstance(algorithm, (CostBasedDefenseStrategy, CenterlineStrategy)) else None
 
 
 def _fork(algorithm: OpponentAlgorithm) -> OpponentAlgorithm:
@@ -147,6 +156,45 @@ class OracleOpponentModel:
             times.append(min((step + 1) * dt, horizon))
         return OracleRollout(BicyclePrediction(tuple(states), tuple(progress), tuple(times), tuple(offsets)),
                              tuple(modes), tuple(targets))
+
+
+class OracleOpponentSource:
+    """把模擬中各車當步更新前的快照提供給進攻策略；只讀取真實策略，不更新它們。"""
+
+    def __init__(self, prediction_configs: Mapping[str, BicyclePredictionConfig]) -> None:
+        self.model = OracleOpponentModel(prediction_configs)
+        self.snapshots: dict[str, OpponentSnapshot] = {}
+
+    def capture(
+        self, strategies: Mapping[str, VehicleStrategy], observations: Mapping[str, VehicleObservation],
+        time_seconds: float,
+    ) -> None:
+        """換上這一步的快照；不支援的車（例如進攻車）略過，真的被拿來預測時才報錯。"""
+        self.snapshots = {
+            vehicle_id: capture_opponent(strategy, observations[vehicle_id], time_seconds)
+            for vehicle_id, strategy in strategies.items() if _algorithm_of(strategy) is not None
+        }
+
+    def predict(
+        self,
+        vehicle_id: str,
+        rear: VehicleObservation,
+        plan: BicyclePrediction,
+        lag: float,
+        track: Track,
+        time_seconds: float,
+        horizon: float,
+        others: Sequence[tuple[VehicleObservation, BicyclePrediction]] = (),
+    ) -> OracleRollout:
+        """後車沿 plan（lag 為該軌跡上對應現在的時間）行駛時，指定前車的反應。"""
+        snapshot = self.snapshots.get(vehicle_id)
+        if snapshot is None:
+            raise ValueError(f"no oracle snapshot for {vehicle_id}: the opponent must be assigned defend or "
+                             "centerline, and StrategyManager must be given the same oracle source")
+        if snapshot.time_seconds != time_seconds:
+            raise ValueError(f"stale oracle snapshot for {vehicle_id}: captured at {snapshot.time_seconds:g} s, "
+                             f"used at {time_seconds:g} s")
+        return self.model.rollouts(snapshot, rear, [(plan, lag)], track, horizon, others)[0]
 
 
 def _observe(
