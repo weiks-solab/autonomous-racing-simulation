@@ -1,0 +1,1227 @@
+{
+ "leads_s": [
+  0.5,
+  1.0
+ ],
+ "oracle_0.65": {
+  "front_d_mae_gap_0_to_2m": [
+   0.0181,
+   0.0751
+  ],
+  "decisions": 984,
+  "min_body_clearance_m": {
+   "lowest": [
+    "pv-005",
+    0.0
+   ],
+   "median": 0.005
+  },
+  "first_lead_censored_median_s": 6.38,
+  "contacts": [
+   {
+    "episode": "pv-005",
+    "t": 9.14,
+    "steps": 3,
+    "attacker_d_0.5s_before_and_at": [
+     -0.34,
+     -0.29
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.22,
+     0.01
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.01,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.0,
+     -0.0
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-007",
+    "t": 4.26,
+    "steps": 3,
+    "attacker_d_0.5s_before_and_at": [
+     -0.2,
+     -0.2
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.34,
+     0.15
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.0,
+     0.0
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-010",
+    "t": 5.62,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     -0.53,
+     -0.27
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.03,
+     0.0
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.0,
+     -0.0
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-011",
+    "t": 8.08,
+    "steps": 1,
+    "attacker_d_0.5s_before_and_at": [
+     0.0,
+     -0.07
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.52,
+     0.3
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02
+    ],
+    "front_d_underestimate_m": [
+     0.038,
+     -0.001
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-013",
+    "t": 4.62,
+    "steps": 1,
+    "attacker_d_0.5s_before_and_at": [
+     0.45,
+     0.18
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.4,
+     0.35
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.09,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.015,
+     0.029
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-013",
+    "t": 7.74,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     -0.17,
+     -0.23
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.39,
+     0.14
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     -0.0,
+     -0.0
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-017",
+    "t": 6.86,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     -0.39,
+     -0.3
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.31,
+     -0.02
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.0,
+     0.0
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-019",
+    "t": 6.58,
+    "steps": 1,
+    "attacker_d_0.5s_before_and_at": [
+     -0.59,
+     -0.26
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.08,
+     -0.01
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.0,
+     -0.0
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   }
+  ]
+ },
+ "oracle_0.72": {
+  "front_d_mae_gap_0_to_2m": [
+   0.0293,
+   0.1112
+  ],
+  "decisions": 1076,
+  "min_body_clearance_m": {
+   "lowest": [
+    "pv-003",
+    0.016
+   ],
+   "median": 0.079
+  },
+  "first_lead_censored_median_s": 6.52,
+  "contacts": []
+ },
+ "oracle_0.75": {
+  "front_d_mae_gap_0_to_2m": [
+   0.0311,
+   0.1301
+  ],
+  "decisions": 1449,
+  "min_body_clearance_m": {
+   "lowest": [
+    "pv-017",
+    0.026
+   ],
+   "median": 0.079
+  },
+  "first_lead_censored_median_s": 6.79,
+  "contacts": []
+ },
+ "gp_0.65": {
+  "front_d_mae_gap_0_to_2m": [
+   0.0794,
+   0.1608
+  ],
+  "decisions": 1468,
+  "min_body_clearance_m": {
+   "lowest": [
+    "pv-006",
+    0.0
+   ],
+   "median": 0.016
+  },
+  "first_lead_censored_median_s": 7.56,
+  "contacts": [
+   {
+    "episode": "pv-006",
+    "t": 3.48,
+    "steps": 1,
+    "attacker_d_0.5s_before_and_at": [
+     -0.62,
+     -0.56
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.12,
+     -0.26
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.59,
+     0.02,
+     0.07,
+     0.0,
+     0.13
+    ],
+    "front_d_underestimate_m": [
+     0.079,
+     0.111
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-006",
+    "t": 5.48,
+    "steps": 3,
+    "attacker_d_0.5s_before_and_at": [
+     0.59,
+     0.58
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.13,
+     0.32
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.09,
+     0.0,
+     null,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.029,
+     0.236
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-010",
+    "t": 5.94,
+    "steps": 3,
+    "attacker_d_0.5s_before_and_at": [
+     -0.6,
+     -0.6
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.2,
+     -0.31
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.35,
+     0.11,
+     0.14,
+     0.18,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     -0.06,
+     -0.17
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-011",
+    "t": 9.38,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     -0.6,
+     -0.6
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.2,
+     -0.31
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.41,
+     0.04,
+     0.03,
+     0.93,
+     0.0,
+     0.7
+    ],
+    "front_d_underestimate_m": [
+     -0.027,
+     -0.085
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   },
+   {
+    "episode": "pv-014",
+    "t": 3.32,
+    "steps": 1,
+    "attacker_d_0.5s_before_and_at": [
+     0.36,
+     -0.05
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.37,
+     0.16
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.01,
+     0.5
+    ],
+    "front_d_underestimate_m": [
+     0.06,
+     -0.042
+    ],
+    "rho_predicted_vs_actual_at_0.3s": []
+   }
+  ]
+ },
+ "gp_0.72": {
+  "front_d_mae_gap_0_to_2m": [
+   0.0862,
+   0.1961
+  ],
+  "decisions": 3131,
+  "min_body_clearance_m": {
+   "lowest": [
+    "pv-002",
+    0.0
+   ],
+   "median": 0.02
+  },
+  "first_lead_censored_median_s": 11.23,
+  "contacts": [
+   {
+    "episode": "pv-002",
+    "t": 6.18,
+    "steps": 3,
+    "attacker_d_0.5s_before_and_at": [
+     0.48,
+     0.61
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.06,
+     0.28
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     5.2,
+     0.0,
+     1.26,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.073,
+     0.125
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.29,
+      1.13
+     ],
+     [
+      1.23,
+      1.08
+     ],
+     [
+      1.03,
+      1.06
+     ],
+     [
+      1.13,
+      1.03
+     ],
+     [
+      1.2,
+      1.0
+     ]
+    ]
+   },
+   {
+    "episode": "pv-002",
+    "t": 10.24,
+    "steps": 3,
+    "attacker_d_0.5s_before_and_at": [
+     0.68,
+     0.6
+    ],
+    "front_d_0.5s_before_and_at": [
+     0.16,
+     0.31
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     null,
+     null,
+     null,
+     null
+    ],
+    "front_d_underestimate_m": [
+     0.153,
+     0.261
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.02,
+      0.91
+     ],
+     [
+      0.97,
+      0.94
+     ],
+     [
+      0.88,
+      0.99
+     ],
+     [
+      0.98,
+      1.03
+     ],
+     [
+      1.19,
+      1.03
+     ]
+    ]
+   },
+   {
+    "episode": "pv-004",
+    "t": 5.5,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     0.27,
+     0.66
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.3,
+     0.51
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.635,
+     0.61
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.24,
+      1.82
+     ],
+     [
+      2.16,
+      1.6
+     ],
+     [
+      1.92,
+      1.36
+     ],
+     [
+      1.79,
+      1.13
+     ],
+     [
+      1.48,
+      0.97
+     ]
+    ]
+   },
+   {
+    "episode": "pv-008",
+    "t": 5.34,
+    "steps": 15,
+    "attacker_d_0.5s_before_and_at": [
+     0.22,
+     0.68
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.3,
+     0.38
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.492,
+     0.693
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.14,
+      1.88
+     ],
+     [
+      2.14,
+      1.75
+     ],
+     [
+      1.99,
+      1.56
+     ],
+     [
+      1.85,
+      1.34
+     ],
+     [
+      1.66,
+      1.11
+     ]
+    ]
+   },
+   {
+    "episode": "pv-008",
+    "t": 14.66,
+    "steps": 5,
+    "attacker_d_0.5s_before_and_at": [
+     0.14,
+     0.52
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.28,
+     0.26
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.11,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.283,
+     0.38
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.97,
+      1.59
+     ],
+     [
+      1.86,
+      1.42
+     ],
+     [
+      1.7,
+      1.24
+     ],
+     [
+      1.01,
+      1.09
+     ],
+     [
+      1.22,
+      0.98
+     ]
+    ]
+   },
+   {
+    "episode": "pv-009",
+    "t": 8.18,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     0.54,
+     0.65
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.01,
+     0.35
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     4.2,
+     0.0,
+     0.0,
+     4.7,
+     2.78
+    ],
+    "front_d_underestimate_m": [
+     0.157,
+     0.288
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.03,
+      1.21
+     ],
+     [
+      1.14,
+      1.13
+     ],
+     [
+      1.2,
+      1.04
+     ],
+     [
+      1.05,
+      1.01
+     ],
+     [
+      1.06,
+      1.0
+     ]
+    ]
+   },
+   {
+    "episode": "pv-014",
+    "t": 8.38,
+    "steps": 2,
+    "attacker_d_0.5s_before_and_at": [
+     0.11,
+     0.54
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.3,
+     0.32
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.18,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.444,
+     0.428
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.12,
+      1.72
+     ],
+     [
+      2.07,
+      1.55
+     ],
+     [
+      1.9,
+      1.35
+     ],
+     [
+      1.15,
+      1.17
+     ],
+     [
+      1.33,
+      1.04
+     ]
+    ]
+   },
+   {
+    "episode": "pv-017",
+    "t": 18.18,
+    "steps": 14,
+    "attacker_d_0.5s_before_and_at": [
+     0.19,
+     0.68
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.34,
+     0.38
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.533,
+     0.733
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.27,
+      1.98
+     ],
+     [
+      2.29,
+      1.84
+     ],
+     [
+      2.17,
+      1.64
+     ],
+     [
+      1.91,
+      1.42
+     ],
+     [
+      1.78,
+      1.18
+     ]
+    ]
+   }
+  ]
+ },
+ "gp_0.75": {
+  "front_d_mae_gap_0_to_2m": [
+   0.0924,
+   0.2158
+  ],
+  "decisions": 3924,
+  "min_body_clearance_m": {
+   "lowest": [
+    "pv-003",
+    0.0
+   ],
+   "median": 0.029
+  },
+  "first_lead_censored_median_s": 17.12,
+  "contacts": [
+   {
+    "episode": "pv-003",
+    "t": 11.1,
+    "steps": 5,
+    "attacker_d_0.5s_before_and_at": [
+     0.0,
+     0.64
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.34,
+     0.39
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     2.9,
+     2.26
+    ],
+    "front_d_underestimate_m": [
+     0.553,
+     0.509
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.16,
+      1.8
+     ],
+     [
+      1.98,
+      1.67
+     ],
+     [
+      1.97,
+      1.48
+     ],
+     [
+      1.63,
+      1.26
+     ],
+     [
+      1.5,
+      1.06
+     ]
+    ]
+   },
+   {
+    "episode": "pv-008",
+    "t": 5.28,
+    "steps": 11,
+    "attacker_d_0.5s_before_and_at": [
+     0.23,
+     0.68
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.28,
+     0.4
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.434,
+     0.611
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.91,
+      1.73
+     ],
+     [
+      1.88,
+      1.61
+     ],
+     [
+      1.75,
+      1.44
+     ],
+     [
+      1.59,
+      1.25
+     ],
+     [
+      1.53,
+      1.06
+     ]
+    ]
+   },
+   {
+    "episode": "pv-009",
+    "t": 11.12,
+    "steps": 6,
+    "attacker_d_0.5s_before_and_at": [
+     0.23,
+     0.63
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.27,
+     0.34
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.16,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.331,
+     0.381
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.0,
+      1.71
+     ],
+     [
+      1.91,
+      1.59
+     ],
+     [
+      1.74,
+      1.43
+     ],
+     [
+      1.58,
+      1.26
+     ],
+     [
+      1.4,
+      1.11
+     ],
+     [
+      1.23,
+      0.98
+     ]
+    ]
+   },
+   {
+    "episode": "pv-010",
+    "t": 16.66,
+    "steps": 5,
+    "attacker_d_0.5s_before_and_at": [
+     0.04,
+     0.6
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.39,
+     0.27
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.27,
+     0.03
+    ],
+    "front_d_underestimate_m": [
+     0.418,
+     0.353
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.12,
+      1.73
+     ],
+     [
+      2.06,
+      1.55
+     ],
+     [
+      1.9,
+      1.31
+     ],
+     [
+      1.65,
+      1.07
+     ],
+     [
+      1.46,
+      0.91
+     ]
+    ]
+   },
+   {
+    "episode": "pv-013",
+    "t": 6.84,
+    "steps": 6,
+    "attacker_d_0.5s_before_and_at": [
+     0.4,
+     0.58
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.16,
+     0.3
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     1.3,
+     0.0,
+     0.0,
+     1.53,
+     0.07
+    ],
+    "front_d_underestimate_m": [
+     0.193,
+     0.212
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.72,
+      1.53
+     ],
+     [
+      1.64,
+      1.39
+     ],
+     [
+      1.52,
+      1.26
+     ],
+     [
+      1.34,
+      1.13
+     ],
+     [
+      1.04,
+      1.02
+     ]
+    ]
+   },
+   {
+    "episode": "pv-014",
+    "t": 12.0,
+    "steps": 6,
+    "attacker_d_0.5s_before_and_at": [
+     0.09,
+     0.65
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.35,
+     0.33
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.402,
+     0.339
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.16,
+      1.88
+     ],
+     [
+      2.09,
+      1.73
+     ],
+     [
+      1.92,
+      1.52
+     ],
+     [
+      1.7,
+      1.29
+     ],
+     [
+      1.47,
+      1.05
+     ]
+    ]
+   },
+   {
+    "episode": "pv-014",
+    "t": 20.2,
+    "steps": 5,
+    "attacker_d_0.5s_before_and_at": [
+     0.04,
+     0.52
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.34,
+     0.28
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.17,
+     1.13,
+     0.25,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.345,
+     0.309
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.97,
+      1.57
+     ],
+     [
+      1.91,
+      1.42
+     ],
+     [
+      1.77,
+      1.26
+     ],
+     [
+      1.07,
+      1.11
+     ],
+     [
+      1.34,
+      0.99
+     ]
+    ]
+   },
+   {
+    "episode": "pv-015",
+    "t": 6.2,
+    "steps": 13,
+    "attacker_d_0.5s_before_and_at": [
+     0.02,
+     0.67
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.38,
+     0.38
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.567,
+     0.659
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      2.07,
+      1.96
+     ],
+     [
+      2.21,
+      1.89
+     ],
+     [
+      2.1,
+      1.71
+     ],
+     [
+      1.9,
+      1.45
+     ],
+     [
+      1.65,
+      1.18
+     ],
+     [
+      1.6,
+      0.94
+     ]
+    ]
+   },
+   {
+    "episode": "pv-015",
+    "t": 17.64,
+    "steps": 4,
+    "attacker_d_0.5s_before_and_at": [
+     0.03,
+     0.51
+    ],
+    "front_d_0.5s_before_and_at": [
+     -0.33,
+     0.26
+    ],
+    "chosen_soft_cost_0.6_to_0.3s_before": [
+     0.0,
+     0.0,
+     0.0,
+     0.55,
+     0.0
+    ],
+    "front_d_underestimate_m": [
+     0.294,
+     0.344
+    ],
+    "rho_predicted_vs_actual_at_0.3s": [
+     [
+      1.98,
+      1.66
+     ],
+     [
+      1.94,
+      1.51
+     ],
+     [
+      1.82,
+      1.35
+     ],
+     [
+      1.67,
+      1.19
+     ],
+     [
+      1.06,
+      1.05
+     ]
+    ]
+   }
+  ]
+ }
+}

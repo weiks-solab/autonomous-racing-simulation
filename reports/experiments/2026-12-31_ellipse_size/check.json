@@ -1,0 +1,14 @@
+{
+  "repeat": {
+    "oracle/pv-007": true,
+    "oracle/pv-013": true,
+    "gp/pv-006": true
+  },
+  "runs": {
+    "oracle_0.72": 21,
+    "oracle_0.75": 21,
+    "gp_0.72": 21,
+    "gp_0.75": 21
+  },
+  "settings_differences": []
+}
