@@ -1,0 +1,18 @@
+{
+  "runs": {
+    "r1": 21,
+    "r2": 21,
+    "r4": 21,
+    "r8": 21,
+    "r16": 21
+  },
+  "r1_vs_rollout_2x2": {
+    "compared": 21,
+    "identical": 21
+  },
+  "settings_differences": [],
+  "replay_without_oracle": {
+    "compared": 105,
+    "identical": 105
+  }
+}

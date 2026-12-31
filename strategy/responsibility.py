@@ -38,9 +38,15 @@ leader 懲罰不分形狀，仍以 r_col 的圓計算。
 之後的點改算侵入 e_k = max(0, 1 − ρ_k)，ρ_k 是以避撞範圍正規化的中心距離（g_k = c²(ρ_k² − 1)，
 c 為 shape="ellipse" 的 b 或圓形的 r_col）。回傳未加權的 soft_penalty = (1/N)·Σ_{t_k>hard_horizon} e_k²，
 N 為 k≥1 的點數，等於 ∫e²dt / T；由策略乘上權重加入成本。
+
+時間加權（soft_time_ratio = r，預設 1 為上式）：soft_penalty = (1/N)·Σ γ(t_k)·e_k²，越接近當下的侵入權重越大。
+    τ_k = (t_k − t_first)/(t_last − t_first)，γ(t_k) = r^(−τ_k) / mean(r^(−τ))
+t_first、t_last 是軟段實際的第一個與最後一個時間點，平均取整個軟段（含未侵入的點），所以 γ 的平均為 1、
+首尾倍率為 r，整段都同樣侵入時總懲罰與 r=1 相同。
 """
 
 from dataclasses import dataclass
+import math
 from typing import Sequence
 
 import numpy as np
@@ -253,6 +259,22 @@ def intrusion(values: NDArray[np.float64], config: ResponsibilityConfig) -> NDAr
     return np.maximum(1.0 - rho, 0.0)
 
 
+def soft_time_weights(times: ArrayLike, ratio: float) -> NDArray[np.float64]:
+    """軟段各時間點（遞增）的權重 γ：指數遞減、平均為 1、首尾倍率為 ratio。
+
+    只看傳入的實際時間，最後一步較短時也正確。沒有軟段時回傳空陣列；只有一個時間點時沒有遠近之分，權重為 1。
+    """
+    times = np.asarray(times, dtype=float)
+    if not math.isfinite(ratio) or ratio < 1.0:
+        raise ValueError(f"soft time ratio must be finite and at least 1 (got {ratio!r})")
+    if times.ndim != 1 or np.any(np.diff(times) <= 0.0):
+        raise ValueError("soft time weights require one-dimensional, strictly increasing times")
+    if ratio == 1.0 or len(times) < 2:
+        return np.ones(len(times))
+    raw = ratio ** -((times - times[0]) / (times[-1] - times[0]))
+    return raw / raw.mean()
+
+
 def staged_violation(
     times: Sequence[float],
     own_states: Sequence[VehicleState],
@@ -260,8 +282,12 @@ def staged_violation(
     others: Sequence[PairPrediction],
     config: ResponsibilityConfig,
     hard_horizon: float,
+    soft_time_ratio: float = 1.0,
 ) -> tuple[PredictedCollision | None, float]:
-    """負責的對象：0 < t ≤ hard_horizon 違反即剔除（最早者，同時間依 ID）；之後累計侵入平方。不套 ℓ。"""
+    """負責的對象：0 < t ≤ hard_horizon 違反即剔除（最早者，同時間依 ID）；之後累計侵入平方。不套 ℓ。
+
+    soft_time_ratio 為軟段最近與最遠時間點的懲罰倍率，1 表示不分遠近。
+    """
     if len(times) != len(own_states):
         raise ValueError("times and own_states must have the same length")
     times = np.asarray(times, dtype=float)
@@ -269,6 +295,8 @@ def staged_violation(
     hard = future & (times <= hard_horizon + 1e-9)
     soft = future & ~hard
     count = int(np.sum(future))
+    weights = np.zeros(len(times))
+    weights[soft] = soft_time_weights(times[soft], soft_time_ratio)
     earliest: PredictedCollision | None = None
     penalty = 0.0
     for other in sorted(others, key=lambda item: item.vehicle_id):
@@ -280,7 +308,7 @@ def staged_violation(
                 earliest = PredictedCollision(other.vehicle_id, time, kind="responsibility")
             continue
         depth = np.where(soft, intrusion(values, config), 0.0)
-        penalty += float(np.sum(depth**2)) / count if count else 0.0
+        penalty += float(np.sum(weights * depth**2)) / count if count else 0.0
     return earliest, penalty
 
 
@@ -291,15 +319,17 @@ def evaluate_responsibility(
     others: Sequence[PairPrediction],
     config: ResponsibilityConfig,
     hard_horizon: float | None = None,
+    soft_time_ratio: float = 1.0,
 ) -> ResponsibilityResult:
     """依設定分配責任：負責的對象硬剔除，不負責的對象只計 leader 懲罰。
 
-    hard_horizon 不為 None 時（需 overlap_rule），負責的對象只在 hard_horizon 內硬剔除，之後改計 soft_penalty。
+    hard_horizon 不為 None 時（需 overlap_rule），負責的對象只在 hard_horizon 內硬剔除，之後改計 soft_penalty；
+    soft_time_ratio 只影響 soft_penalty 的時間權重。
     """
     if hard_horizon is not None and not config.overlap_rule:
         raise ValueError("hard_horizon requires ResponsibilityConfig.overlap_rule=True")
     if config.overlap_rule:
-        return _evaluate_overlap_rule(times, own_states, own_geometry, others, config, hard_horizon)
+        return _evaluate_overlap_rule(times, own_states, own_geometry, others, config, hard_horizon, soft_time_ratio)
     if not config.leader_soft:
         return ResponsibilityResult(first_responsibility_violation(
             times, own_states, own_geometry, others, config,
@@ -331,6 +361,7 @@ def _evaluate_overlap_rule(
     others: Sequence[PairPrediction],
     config: ResponsibilityConfig,
     hard_horizon: float | None = None,
+    soft_time_ratio: float = 1.0,
 ) -> ResponsibilityResult:
     """重疊中或自車在後：負責（‖Δc‖≥r_col，不套 ℓ）；自車完全在前：只計懲罰。"""
     responsible, free = [], []
@@ -346,5 +377,6 @@ def _evaluate_overlap_rule(
             ),
             leader,
         )
-    violation, soft = staged_violation(times, own_states, own_geometry, responsible, config, hard_horizon)
+    violation, soft = staged_violation(
+        times, own_states, own_geometry, responsible, config, hard_horizon, soft_time_ratio)
     return ResponsibilityResult(violation, leader, soft)

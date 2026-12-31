@@ -25,6 +25,10 @@ def require_nonnegative(config: object, *names: str) -> None:
            "non-negative and finite")
 
 
+def require_at_least_one(config: object, *names: str) -> None:
+    _check(config, names, lambda value: math.isfinite(value) and value >= 1.0, "finite and at least 1")
+
+
 def require_finite_values(config: object, *names: str) -> None:
     """欄位是數值序列，例如 candidate_offsets。"""
     _check(config, names, lambda values: all(math.isfinite(value) for value in values),

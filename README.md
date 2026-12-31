@@ -1021,10 +1021,12 @@ relative_overtake 及繼承它的 interaction／rollout／paper_rollout_overtake
 ρ_k = √(1 + g_k / c²)        c = ellipse_lateral（shape="ellipse"）或 r_col（circle）；g 不套 ℓ
 e_k = max(0, 1 − ρ_k)         避撞範圍的侵入；橢圓 0.65／0.45 m 時 e≈0.1 起碰撞框重疊
 0 < t_k ≤ hard_horizon：      負責的對象 g_k < 0 即剔除（同原本）
-t_k > hard_horizon：          不剔除，J 加 soft_violation_weight · (1/N) Σ e_k²，N = 時域內 k≥1 的點數
+t_k > hard_horizon：          不剔除，J 加 soft_violation_weight · (1/N) Σ γ_k e_k²，N = 時域內 k≥1 的點數
+γ_k = r^(−τ_k) / mean(r^(−τ))  r = soft_time_ratio，τ 由軟段第一點 0 到最後一點 1；r=1 時 γ=1
 ```
 
 - `hard_horizon=None`：整個時域硬剔除，與原本完全相同。
+- `soft_time_ratio`（預設 1）：軟段最近與最遠時間點的懲罰倍率，整段平均權重固定為 1。大於 1 時近期侵入加重、遠期減輕；20 組實驗（Oracle 逐條，r＝2～16）沒有使後車提前避讓，見[實驗紀錄](reports/experiments/2026-12-31_soft_time_weight/README.md)。
 - 不負責的對象（自車已完全領先）仍只計 leader 懲罰。interaction_overtake 的 ±kσ 邊界軌跡也只在硬段剔除。
 - 候選圖的成本項顯示 `soft_violation`，決策說明多 `soft=`。
 - main 在 ⑤-4 只給 paper_rollout_overtake 設定，預設 `hard_horizon=None`。改成 0.3 或 0.5 即啟用，權重見 `soft_violation_weight`。

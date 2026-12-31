@@ -10,7 +10,7 @@ from core.pure_pursuit import validate_speed_limit
 from core.track import Track
 from core.track_geometry import TrackPosition, signed_longitudinal_gap, track_length
 from core.validation import (
-    require_finite_values, require_nonnegative, require_nonnegative_values, require_positive,
+    require_at_least_one, require_finite_values, require_nonnegative, require_nonnegative_values, require_positive,
 )
 from strategy.base import CandidatePath, CandidateSnapshot, GpPredictionSnapshot, StrategyDecision
 from strategy.bicycle_prediction import (
@@ -67,6 +67,8 @@ class RelativeOvertakingConfig:
     hard_horizon: float | None = None
     # m；分段避撞的侵入成本權重，hard_horizon 為 None 時不使用。
     soft_violation_weight: float = 0.0
+    # 無單位，≥1；軟段最近與最遠時間點的懲罰倍率 r，侵入平方乘上平均為 1 的指數時間權重。1 表示不分遠近（原本的作法）。
+    soft_time_ratio: float = 1.0
 
     def __post_init__(self) -> None:
         if self.responsibility is not None and not isinstance(
@@ -80,6 +82,7 @@ class RelativeOvertakingConfig:
                             "soft_violation_weight")
         if self.hard_horizon is not None:
             require_positive(self, "hard_horizon")
+        require_at_least_one(self, "soft_time_ratio")
         require_finite_values(self, "candidate_offsets")
         require_nonnegative_values(self, "extra_speed_candidate_deltas")
         check_target_count(self.lateral_target_count)
@@ -338,7 +341,7 @@ class RelativeOvertakingStrategy:
         )
         return evaluate_responsibility(
             prediction.times, prediction.states, vehicle.geometry, pairs, config,
-            hard_horizon=self.config.hard_horizon,
+            hard_horizon=self.config.hard_horizon, soft_time_ratio=self.config.soft_time_ratio,
         )
 
     def _pair_uncertainty(

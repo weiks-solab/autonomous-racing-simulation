@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### 分段避撞的軟懲罰可依時間加權（預設不加權，既有行為不變）
+
+- `RelativeOvertakingConfig` 新增 `soft_time_ratio`（≥ 1，預設 1）：軟段最近與最遠時間點的懲罰倍率。侵入平方乘上指數遞減、平均為 1 的權重；硬剔除不變。main.py ⑤-4 可直接修改。
+- 權重由 `strategy/responsibility.py` 的 `soft_time_weights()` 依實際時間格點計算；沒有軟段、只有一個軟段時間點、最後一步較短時都有定義。
+- 核對：倍率 1 的閉迴路 21 場與 `860489c` 逐步相同。20 組實驗沒有一致改善，見[紀錄](reports/experiments/2026-12-31_soft_time_weight/README.md)。
+- `tests/test_responsibility.py` 新增 8 項。全套 551 項，9 項失敗，與修改前相同。
+
 ### Oracle 支援逐條候選推演，並以批次計算加速（預設仍為共用推演，推演結果不變）
 
 - main.py ⑤-4 新增 `OPPONENT_ROLLOUT`（`"shared"`／`"per_candidate"`，GP 與 Oracle 共用）與 `ORACLE_BATCH`（預設 True）。

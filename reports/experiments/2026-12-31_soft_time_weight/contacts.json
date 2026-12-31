@@ -1,0 +1,255 @@
+{
+ "r1": [
+  {
+   "episode": "pv-002",
+   "t": 6.12,
+   "steps": 1,
+   "along_m": -0.481,
+   "across_m": 0.38,
+   "yaw_diff_deg": -19.7,
+   "rho": 1.012,
+   "rho_min_during": 1.012,
+   "rho_original": 1.123,
+   "speed_diff": -1.15,
+   "center_gap_at_decision": 0.608,
+   "attacker_responsible": true,
+   "defender_responsible": false,
+   "responsible_share_last_0.5s": 1.0,
+   "last_mode": "attack",
+   "last_target_d": 0.6,
+   "last_speed_limit": 3.3614736358004587,
+   "targets_last_0.5s": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "no_feasible_last_0.5s": 0,
+   "inside_ellipse_before_contact_s": null,
+   "predicted_rho_at_contact": 1.012,
+   "predicted_across_m": 0.38,
+   "predicted_along_m": -0.481,
+   "plan_min_rho_0.3s": [
+    1.005,
+    1.001,
+    1.012,
+    1.012,
+    1.005,
+    1.005,
+    1.005,
+    1.005
+   ],
+   "defender_mode": [
+    "defend",
+    0.6
+   ]
+  },
+  {
+   "episode": "pv-018",
+   "t": 4.04,
+   "steps": 7,
+   "along_m": -0.389,
+   "across_m": 0.39,
+   "yaw_diff_deg": -22.5,
+   "rho": 0.949,
+   "rho_min_during": 0.888,
+   "rho_original": 1.053,
+   "speed_diff": -0.84,
+   "center_gap_at_decision": 0.596,
+   "attacker_responsible": true,
+   "defender_responsible": true,
+   "responsible_share_last_0.5s": 1.0,
+   "last_mode": "no_feasible_path",
+   "last_target_d": 0.6,
+   "last_speed_limit": 0.8981444811163186,
+   "targets_last_0.5s": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "no_feasible_last_0.5s": 5,
+   "inside_ellipse_before_contact_s": 0.0,
+   "predicted_rho_at_contact": 0.949,
+   "predicted_across_m": 0.39,
+   "predicted_along_m": -0.389,
+   "plan_min_rho_0.3s": [
+    1.482,
+    1.296,
+    1.058,
+    1.014,
+    0.888,
+    0.888,
+    0.888,
+    0.888,
+    0.888
+   ],
+   "defender_mode": [
+    "defend",
+    -0.6
+   ]
+  }
+ ],
+ "r2": [],
+ "r4": [
+  {
+   "episode": "pv-016",
+   "t": 4.96,
+   "steps": 1,
+   "along_m": -0.447,
+   "across_m": 0.409,
+   "yaw_diff_deg": -28.0,
+   "rho": 1.027,
+   "rho_min_during": 1.027,
+   "rho_original": 1.14,
+   "speed_diff": -1.15,
+   "center_gap_at_decision": 0.676,
+   "attacker_responsible": true,
+   "defender_responsible": false,
+   "responsible_share_last_0.5s": 1.0,
+   "last_mode": "attack",
+   "last_target_d": 0.6,
+   "last_speed_limit": 0.0,
+   "targets_last_0.5s": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "no_feasible_last_0.5s": 0,
+   "inside_ellipse_before_contact_s": null,
+   "predicted_rho_at_contact": 1.027,
+   "predicted_across_m": 0.409,
+   "predicted_along_m": -0.447,
+   "plan_min_rho_0.3s": [
+    1.173,
+    1.033,
+    1.105,
+    1.049,
+    1.022,
+    1.021,
+    1.021,
+    1.021,
+    1.021
+   ],
+   "defender_mode": [
+    "defend",
+    0.6
+   ]
+  }
+ ],
+ "r8": [
+  {
+   "episode": "pv-004",
+   "t": 3.54,
+   "steps": 9,
+   "along_m": -0.409,
+   "across_m": 0.365,
+   "yaw_diff_deg": -15.7,
+   "rho": 0.925,
+   "rho_min_during": 0.899,
+   "rho_original": 1.026,
+   "speed_diff": -0.74,
+   "center_gap_at_decision": 0.577,
+   "attacker_responsible": true,
+   "defender_responsible": true,
+   "responsible_share_last_0.5s": 1.0,
+   "last_mode": "no_feasible_path",
+   "last_target_d": 0.6,
+   "last_speed_limit": 1.267041771505129,
+   "targets_last_0.5s": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "no_feasible_last_0.5s": 5,
+   "inside_ellipse_before_contact_s": 0.02,
+   "predicted_rho_at_contact": 0.925,
+   "predicted_across_m": 0.365,
+   "predicted_along_m": -0.409,
+   "plan_min_rho_0.3s": [
+    1.591,
+    1.273,
+    1.036,
+    0.925,
+    0.899,
+    0.899,
+    0.899,
+    0.899
+   ],
+   "defender_mode": [
+    "defend",
+    -0.2
+   ]
+  }
+ ],
+ "r16": [
+  {
+   "episode": "pv-011",
+   "t": 4.5,
+   "steps": 1,
+   "along_m": -0.468,
+   "across_m": 0.337,
+   "yaw_diff_deg": -9.1,
+   "rho": 0.936,
+   "rho_min_during": 0.936,
+   "rho_original": 1.039,
+   "speed_diff": -1.01,
+   "center_gap_at_decision": 0.577,
+   "attacker_responsible": true,
+   "defender_responsible": true,
+   "responsible_share_last_0.5s": 1.0,
+   "last_mode": "no_feasible_path",
+   "last_target_d": 0.6,
+   "last_speed_limit": 1.3034069442739042,
+   "targets_last_0.5s": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "no_feasible_last_0.5s": 5,
+   "inside_ellipse_before_contact_s": 0.02,
+   "predicted_rho_at_contact": 0.937,
+   "predicted_across_m": 0.337,
+   "predicted_along_m": -0.468,
+   "plan_min_rho_0.3s": [
+    1.403,
+    1.133,
+    1.008,
+    0.937,
+    0.937,
+    0.937,
+    0.937,
+    0.937
+   ],
+   "defender_mode": [
+    "defend",
+    -0.4
+   ]
+  }
+ ]
+}

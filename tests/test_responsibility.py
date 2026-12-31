@@ -10,6 +10,7 @@ import numpy as np
 from core.track import Track
 from core.vehicle_geometry import VehicleGeometry
 from core.vehicle_state import VehicleState
+from strategy.bicycle_prediction import rollout_times
 from strategy.collision_check import PredictedCollision
 from strategy.defending import CostBasedDefenseStrategy, DefenseConfig
 from strategy.defense_conditions import predict_rear
@@ -19,6 +20,7 @@ from strategy.responsibility import (
     PairPrediction, PositionUncertainty, ResponsibilityConfig, ResponsibilityResult, body_centers,
     center_gap_now, collision_length, ellipse_clearance, evaluate_responsibility,
     first_responsibility_violation, intrusion, leader_penalty, responsibility_bound, responsibility_constraint,
+    soft_time_weights,
 )
 from tests.test_bicycle_prediction import observation as bicycle_observation, prediction_config
 from tests.test_defending_strategy import observation as defense_observation
@@ -307,6 +309,109 @@ class StagedResponsibilityTests(unittest.TestCase):
             evaluate_responsibility(self.times, own, GEOMETRY, (self.closing(),), CONFIG, hard_horizon=0.2)
 
 
+class SoftTimeWeightTests(unittest.TestCase):
+    """軟懲罰的時間加權：γ(t) = r^(−τ) / mean(r^(−τ))，平均為 1、首尾倍率為 r、遞減。"""
+
+    # (預測時域, 時間步, 硬剔除時間)；含不能整除的時域（最後一步較短）。
+    GRIDS = ((1.0, 0.02, 0.3), (1.5, 0.05, 0.3), (0.8, 0.02, 0.5), (0.9, 0.03, 0.2), (1.0, 0.03, 0.3), (2.0, 0.1, 0.75))
+    RATIOS = (1.0, 2.0, 4.0, 8.0, 16.0)
+
+    @staticmethod
+    def constant_intrusion(times, ratio, hard_horizon, center_gap=0.48) -> ResponsibilityResult:
+        """整段中心距離固定（ρ=0.8，e=0.2）；硬段另外拉開，避免被剔除。"""
+        gaps = [2.0 if time <= hard_horizon + 1e-9 else center_gap for time in times]
+        other = PairPrediction("front", GEOMETRY, tuple(VehicleState(x, 0.0, 0.0, 0.0) for x in gaps), np.array(gaps))
+        return evaluate_responsibility(times, straight_states(0.0, 0.0, len(times)), GEOMETRY, (other,), OVERLAP,
+                                       hard_horizon=hard_horizon, soft_time_ratio=ratio)
+
+    def test_mean_is_one_and_the_ends_differ_by_the_ratio(self) -> None:
+        for horizon, step, hard in self.GRIDS:
+            soft = np.array([time for time in rollout_times(horizon, step) if time > hard + 1e-9])
+            for ratio in self.RATIOS:
+                with self.subTest(horizon=horizon, step=step, hard=hard, ratio=ratio):
+                    weights = soft_time_weights(soft, ratio)
+                    self.assertAlmostEqual(float(weights.mean()), 1.0, places=12)
+                    self.assertAlmostEqual(float(weights[0] / weights[-1]), ratio, places=9)
+                    if ratio == 1.0:
+                        self.assertTrue(np.all(weights == 1.0))
+                    else:
+                        self.assertTrue(np.all(np.diff(weights) < 0.0))
+                        # 指數形式：每過相同時間，權重乘上相同倍率。
+                        np.testing.assert_allclose(np.diff(np.log(weights)) / np.diff(soft),
+                                                   -math.log(ratio) / (soft[-1] - soft[0]))
+
+    def test_uneven_last_step_uses_the_actual_times(self) -> None:
+        # 手算：τ = 0、0.8、1，r = 4。
+        weights = soft_time_weights((0.4, 0.8, 0.9), 4.0)
+        raw = np.array((1.0, 4.0**-0.8, 0.25))
+        np.testing.assert_allclose(weights, raw / raw.mean())
+
+    def test_no_soft_points_or_a_single_one(self) -> None:
+        self.assertEqual(soft_time_weights((), 8.0).shape, (0,))
+        np.testing.assert_array_equal(soft_time_weights((0.7,), 8.0), (1.0,))
+        times = (0.0, 0.1, 0.2, 0.3, 0.4)
+        # 硬段涵蓋整個時域：沒有軟段，懲罰為 0。
+        self.assertEqual(self.constant_intrusion(times, 8.0, 0.4), ResponsibilityResult(None))
+        # 軟段只剩一點：各倍率都等於原本的 e²/N。
+        for ratio in self.RATIOS:
+            self.assertAlmostEqual(self.constant_intrusion(times, ratio, 0.3).soft_penalty, 0.2**2 / 4)
+
+    def test_constant_intrusion_keeps_the_original_total(self) -> None:
+        for horizon, step, hard in self.GRIDS:
+            times = rollout_times(horizon, step)
+            plain = self.constant_intrusion(times, 1.0, hard).soft_penalty
+            self.assertGreater(plain, 0.0)
+            for ratio in self.RATIOS:
+                with self.subTest(horizon=horizon, step=step, hard=hard, ratio=ratio):
+                    self.assertAlmostEqual(self.constant_intrusion(times, ratio, hard).soft_penalty, plain, places=12)
+
+    def test_the_same_intrusion_costs_more_when_it_is_closer(self) -> None:
+        times = rollout_times(1.0, 0.02)
+
+        def penalty(center: float, ratio: float) -> float:
+            """在 center 前後 0.05 s 內侵入（e=0.2），其餘時間淨空。"""
+            gaps = [0.48 if abs(time - center) <= 0.05 + 1e-9 else 2.0 for time in times]
+            other = PairPrediction("front", GEOMETRY, tuple(VehicleState(x, 0.0, 0.0, 0.0) for x in gaps), np.array(gaps))
+            return evaluate_responsibility(times, straight_states(0.0, 0.0, len(times)), GEOMETRY, (other,), OVERLAP,
+                                           hard_horizon=0.3, soft_time_ratio=ratio).soft_penalty
+
+        centers = (0.9, 0.7, 0.5, 0.4)
+        plain = [penalty(center, 1.0) for center in centers]
+        np.testing.assert_allclose(plain, plain[0])
+        for ratio in self.RATIOS[1:]:
+            weighted = [penalty(center, ratio) for center in centers]
+            self.assertTrue(all(b > a for a, b in zip(weighted, weighted[1:])))
+            self.assertLess(weighted[0], plain[0])     # 遠期比原版輕
+            self.assertGreater(weighted[-1], plain[-1])  # 近期比原版重
+
+    def test_ratio_does_not_change_the_hard_part_and_defaults_to_the_original(self) -> None:
+        times = (0.0, 0.1, 0.2, 0.3, 0.4)
+        xs = (1.5, 1.0, 0.9, 0.48, 0.3)
+        other = PairPrediction("front", GEOMETRY, tuple(VehicleState(x, 0.0, 0.0, 0.0) for x in xs), np.array(xs))
+        own = straight_states(0.0, 0.0, 5)
+        for hard in (None, 0.2, 0.3):
+            default = evaluate_responsibility(times, own, GEOMETRY, (other,), OVERLAP, hard_horizon=hard)
+            self.assertEqual(default, evaluate_responsibility(times, own, GEOMETRY, (other,), OVERLAP,
+                                                              hard_horizon=hard, soft_time_ratio=1.0))
+            weighted = evaluate_responsibility(times, own, GEOMETRY, (other,), OVERLAP, hard_horizon=hard,
+                                               soft_time_ratio=4.0)
+            self.assertEqual(weighted.violation, default.violation)
+        # 手算：軟段兩點 t=0.3、0.4，γ = (1.6, 0.4)；(1.6·0.04 + 0.4·0.25)/4 = 0.041。
+        staged = evaluate_responsibility(times, own, GEOMETRY, (other,), OVERLAP, hard_horizon=0.2, soft_time_ratio=4.0)
+        self.assertAlmostEqual(staged.soft_penalty, 0.041)
+
+    def test_invalid_inputs_are_rejected(self) -> None:
+        for ratio in (0.0, 0.5, -2.0, math.nan, math.inf):
+            with self.subTest(ratio=ratio):
+                with self.assertRaises(ValueError):
+                    soft_time_weights((0.4, 0.5), ratio)
+                with self.assertRaises(ValueError):
+                    RelativeOvertakingConfig(soft_time_ratio=ratio)
+        for times in ((0.5, 0.4), (0.4, 0.4), ((0.4, 0.5),)):
+            with self.subTest(times=times), self.assertRaises(ValueError):
+                soft_time_weights(times, 2.0)
+
+
 class RelativeOvertakingResponsibilityTests(unittest.TestCase):
     def setUp(self) -> None:
         self.track = Track(np.array(((0, 0), (100, 0), (100, 100), (0, 100))), width=2.0)
@@ -440,6 +545,35 @@ class RelativeOvertakingResponsibilityTests(unittest.TestCase):
         _, free = center(self.strategy(replace(config, hard_horizon=0.3)))
         self.assertTrue(free.feasible)
         self.assertEqual(free.soft_violation_cost, 0.0)
+
+    def test_soft_time_ratio_follows_the_configured_horizon(self) -> None:
+        ego = bicycle_observation(self.track, "ego", 20.0, 0.0, 6.0)
+        front = bicycle_observation(self.track, "front", 22.5, 0.0, 3.0)
+        config = replace(self.config, responsibility=OVERLAP, soft_violation_weight=10.0)
+        self.assertEqual(config.soft_time_ratio, 1.0)
+        for horizon, hard in ((0.8, 0.3), (1.0, 0.45), (0.95, 0.2)):
+            with self.subTest(horizon=horizon, hard=hard):
+                costs = {}
+                for ratio in (None, 1.0, 8.0):
+                    extra = {} if ratio is None else {"soft_time_ratio": ratio}
+                    strategy = self.strategy(replace(config, prediction_horizon=horizon, hard_horizon=hard, **extra))
+                    strategy.update(ego, (front,), self.track, 0.0)
+                    center = next(item for item in strategy.last_candidates if item.maneuver.target_d == 0.0)
+                    self.assertTrue(center.feasible)
+                    costs[ratio] = center.soft_violation_cost
+                self.assertEqual(costs[None], costs[1.0])
+                # 前車越來越近，侵入集中在時域後段：加權後比原版輕，但不為 0。
+                self.assertGreater(costs[8.0], 0.0)
+                self.assertLess(costs[8.0], costs[1.0])
+                times = np.asarray(center.prediction.times)
+                pair = PairPrediction(
+                    "front", front.geometry, strategy.last_other_predictions["front"].states,
+                    strategy._relative_progress(ego, front, center.prediction, 400.0))
+                depth = intrusion(responsibility_constraint(
+                    center.prediction.states, ego.geometry, pair, OVERLAP, use_bound=False), OVERLAP)
+                soft = times > hard + 1e-9
+                expected = 10.0 * np.sum(soft_time_weights(times[soft], 8.0) * depth[soft]**2) / (len(times) - 1)
+                self.assertAlmostEqual(costs[8.0], float(expected))
 
     def test_staged_avoidance_settings_are_validated(self) -> None:
         for kwargs in ({"hard_horizon": 0.0}, {"hard_horizon": -0.3}, {"hard_horizon": math.nan},

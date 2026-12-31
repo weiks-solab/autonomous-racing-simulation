@@ -1,0 +1,8263 @@
+{
+"r1": [
+{
+"episode": "pv-002",
+"no_feasible_t": 5.1,
+"risk_accepted_from_s": 4.38,
+"warning_s": 0.72,
+"first_seen_intrusion_in_s": 0.98,
+"depth_first_seen": 0.00342,
+"commit": {
+"t": 3.9,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.0271,
+"soft_cost": 0.0194,
+"feasible": 11,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": null,
+"accepted_decisions": 14,
+"timeline": [
+{
+"t": 3.9,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 11,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.787,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.0271,
+"soft_cost": 0.0194,
+"soft_cost_r1": 0.0194,
+"total_cost": 0.0452,
+"clean_margin": 3.6199,
+"factor_to_change": 187.296,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.96,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7481,
+"first_intrusion_in_s": 0.34,
+"max_depth": 0.0271,
+"soft_cost": 0.0194,
+"soft_cost_r1": 0.0194,
+"total_cost": -0.1626,
+"clean_margin": 3.6215,
+"factor_to_change": 159.746,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.02,
+"target_d": 0.6,
+"speed_limit": 3.35,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.7108,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.2394,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+3.35192
+]
+},
+{
+"t": 4.08,
+"target_d": 0.6,
+"speed_limit": 3.35,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.6763,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.4306,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+3.35279
+]
+},
+{
+"t": 4.14,
+"target_d": 0.6,
+"speed_limit": 3.35,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.6487,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.7692,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+3.35359
+]
+},
+{
+"t": 4.2,
+"target_d": 0.6,
+"speed_limit": 3.35,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.6266,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 4.223,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+3.35432
+]
+},
+{
+"t": 4.26,
+"target_d": 0.6,
+"speed_limit": 3.35,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.6098,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 4.6916,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+3.35498
+]
+},
+{
+"t": 4.32,
+"target_d": 0.6,
+"speed_limit": 3.36,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.5987,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 5.1168,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+3.35559
+]
+},
+{
+"t": 4.38,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5946,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -0.5437,
+"clean_margin": 2.0914,
+"factor_to_change": 26474.557,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.44,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 8,
+"feasible_targets": [
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5935,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -0.9604,
+"clean_margin": 1.9812,
+"factor_to_change": 25079.494,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.5,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 12,
+"feasible_targets": [
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5874,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -1.451,
+"clean_margin": 2.0367,
+"factor_to_change": 25781.772,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.56,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 16,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5758,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -1.8716,
+"clean_margin": 5.2539,
+"factor_to_change": 66505.57,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.62,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 16,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5589,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -2.2989,
+"clean_margin": 12.3761,
+"factor_to_change": 156660.38,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.68,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 16,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5373,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -2.7333,
+"clean_margin": 4.2822,
+"factor_to_change": 54206.203,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.74,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 15,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.5124,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -3.2589,
+"clean_margin": 4.2526,
+"factor_to_change": 53831.772,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.8,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 15,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.4854,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -3.7091,
+"clean_margin": 4.3211,
+"factor_to_change": 54698.354,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.86,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 12,
+"feasible_targets": [
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.457,
+"first_intrusion_in_s": 0.5,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -4.1619,
+"clean_margin": 4.234,
+"factor_to_change": 53595.823,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.92,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 10,
+"feasible_targets": [
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.4273,
+"first_intrusion_in_s": 0.44,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -4.4824,
+"clean_margin": 4.1785,
+"factor_to_change": 52892.911,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.98,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.3964,
+"first_intrusion_in_s": 0.38,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -4.6805,
+"clean_margin": 11.193,
+"factor_to_change": 141684.557,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.04,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 5,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.364,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.00342,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0001,
+"total_cost": -4.881,
+"clean_margin": 10.793,
+"factor_to_change": 136621.139,
+"applied_factor": 1.013,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.1,
+"target_d": 0.6,
+"speed_limit": 0.36,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.3298,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-018",
+"no_feasible_t": 3.78,
+"risk_accepted_from_s": 3.06,
+"warning_s": 0.72,
+"first_seen_intrusion_in_s": 0.68,
+"depth_first_seen": 0.14312,
+"commit": {
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.15308,
+"soft_cost": 1.1945,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.72,
+"target_d": 0.6,
+"speed_limit": 0.89,
+"no_feasible": false,
+"feasible": 1,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.8095,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.11197,
+"soft_cost": 0.241,
+"soft_cost_r1": 0.241,
+"total_cost": 7.7371,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+0.8913
+]
+},
+"accepted_decisions": 12,
+"timeline": [
+{
+"t": 2.58,
+"target_d": -0.2,
+"speed_limit": 4.8,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3522,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.7139,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.80403
+]
+},
+{
+"t": 2.64,
+"target_d": -0.2,
+"speed_limit": 4.81,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3121,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.6723,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.81328
+]
+},
+{
+"t": 2.7,
+"target_d": -0.2,
+"speed_limit": 4.82,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2777,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.6338,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.82173
+]
+},
+{
+"t": 2.76,
+"target_d": -0.4,
+"speed_limit": 4.83,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2338,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.4562,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.82943
+]
+},
+{
+"t": 2.82,
+"target_d": -0.4,
+"speed_limit": 4.84,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1893,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.3062,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.83646
+]
+},
+{
+"t": 2.88,
+"target_d": -0.4,
+"speed_limit": 4.84,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1479,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.1586,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.84288
+]
+},
+{
+"t": 2.94,
+"target_d": -0.4,
+"speed_limit": 4.85,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.11,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.1648,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.84874
+]
+},
+{
+"t": 3.0,
+"target_d": -0.4,
+"speed_limit": 4.85,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0769,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.1262,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.85409
+]
+},
+{
+"t": 3.06,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0493,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.14312,
+"soft_cost": 1.1783,
+"soft_cost_r1": 1.1783,
+"total_cost": 2.8089,
+"clean_margin": 0.2598,
+"factor_to_change": 1.22,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0244,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.14312,
+"soft_cost": 1.2107,
+"soft_cost_r1": 1.2107,
+"total_cost": 2.8236,
+"clean_margin": 0.1008,
+"factor_to_change": 1.083,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9979,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.14312,
+"soft_cost": 1.2107,
+"soft_cost_r1": 1.2107,
+"total_cost": 2.7308,
+"clean_margin": 0.0541,
+"factor_to_change": 1.045,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9695,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.15308,
+"soft_cost": 1.1945,
+"soft_cost_r1": 1.1944,
+"total_cost": 0.6035,
+"clean_margin": 2.0237,
+"factor_to_change": 2.694,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.3,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9378,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": 0.2394,
+"clean_margin": 2.4117,
+"factor_to_change": 2.93,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.36,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 27,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9066,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": -0.2854,
+"clean_margin": 2.1551,
+"factor_to_change": 2.725,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.42,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8839,
+"first_intrusion_in_s": 0.58,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": -0.8383,
+"clean_margin": 3.0413,
+"factor_to_change": 3.434,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.48,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8713,
+"first_intrusion_in_s": 0.52,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": -1.298,
+"clean_margin": 3.385,
+"factor_to_change": 3.709,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.54,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 21,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8648,
+"first_intrusion_in_s": 0.46,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": -1.6411,
+"clean_margin": 4.7731,
+"factor_to_change": 4.82,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.6,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 19,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8577,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": -1.8646,
+"clean_margin": 5.6403,
+"factor_to_change": 5.515,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.66,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 10,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8428,
+"first_intrusion_in_s": 0.34,
+"max_depth": 0.15308,
+"soft_cost": 1.2493,
+"soft_cost_r1": 1.2493,
+"total_cost": -2.0974,
+"clean_margin": 10.5737,
+"factor_to_change": 9.463,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.72,
+"target_d": 0.6,
+"speed_limit": 0.89,
+"no_feasible": false,
+"feasible": 1,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.8095,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.11197,
+"soft_cost": 0.241,
+"soft_cost_r1": 0.241,
+"total_cost": 7.7371,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+0.8913
+]
+},
+{
+"t": 3.78,
+"target_d": 0.6,
+"speed_limit": 0.89,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.7639,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-018",
+"no_feasible_t": 7.5,
+"risk_accepted_from_s": 6.78,
+"warning_s": 0.72,
+"first_seen_intrusion_in_s": 0.76,
+"depth_first_seen": 0.11043,
+"commit": {
+"t": 6.96,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.15771,
+"soft_cost": 1.3343,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 7.44,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": false,
+"feasible": 1,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.7471,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.01416,
+"soft_cost": 0.0027,
+"soft_cost_r1": 0.0027,
+"total_cost": 8.982,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+0.9099
+]
+},
+"accepted_decisions": 13,
+"timeline": [
+{
+"t": 6.3,
+"target_d": 0.0,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9043,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.5828,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.0,
+4.9096
+]
+},
+{
+"t": 6.36,
+"target_d": 0.0,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9036,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.5823,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.0,
+4.90963
+]
+},
+{
+"t": 6.42,
+"target_d": 0.2,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9037,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.5657,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.2,
+4.90966
+]
+},
+{
+"t": 6.48,
+"target_d": -0.2,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9039,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.5436,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.90968
+]
+},
+{
+"t": 6.54,
+"target_d": -0.4,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9035,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.4621,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.90971
+]
+},
+{
+"t": 6.6,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9026,
+"first_intrusion_in_s": 0.82,
+"max_depth": 0.20631,
+"soft_cost": 1.5282,
+"soft_cost_r1": 1.5282,
+"total_cost": 3.2345,
+"clean_margin": 0.1124,
+"factor_to_change": 1.074,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 6.66,
+"target_d": -0.4,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9003,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.1339,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.90975
+]
+},
+{
+"t": 6.72,
+"target_d": -0.4,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8957,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.1353,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.90977
+]
+},
+{
+"t": 6.78,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8918,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.11043,
+"soft_cost": 0.6171,
+"soft_cost_r1": 0.6171,
+"total_cost": 2.3619,
+"clean_margin": 0.7745,
+"factor_to_change": 2.255,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 6.84,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8874,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.11043,
+"soft_cost": 0.6777,
+"soft_cost_r1": 0.6777,
+"total_cost": 2.4132,
+"clean_margin": 0.5812,
+"factor_to_change": 1.858,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 6.9,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8795,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.11043,
+"soft_cost": 0.6788,
+"soft_cost_r1": 0.6788,
+"total_cost": 2.2949,
+"clean_margin": 0.5096,
+"factor_to_change": 1.751,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 6.96,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8686,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.15771,
+"soft_cost": 1.3343,
+"soft_cost_r1": 1.3343,
+"total_cost": 0.9407,
+"clean_margin": 1.9961,
+"factor_to_change": 2.271,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.02,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8512,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.15771,
+"soft_cost": 1.4759,
+"soft_cost_r1": 1.4759,
+"total_cost": 0.5859,
+"clean_margin": 1.2751,
+"factor_to_change": 1.864,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.08,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8284,
+"first_intrusion_in_s": 0.6,
+"max_depth": 0.15771,
+"soft_cost": 1.4771,
+"soft_cost_r1": 1.4771,
+"total_cost": 0.1472,
+"clean_margin": 1.8658,
+"factor_to_change": 2.263,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.14,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 22,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8096,
+"first_intrusion_in_s": 0.54,
+"max_depth": 0.15771,
+"soft_cost": 1.4771,
+"soft_cost_r1": 1.4771,
+"total_cost": -0.3769,
+"clean_margin": 2.5723,
+"factor_to_change": 2.741,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.2,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 20,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7983,
+"first_intrusion_in_s": 0.48,
+"max_depth": 0.15771,
+"soft_cost": 1.4771,
+"soft_cost_r1": 1.4771,
+"total_cost": -0.8371,
+"clean_margin": 4.3564,
+"factor_to_change": 3.949,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.26,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 17,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7923,
+"first_intrusion_in_s": 0.42,
+"max_depth": 0.15771,
+"soft_cost": 1.4771,
+"soft_cost_r1": 1.4771,
+"total_cost": -1.2497,
+"clean_margin": 5.9764,
+"factor_to_change": 4.835,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.32,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 12,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7855,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.15771,
+"soft_cost": 1.4771,
+"soft_cost_r1": 1.4771,
+"total_cost": -1.465,
+"clean_margin": 7.1387,
+"factor_to_change": 5.833,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 7.38,
+"target_d": 0.6,
+"speed_limit": 3.91,
+"no_feasible": false,
+"feasible": 8,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7712,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.12195,
+"soft_cost": 1.6592,
+"soft_cost_r1": 1.6592,
+"total_cost": 2.7748,
+"clean_margin": 6.1281,
+"factor_to_change": 4.693,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+3.90989
+]
+},
+{
+"t": 7.44,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": false,
+"feasible": 1,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.7471,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.01416,
+"soft_cost": 0.0027,
+"soft_cost_r1": 0.0027,
+"total_cost": 8.982,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+0.9099
+]
+},
+{
+"t": 7.5,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.7273,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-018",
+"no_feasible_t": 9.66,
+"risk_accepted_from_s": 8.82,
+"warning_s": 0.84,
+"first_seen_intrusion_in_s": 0.78,
+"depth_first_seen": 0.1458,
+"commit": {
+"t": 9.06,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.16649,
+"soft_cost": 1.8091,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 9.48,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7965,
+"first_intrusion_in_s": 0.44,
+"max_depth": 0.00092,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 8.5547,
+"clean_margin": 0.2825,
+"factor_to_change": 56500.0,
+"applied_factor": 2.0,
+"r1_choice": [
+0.6,
+0.90996
+]
+},
+"accepted_decisions": 18,
+"timeline": [
+{
+"t": 8.46,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0501,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.04524,
+"soft_cost": 0.0123,
+"soft_cost_r1": 0.0123,
+"total_cost": 2.6197,
+"clean_margin": 1.4606,
+"factor_to_change": 119.446,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 8.52,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0241,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.13862,
+"soft_cost": 0.2416,
+"soft_cost_r1": 0.2416,
+"total_cost": 2.6582,
+"clean_margin": 1.3149,
+"factor_to_change": 6.442,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 8.58,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0302,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.20754,
+"soft_cost": 0.8671,
+"soft_cost_r1": 0.8671,
+"total_cost": 2.9658,
+"clean_margin": 0.829,
+"factor_to_change": 1.956,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 8.64,
+"target_d": -0.4,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0382,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.5099,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.90995
+]
+},
+{
+"t": 8.7,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0435,
+"first_intrusion_in_s": 0.84,
+"max_depth": 0.21209,
+"soft_cost": 1.2011,
+"soft_cost_r1": 1.2011,
+"total_cost": 2.9445,
+"clean_margin": 0.4386,
+"factor_to_change": 1.365,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 8.76,
+"target_d": -0.4,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0395,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.2198,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.90996
+]
+},
+{
+"t": 8.82,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0289,
+"first_intrusion_in_s": 0.78,
+"max_depth": 0.1458,
+"soft_cost": 0.922,
+"soft_cost_r1": 0.922,
+"total_cost": 2.6588,
+"clean_margin": 0.5504,
+"factor_to_change": 1.597,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 8.88,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0136,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.1458,
+"soft_cost": 1.1569,
+"soft_cost_r1": 1.1569,
+"total_cost": 2.8397,
+"clean_margin": 0.1827,
+"factor_to_change": 1.158,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 8.94,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9928,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.1458,
+"soft_cost": 1.2079,
+"soft_cost_r1": 1.2079,
+"total_cost": 2.7988,
+"clean_margin": 0.0342,
+"factor_to_change": 1.028,
+"applied_factor": 1.0,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 9.0,
+"target_d": -0.2,
+"speed_limit": 4.91,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9691,
+"first_intrusion_in_s": 0.94,
+"max_depth": 0.01068,
+"soft_cost": 0.0012,
+"soft_cost_r1": 0.0012,
+"total_cost": 2.6442,
+"clean_margin": 0.3194,
+"factor_to_change": 276.15,
+"applied_factor": 0.999,
+"r1_choice": [
+-0.2,
+4.90996
+]
+},
+{
+"t": 9.06,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9433,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.16649,
+"soft_cost": 1.8091,
+"soft_cost_r1": 1.8091,
+"total_cost": 1.3121,
+"clean_margin": 1.6986,
+"factor_to_change": 1.295,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.12,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9135,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.16649,
+"soft_cost": 1.9172,
+"soft_cost_r1": 1.9172,
+"total_cost": 0.9209,
+"clean_margin": 1.9957,
+"factor_to_change": 1.477,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8826,
+"first_intrusion_in_s": 0.58,
+"max_depth": 0.16649,
+"soft_cost": 1.9172,
+"soft_cost_r1": 1.9172,
+"total_cost": 0.4075,
+"clean_margin": 1.7228,
+"factor_to_change": 1.899,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8568,
+"first_intrusion_in_s": 0.52,
+"max_depth": 0.16649,
+"soft_cost": 1.9172,
+"soft_cost_r1": 1.9172,
+"total_cost": -0.0482,
+"clean_margin": 2.1091,
+"factor_to_change": 2.1,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.3,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 22,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8393,
+"first_intrusion_in_s": 0.46,
+"max_depth": 0.16649,
+"soft_cost": 1.9172,
+"soft_cost_r1": 1.9172,
+"total_cost": -0.5869,
+"clean_margin": 3.7505,
+"factor_to_change": 2.455,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.36,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 19,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.828,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.16649,
+"soft_cost": 1.9172,
+"soft_cost_r1": 1.9172,
+"total_cost": -0.8389,
+"clean_margin": 4.6568,
+"factor_to_change": 3.429,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.42,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 13,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8161,
+"first_intrusion_in_s": 0.34,
+"max_depth": 0.16649,
+"soft_cost": 1.9172,
+"soft_cost_r1": 1.9172,
+"total_cost": -1.0595,
+"clean_margin": 6.3499,
+"factor_to_change": 4.312,
+"applied_factor": 1.0,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 9.48,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7965,
+"first_intrusion_in_s": 0.44,
+"max_depth": 0.00092,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 8.5547,
+"clean_margin": 0.2825,
+"factor_to_change": 56500.0,
+"applied_factor": 2.0,
+"r1_choice": [
+0.6,
+0.90996
+]
+},
+{
+"t": 9.54,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7689,
+"first_intrusion_in_s": 0.38,
+"max_depth": 0.00092,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 9.1646,
+"clean_margin": 0.6321,
+"factor_to_change": 126420.0,
+"applied_factor": 2.0,
+"r1_choice": [
+0.6,
+0.90996
+]
+},
+{
+"t": 9.6,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": false,
+"feasible": 2,
+"feasible_targets": [
+-0.6,
+0.6
+],
+"center_gap": 0.7549,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.00092,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 9.7958,
+"clean_margin": 2.2506,
+"factor_to_change": 450120.0,
+"applied_factor": 2.0,
+"r1_choice": [
+0.6,
+0.90996
+]
+},
+{
+"t": 9.66,
+"target_d": 0.6,
+"speed_limit": 0.91,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.7641,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+}
+],
+"r2": [
+{
+"episode": "pv-003",
+"no_feasible_t": 3.66,
+"risk_accepted_from_s": 2.64,
+"warning_s": 1.02,
+"first_seen_intrusion_in_s": 0.98,
+"depth_first_seen": 0.02986,
+"commit": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.15573,
+"soft_cost": 0.9286,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.125,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.15573,
+"soft_cost": 0.9286,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.1018,
+"clean_margin": 2.7297,
+"factor_to_change": 3.114,
+"applied_factor": 0.796,
+"r1_choice": [
+0.6,
+null
+]
+},
+"accepted_decisions": 17,
+"timeline": [
+{
+"t": 2.46,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.5355,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.0301,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.52,
+"target_d": 0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4904,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9924,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.2,
+null
+]
+},
+{
+"t": 2.58,
+"target_d": -0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4451,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.7773,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+null
+]
+},
+{
+"t": 2.64,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4013,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.02986,
+"soft_cost": 0.004,
+"soft_cost_r1": 0.0058,
+"total_cost": 2.4928,
+"clean_margin": 0.077,
+"factor_to_change": 13.896,
+"applied_factor": 0.694,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 2.7,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3615,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.09581,
+"soft_cost": 0.0768,
+"soft_cost_r1": 0.1092,
+"total_cost": 2.3821,
+"clean_margin": 1.4286,
+"factor_to_change": 0.904,
+"applied_factor": 0.703,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.76,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3271,
+"first_intrusion_in_s": 1.0,
+"max_depth": 0.00924,
+"soft_cost": 0.0003,
+"soft_cost_r1": 0.0005,
+"total_cost": 2.3414,
+"clean_margin": 1.2776,
+"factor_to_change": 2496.094,
+"applied_factor": 0.684,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.82,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2966,
+"first_intrusion_in_s": 0.94,
+"max_depth": 0.05076,
+"soft_cost": 0.0193,
+"soft_cost_r1": 0.0276,
+"total_cost": 2.2438,
+"clean_margin": 1.2859,
+"factor_to_change": 47.318,
+"applied_factor": 0.701,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.88,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2659,
+"first_intrusion_in_s": 0.88,
+"max_depth": 0.07362,
+"soft_cost": 0.0793,
+"soft_cost_r1": 0.111,
+"total_cost": 2.2521,
+"clean_margin": 1.1126,
+"factor_to_change": 10.742,
+"applied_factor": 0.715,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.94,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2379,
+"first_intrusion_in_s": 0.82,
+"max_depth": 0.07503,
+"soft_cost": 0.1489,
+"soft_cost_r1": 0.2021,
+"total_cost": 2.1352,
+"clean_margin": 1.0052,
+"factor_to_change": 5.71,
+"applied_factor": 0.736,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.0,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2135,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.07503,
+"soft_cost": 0.1775,
+"soft_cost_r1": 0.229,
+"total_cost": 2.1342,
+"clean_margin": 0.8214,
+"factor_to_change": 4.362,
+"applied_factor": 0.775,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1898,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.07503,
+"soft_cost": 0.1887,
+"soft_cost_r1": 0.229,
+"total_cost": 2.105,
+"clean_margin": 0.8006,
+"factor_to_change": 4.32,
+"applied_factor": 0.824,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1623,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.07503,
+"soft_cost": 0.2006,
+"soft_cost_r1": 0.229,
+"total_cost": 2.0463,
+"clean_margin": 0.6826,
+"factor_to_change": 3.856,
+"applied_factor": 0.876,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.125,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.15573,
+"soft_cost": 0.9286,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.1018,
+"clean_margin": 2.7297,
+"factor_to_change": 3.114,
+"applied_factor": 0.796,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0728,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.15573,
+"soft_cost": 0.9872,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.5385,
+"clean_margin": 3.4312,
+"factor_to_change": 1.251,
+"applied_factor": 0.846,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.3,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0202,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.15573,
+"soft_cost": 1.0494,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.7681,
+"clean_margin": 3.5525,
+"factor_to_change": 1.026,
+"applied_factor": 0.9,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.36,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9856,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.15573,
+"soft_cost": 1.1156,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.8976,
+"clean_margin": 3.6363,
+"factor_to_change": 4.073,
+"applied_factor": 0.956,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.42,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9741,
+"first_intrusion_in_s": 0.5,
+"max_depth": 0.15573,
+"soft_cost": 1.186,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.0218,
+"clean_margin": 4.1953,
+"factor_to_change": 3.898,
+"applied_factor": 1.017,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.48,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.98,
+"first_intrusion_in_s": 0.44,
+"max_depth": 0.15573,
+"soft_cost": 1.2608,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.1361,
+"clean_margin": 3.9999,
+"factor_to_change": 4.509,
+"applied_factor": 1.081,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.54,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 17,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9703,
+"first_intrusion_in_s": 0.38,
+"max_depth": 0.15573,
+"soft_cost": 1.3403,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.2451,
+"clean_margin": 4.405,
+"factor_to_change": 4.925,
+"applied_factor": 1.149,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.6,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 5,
+"feasible_targets": [
+-0.6,
+-0.4,
+0.6
+],
+"center_gap": 0.9375,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.15573,
+"soft_cost": 1.4248,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.35,
+"clean_margin": 7.7444,
+"factor_to_change": 7.859,
+"applied_factor": 1.221,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.66,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.8984,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-004",
+"no_feasible_t": 3.24,
+"risk_accepted_from_s": 2.7,
+"warning_s": 0.54,
+"first_seen_intrusion_in_s": 0.56,
+"depth_first_seen": 0.12775,
+"commit": {
+"t": 2.76,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.16621,
+"soft_cost": 1.0619,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": 5.25,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9065,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.13298,
+"soft_cost": 1.4972,
+"soft_cost_r1": 1.2798,
+"total_cost": -0.0052,
+"clean_margin": 9.4664,
+"factor_to_change": 2.198,
+"applied_factor": 1.17,
+"r1_choice": [
+0.6,
+5.24951
+]
+},
+"accepted_decisions": 18,
+"timeline": [
+{
+"t": 2.04,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.6209,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9602,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 2.1,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.5695,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.04699,
+"soft_cost": 0.0112,
+"soft_cost_r1": 0.0162,
+"total_cost": 2.7554,
+"clean_margin": 0.1965,
+"factor_to_change": 2.226,
+"applied_factor": 0.695,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 2.16,
+"target_d": 0.0,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.517,
+"first_intrusion_in_s": 0.94,
+"max_depth": 0.0973,
+"soft_cost": 0.0735,
+"soft_cost_r1": 0.1047,
+"total_cost": 2.67,
+"clean_margin": 0.204,
+"factor_to_change": 1.153,
+"applied_factor": 0.702,
+"r1_choice": [
+0.0,
+null
+]
+},
+{
+"t": 2.22,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4648,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.12573,
+"soft_cost": 0.1453,
+"soft_cost_r1": 0.2061,
+"total_cost": 2.5086,
+"clean_margin": 1.9977,
+"factor_to_change": 0.969,
+"applied_factor": 0.705,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.28,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4147,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.11388,
+"soft_cost": 0.12,
+"soft_cost_r1": 0.1702,
+"total_cost": 2.2153,
+"clean_margin": 1.9254,
+"factor_to_change": 12.021,
+"applied_factor": 0.705,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.34,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3681,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.16315,
+"soft_cost": 0.4093,
+"soft_cost_r1": 0.5699,
+"total_cost": 2.3796,
+"clean_margin": 1.3442,
+"factor_to_change": 3.077,
+"applied_factor": 0.718,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.4,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3263,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.18042,
+"soft_cost": 0.8368,
+"soft_cost_r1": 1.1387,
+"total_cost": 2.7131,
+"clean_margin": 0.8141,
+"factor_to_change": 1.45,
+"applied_factor": 0.735,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.46,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2912,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.18042,
+"soft_cost": 1.2279,
+"soft_cost_r1": 1.6163,
+"total_cost": 2.8869,
+"clean_margin": 0.4278,
+"factor_to_change": 1.024,
+"applied_factor": 0.76,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.52,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2623,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.18042,
+"soft_cost": 1.4246,
+"soft_cost_r1": 1.7836,
+"total_cost": 3.0268,
+"clean_margin": 0.1209,
+"factor_to_change": 0.867,
+"applied_factor": 0.799,
+"r1_choice": [
+-0.4,
+5.16671
+]
+},
+{
+"t": 2.58,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.236,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.18042,
+"soft_cost": 1.5168,
+"soft_cost_r1": 1.787,
+"total_cost": 3.0172,
+"clean_margin": 0.0354,
+"factor_to_change": 0.869,
+"applied_factor": 0.849,
+"r1_choice": [
+-0.2,
+5.17811
+]
+},
+{
+"t": 2.64,
+"target_d": -0.4,
+"speed_limit": 5.19,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2071,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.8246,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+5.18852
+]
+},
+{
+"t": 2.7,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.166,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.12775,
+"soft_cost": 0.7562,
+"soft_cost_r1": 0.8227,
+"total_cost": 2.3575,
+"clean_margin": 0.4289,
+"factor_to_change": 1.441,
+"applied_factor": 0.919,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.76,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1139,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.16621,
+"soft_cost": 1.0619,
+"soft_cost_r1": 1.3055,
+"total_cost": 0.0976,
+"clean_margin": 2.7898,
+"factor_to_change": 2.706,
+"applied_factor": 0.813,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.82,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0572,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.16621,
+"soft_cost": 1.1289,
+"soft_cost_r1": 1.3055,
+"total_cost": -0.3623,
+"clean_margin": 3.1127,
+"factor_to_change": 1.089,
+"applied_factor": 0.865,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.88,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0052,
+"first_intrusion_in_s": 0.6,
+"max_depth": 0.16621,
+"soft_cost": 1.2001,
+"soft_cost_r1": 1.3055,
+"total_cost": -0.8318,
+"clean_margin": 2.7708,
+"factor_to_change": 3.042,
+"applied_factor": 0.919,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.94,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9674,
+"first_intrusion_in_s": 0.54,
+"max_depth": 0.16621,
+"soft_cost": 1.2758,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.2596,
+"clean_margin": 3.3278,
+"factor_to_change": 3.526,
+"applied_factor": 0.977,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.0,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 27,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9476,
+"first_intrusion_in_s": 0.48,
+"max_depth": 0.16621,
+"soft_cost": 1.3562,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.3948,
+"clean_margin": 3.46,
+"factor_to_change": 3.689,
+"applied_factor": 1.039,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.941,
+"first_intrusion_in_s": 0.42,
+"max_depth": 0.16621,
+"soft_cost": 1.4418,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.5348,
+"clean_margin": 4.6865,
+"factor_to_change": 4.367,
+"applied_factor": 1.104,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 15,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9332,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.16621,
+"soft_cost": 1.5327,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.6619,
+"clean_margin": 5.5291,
+"factor_to_change": 5.409,
+"applied_factor": 1.174,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": 5.25,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9065,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.13298,
+"soft_cost": 1.4972,
+"soft_cost_r1": 1.2798,
+"total_cost": -0.0052,
+"clean_margin": 9.4664,
+"factor_to_change": 2.198,
+"applied_factor": 1.17,
+"r1_choice": [
+0.6,
+5.24951
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": 1.25,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.8537,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-018",
+"no_feasible_t": 3.72,
+"risk_accepted_from_s": 3.18,
+"warning_s": 0.54,
+"first_seen_intrusion_in_s": 0.54,
+"depth_first_seen": 0.13731,
+"commit": {
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.16108,
+"soft_cost": 1.0424,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9365,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.16108,
+"soft_cost": 1.0424,
+"soft_cost_r1": 1.3468,
+"total_cost": 0.4356,
+"clean_margin": 2.145,
+"factor_to_change": 2.367,
+"applied_factor": 0.774,
+"r1_choice": [
+0.6,
+null
+]
+},
+"accepted_decisions": 11,
+"timeline": [
+{
+"t": 2.52,
+"target_d": -0.2,
+"speed_limit": 4.79,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3905,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.7599,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.7939
+]
+},
+{
+"t": 2.58,
+"target_d": -0.2,
+"speed_limit": 4.8,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3522,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.7139,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.80403
+]
+},
+{
+"t": 2.64,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3121,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.33708,
+"soft_cost": 1.6982,
+"soft_cost_r1": 2.365,
+"total_cost": 3.5798,
+"clean_margin": 0.0924,
+"factor_to_change": 0.757,
+"applied_factor": 0.718,
+"r1_choice": [
+-0.2,
+4.81328
+]
+},
+{
+"t": 2.7,
+"target_d": -0.2,
+"speed_limit": 4.82,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2741,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.4141,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.82173
+]
+},
+{
+"t": 2.76,
+"target_d": -0.4,
+"speed_limit": 4.83,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2226,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.2443,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.82943
+]
+},
+{
+"t": 2.82,
+"target_d": -0.4,
+"speed_limit": 4.84,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1728,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.0899,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.83646
+]
+},
+{
+"t": 2.88,
+"target_d": -0.4,
+"speed_limit": 4.84,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1268,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.971,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.84288
+]
+},
+{
+"t": 2.94,
+"target_d": -0.4,
+"speed_limit": 4.85,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.085,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9408,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.84874
+]
+},
+{
+"t": 3.0,
+"target_d": -0.4,
+"speed_limit": 4.85,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0487,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.8989,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.85409
+]
+},
+{
+"t": 3.06,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0184,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.16037,
+"soft_cost": 1.295,
+"soft_cost_r1": 1.5619,
+"total_cost": 2.8361,
+"clean_margin": 0.0616,
+"factor_to_change": 0.869,
+"applied_factor": 0.829,
+"r1_choice": [
+-0.4,
+4.85897
+]
+},
+{
+"t": 3.12,
+"target_d": -0.4,
+"speed_limit": 4.86,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.991,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.702,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.86342
+]
+},
+{
+"t": 3.18,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9633,
+"first_intrusion_in_s": 0.54,
+"max_depth": 0.13731,
+"soft_cost": 0.9767,
+"soft_cost_r1": 1.0626,
+"total_cost": 2.5008,
+"clean_margin": 0.2111,
+"factor_to_change": 1.118,
+"applied_factor": 0.919,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9365,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.16108,
+"soft_cost": 1.0424,
+"soft_cost_r1": 1.3468,
+"total_cost": 0.4356,
+"clean_margin": 2.145,
+"factor_to_change": 2.367,
+"applied_factor": 0.774,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.3,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9068,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.16108,
+"soft_cost": 1.1383,
+"soft_cost_r1": 1.3888,
+"total_cost": 0.088,
+"clean_margin": 2.7195,
+"factor_to_change": 2.209,
+"applied_factor": 0.82,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.36,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8786,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.16108,
+"soft_cost": 1.2101,
+"soft_cost_r1": 1.3888,
+"total_cost": -0.3631,
+"clean_margin": 2.4068,
+"factor_to_change": 2.604,
+"applied_factor": 0.871,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.42,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.858,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.16108,
+"soft_cost": 1.2864,
+"soft_cost_r1": 1.3888,
+"total_cost": -0.8377,
+"clean_margin": 3.0815,
+"factor_to_change": 3.145,
+"applied_factor": 0.926,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.48,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 23,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8453,
+"first_intrusion_in_s": 0.5,
+"max_depth": 0.16108,
+"soft_cost": 1.3675,
+"soft_cost_r1": 1.3888,
+"total_cost": -1.2144,
+"clean_margin": 4.2346,
+"factor_to_change": 4.034,
+"applied_factor": 0.985,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.54,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 20,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8375,
+"first_intrusion_in_s": 0.44,
+"max_depth": 0.16108,
+"soft_cost": 1.4538,
+"soft_cost_r1": 1.3888,
+"total_cost": -1.4696,
+"clean_margin": 5.1501,
+"factor_to_change": 4.755,
+"applied_factor": 1.047,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.6,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 14,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.829,
+"first_intrusion_in_s": 0.38,
+"max_depth": 0.16108,
+"soft_cost": 1.5454,
+"soft_cost_r1": 1.3888,
+"total_cost": -1.6,
+"clean_margin": 6.6116,
+"factor_to_change": 5.873,
+"applied_factor": 1.113,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.66,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 9,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8132,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.16108,
+"soft_cost": 1.6429,
+"soft_cost_r1": 1.3888,
+"total_cost": -1.734,
+"clean_margin": 10.1969,
+"factor_to_change": 8.525,
+"applied_factor": 1.183,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.72,
+"target_d": 0.6,
+"speed_limit": 0.89,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.7805,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+}
+],
+"r4": [
+{
+"episode": "pv-003",
+"no_feasible_t": 3.66,
+"risk_accepted_from_s": 2.64,
+"warning_s": 1.02,
+"first_seen_intrusion_in_s": 0.98,
+"depth_first_seen": 0.02986,
+"commit": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.15573,
+"soft_cost": 0.7114,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.125,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.15573,
+"soft_cost": 0.7114,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.319,
+"clean_margin": 2.9469,
+"factor_to_change": 3.114,
+"applied_factor": 0.61,
+"r1_choice": [
+0.6,
+null
+]
+},
+"accepted_decisions": 17,
+"timeline": [
+{
+"t": 2.46,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.5355,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.0301,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.52,
+"target_d": 0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4904,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9924,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.2,
+null
+]
+},
+{
+"t": 2.58,
+"target_d": -0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4451,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.7773,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+null
+]
+},
+{
+"t": 2.64,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4013,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.02986,
+"soft_cost": 0.0027,
+"soft_cost_r1": 0.0058,
+"total_cost": 2.4914,
+"clean_margin": 0.0784,
+"factor_to_change": 13.896,
+"applied_factor": 0.461,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 2.7,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3615,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.09581,
+"soft_cost": 0.0518,
+"soft_cost_r1": 0.1092,
+"total_cost": 2.3571,
+"clean_margin": 1.4536,
+"factor_to_change": 0.904,
+"applied_factor": 0.475,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.76,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3271,
+"first_intrusion_in_s": 1.0,
+"max_depth": 0.00924,
+"soft_cost": 0.0002,
+"soft_cost_r1": 0.0005,
+"total_cost": 2.3413,
+"clean_margin": 1.2778,
+"factor_to_change": 2496.113,
+"applied_factor": 0.469,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.82,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2966,
+"first_intrusion_in_s": 0.94,
+"max_depth": 0.05076,
+"soft_cost": 0.013,
+"soft_cost_r1": 0.0276,
+"total_cost": 2.2375,
+"clean_margin": 1.2922,
+"factor_to_change": 47.318,
+"applied_factor": 0.471,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.88,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2659,
+"first_intrusion_in_s": 0.88,
+"max_depth": 0.07362,
+"soft_cost": 0.0545,
+"soft_cost_r1": 0.111,
+"total_cost": 2.2273,
+"clean_margin": 1.1375,
+"factor_to_change": 10.742,
+"applied_factor": 0.491,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.94,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2379,
+"first_intrusion_in_s": 0.82,
+"max_depth": 0.07503,
+"soft_cost": 0.1054,
+"soft_cost_r1": 0.2021,
+"total_cost": 2.0917,
+"clean_margin": 1.0487,
+"factor_to_change": 5.71,
+"applied_factor": 0.522,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.0,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2135,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.07503,
+"soft_cost": 0.1323,
+"soft_cost_r1": 0.229,
+"total_cost": 2.089,
+"clean_margin": 0.8666,
+"factor_to_change": 4.362,
+"applied_factor": 0.578,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1898,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.07503,
+"soft_cost": 0.1495,
+"soft_cost_r1": 0.229,
+"total_cost": 2.0659,
+"clean_margin": 0.8397,
+"factor_to_change": 4.32,
+"applied_factor": 0.653,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1623,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.07503,
+"soft_cost": 0.169,
+"soft_cost_r1": 0.229,
+"total_cost": 2.0147,
+"clean_margin": 0.7141,
+"factor_to_change": 3.856,
+"applied_factor": 0.738,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.125,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.15573,
+"soft_cost": 0.7114,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.319,
+"clean_margin": 2.9469,
+"factor_to_change": 3.114,
+"applied_factor": 0.61,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0728,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.15573,
+"soft_cost": 0.804,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.7217,
+"clean_margin": 3.6144,
+"factor_to_change": 1.251,
+"applied_factor": 0.689,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.3,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0202,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.15573,
+"soft_cost": 0.9086,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.909,
+"clean_margin": 3.6933,
+"factor_to_change": 1.026,
+"applied_factor": 0.779,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.36,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9856,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.15573,
+"soft_cost": 1.0268,
+"soft_cost_r1": 1.1667,
+"total_cost": -0.9865,
+"clean_margin": 3.7251,
+"factor_to_change": 4.073,
+"applied_factor": 0.88,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.42,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9741,
+"first_intrusion_in_s": 0.5,
+"max_depth": 0.15573,
+"soft_cost": 1.1604,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.0474,
+"clean_margin": 4.2209,
+"factor_to_change": 3.898,
+"applied_factor": 0.995,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.48,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.98,
+"first_intrusion_in_s": 0.44,
+"max_depth": 0.15573,
+"soft_cost": 1.3114,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.0855,
+"clean_margin": 3.9493,
+"factor_to_change": 4.509,
+"applied_factor": 1.124,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.54,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 17,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9703,
+"first_intrusion_in_s": 0.38,
+"max_depth": 0.15573,
+"soft_cost": 1.482,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.1034,
+"clean_margin": 4.2632,
+"factor_to_change": 4.925,
+"applied_factor": 1.27,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.6,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 5,
+"feasible_targets": [
+-0.6,
+-0.4,
+0.6
+],
+"center_gap": 0.9375,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.15573,
+"soft_cost": 1.6749,
+"soft_cost_r1": 1.1667,
+"total_cost": -1.1,
+"clean_margin": 7.4943,
+"factor_to_change": 7.859,
+"applied_factor": 1.436,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.66,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.8984,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-004",
+"no_feasible_t": 3.24,
+"risk_accepted_from_s": 2.7,
+"warning_s": 0.54,
+"first_seen_intrusion_in_s": 0.56,
+"depth_first_seen": 0.12775,
+"commit": {
+"t": 2.76,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.16621,
+"soft_cost": 0.8317,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": 5.25,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9065,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.13298,
+"soft_cost": 1.6918,
+"soft_cost_r1": 1.2798,
+"total_cost": 0.1894,
+"clean_margin": 9.2718,
+"factor_to_change": 2.198,
+"applied_factor": 1.322,
+"r1_choice": [
+0.6,
+5.24951
+]
+},
+"accepted_decisions": 18,
+"timeline": [
+{
+"t": 2.04,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.6209,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9602,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 2.1,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.5695,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.04699,
+"soft_cost": 0.0075,
+"soft_cost_r1": 0.0162,
+"total_cost": 2.7516,
+"clean_margin": 0.2002,
+"factor_to_change": 2.231,
+"applied_factor": 0.463,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 2.16,
+"target_d": 0.0,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.517,
+"first_intrusion_in_s": 0.94,
+"max_depth": 0.0973,
+"soft_cost": 0.0495,
+"soft_cost_r1": 0.1047,
+"total_cost": 2.646,
+"clean_margin": 0.228,
+"factor_to_change": 1.153,
+"applied_factor": 0.472,
+"r1_choice": [
+0.0,
+null
+]
+},
+{
+"t": 2.22,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4648,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.12573,
+"soft_cost": 0.0984,
+"soft_cost_r1": 0.2061,
+"total_cost": 2.4617,
+"clean_margin": 2.0447,
+"factor_to_change": 0.969,
+"applied_factor": 0.477,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.28,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4147,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.11388,
+"soft_cost": 0.0812,
+"soft_cost_r1": 0.1702,
+"total_cost": 2.1765,
+"clean_margin": 1.9642,
+"factor_to_change": 12.021,
+"applied_factor": 0.477,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.34,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3681,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.16315,
+"soft_cost": 0.2823,
+"soft_cost_r1": 0.5699,
+"total_cost": 2.2527,
+"clean_margin": 1.4711,
+"factor_to_change": 3.077,
+"applied_factor": 0.495,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.4,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3263,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.18042,
+"soft_cost": 0.5915,
+"soft_cost_r1": 1.1387,
+"total_cost": 2.4678,
+"clean_margin": 1.0594,
+"factor_to_change": 1.45,
+"applied_factor": 0.519,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.46,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2912,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.18042,
+"soft_cost": 0.8985,
+"soft_cost_r1": 1.6163,
+"total_cost": 2.5574,
+"clean_margin": 0.7572,
+"factor_to_change": 1.024,
+"applied_factor": 0.556,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.52,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2623,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.18042,
+"soft_cost": 1.0969,
+"soft_cost_r1": 1.7836,
+"total_cost": 2.6992,
+"clean_margin": 0.4486,
+"factor_to_change": 0.867,
+"applied_factor": 0.615,
+"r1_choice": [
+-0.4,
+5.16671
+]
+},
+{
+"t": 2.58,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.236,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.18042,
+"soft_cost": 1.2413,
+"soft_cost_r1": 1.787,
+"total_cost": 2.7417,
+"clean_margin": 0.3109,
+"factor_to_change": 0.869,
+"applied_factor": 0.695,
+"r1_choice": [
+-0.2,
+5.17811
+]
+},
+{
+"t": 2.64,
+"target_d": -0.4,
+"speed_limit": 5.19,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2071,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.8246,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+5.18852
+]
+},
+{
+"t": 2.7,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.166,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.12775,
+"soft_cost": 0.6695,
+"soft_cost_r1": 0.8227,
+"total_cost": 2.2708,
+"clean_margin": 0.5156,
+"factor_to_change": 1.441,
+"applied_factor": 0.814,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.76,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1139,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.16621,
+"soft_cost": 0.8317,
+"soft_cost_r1": 1.3055,
+"total_cost": -0.1326,
+"clean_margin": 3.0201,
+"factor_to_change": 2.706,
+"applied_factor": 0.637,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.82,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0572,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.16621,
+"soft_cost": 0.9399,
+"soft_cost_r1": 1.3055,
+"total_cost": -0.5513,
+"clean_margin": 3.3017,
+"factor_to_change": 1.089,
+"applied_factor": 0.72,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.88,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0052,
+"first_intrusion_in_s": 0.6,
+"max_depth": 0.16621,
+"soft_cost": 1.0622,
+"soft_cost_r1": 1.3055,
+"total_cost": -0.9697,
+"clean_margin": 2.9087,
+"factor_to_change": 3.042,
+"applied_factor": 0.814,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.94,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9674,
+"first_intrusion_in_s": 0.54,
+"max_depth": 0.16621,
+"soft_cost": 1.2004,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.3349,
+"clean_margin": 3.4032,
+"factor_to_change": 3.526,
+"applied_factor": 0.92,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.0,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 27,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9476,
+"first_intrusion_in_s": 0.48,
+"max_depth": 0.16621,
+"soft_cost": 1.3566,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.3944,
+"clean_margin": 3.4597,
+"factor_to_change": 3.689,
+"applied_factor": 1.039,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.941,
+"first_intrusion_in_s": 0.42,
+"max_depth": 0.16621,
+"soft_cost": 1.5331,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.4435,
+"clean_margin": 4.5951,
+"factor_to_change": 4.367,
+"applied_factor": 1.174,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 15,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9332,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.16621,
+"soft_cost": 1.7326,
+"soft_cost_r1": 1.3055,
+"total_cost": -1.462,
+"clean_margin": 5.3292,
+"factor_to_change": 5.409,
+"applied_factor": 1.327,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": 5.25,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9065,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.13298,
+"soft_cost": 1.6918,
+"soft_cost_r1": 1.2798,
+"total_cost": 0.1894,
+"clean_margin": 9.2718,
+"factor_to_change": 2.198,
+"applied_factor": 1.322,
+"r1_choice": [
+0.6,
+5.24951
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": 1.25,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.8537,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-015",
+"no_feasible_t": 6.3,
+"risk_accepted_from_s": 5.46,
+"warning_s": 0.84,
+"first_seen_intrusion_in_s": 0.4,
+"depth_first_seen": 0.12139,
+"commit": {
+"t": 5.52,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.16761,
+"soft_cost": 0.8316,
+"feasible": 26,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 6.24,
+"target_d": 0.6,
+"speed_limit": 1.27,
+"no_feasible": false,
+"feasible": 1,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.4487,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.08131,
+"soft_cost": 0.4327,
+"soft_cost_r1": 0.3566,
+"total_cost": 5.366,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.213,
+"r1_choice": [
+0.6,
+1.27451
+]
+},
+"accepted_decisions": 18,
+"timeline": [
+{
+"t": 5.1,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.6803,
+"first_intrusion_in_s": 0.46,
+"max_depth": 0.18032,
+"soft_cost": 1.5484,
+"soft_cost_r1": 2.3707,
+"total_cost": 3.1671,
+"clean_margin": 0.2775,
+"factor_to_change": 0.77,
+"applied_factor": 0.653,
+"r1_choice": [
+-0.6,
+5.27241
+]
+},
+{
+"t": 5.16,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.702,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.26034,
+"soft_cost": 0.4109,
+"soft_cost_r1": 0.8634,
+"total_cost": 2.9606,
+"clean_margin": 0.2085,
+"factor_to_change": 0.717,
+"applied_factor": 0.476,
+"r1_choice": [
+-0.6,
+5.27263
+]
+},
+{
+"t": 5.22,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7194,
+"first_intrusion_in_s": 0.52,
+"max_depth": 0.14349,
+"soft_cost": 1.0443,
+"soft_cost_r1": 1.5539,
+"total_cost": 2.6107,
+"clean_margin": 0.381,
+"factor_to_change": 0.917,
+"applied_factor": 0.672,
+"r1_choice": [
+-0.4,
+5.27283
+]
+},
+{
+"t": 5.28,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 27,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7343,
+"first_intrusion_in_s": 0.46,
+"max_depth": 0.14349,
+"soft_cost": 1.1914,
+"soft_cost_r1": 1.5766,
+"total_cost": 2.7915,
+"clean_margin": 0.1007,
+"factor_to_change": 0.82,
+"applied_factor": 0.756,
+"r1_choice": [
+-0.4,
+5.27302
+]
+},
+{
+"t": 5.34,
+"target_d": -0.4,
+"speed_limit": 5.27,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7412,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.7694,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+5.27319
+]
+},
+{
+"t": 5.4,
+"target_d": -0.4,
+"speed_limit": 5.27,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7427,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.7885,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+5.27334
+]
+},
+{
+"t": 5.46,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.743,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.12139,
+"soft_cost": 0.9758,
+"soft_cost_r1": 1.0862,
+"total_cost": 2.7016,
+"clean_margin": 0.1244,
+"factor_to_change": 1.013,
+"applied_factor": 0.898,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 5.52,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7415,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.16761,
+"soft_cost": 0.8316,
+"soft_cost_r1": 1.4102,
+"total_cost": 0.5328,
+"clean_margin": 2.1259,
+"factor_to_change": 2.097,
+"applied_factor": 0.59,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.58,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 23,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7365,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.16761,
+"soft_cost": 0.9946,
+"soft_cost_r1": 1.5229,
+"total_cost": 0.2163,
+"clean_margin": 2.6484,
+"factor_to_change": 2.392,
+"applied_factor": 0.653,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.64,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 21,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7343,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.14633,
+"soft_cost": 0.6434,
+"soft_cost_r1": 1.1258,
+"total_cost": -0.4674,
+"clean_margin": 4.374,
+"factor_to_change": 4.457,
+"applied_factor": 0.572,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 5.7,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 21,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7339,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.08286,
+"soft_cost": 0.1235,
+"soft_cost_r1": 0.1786,
+"total_cost": -1.9644,
+"clean_margin": 5.6173,
+"factor_to_change": 32.143,
+"applied_factor": 0.691,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.76,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 16,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7275,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.08286,
+"soft_cost": 0.1395,
+"soft_cost_r1": 0.1786,
+"total_cost": -2.4623,
+"clean_margin": 6.1255,
+"factor_to_change": 15.31,
+"applied_factor": 0.781,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.82,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 14,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7178,
+"first_intrusion_in_s": 0.6,
+"max_depth": 0.08286,
+"soft_cost": 0.1577,
+"soft_cost_r1": 0.1786,
+"total_cost": -2.6639,
+"clean_margin": 11.7972,
+"factor_to_change": 66.935,
+"applied_factor": 0.883,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.88,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 12,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7073,
+"first_intrusion_in_s": 0.54,
+"max_depth": 0.08286,
+"soft_cost": 0.1782,
+"soft_cost_r1": 0.1786,
+"total_cost": -2.8429,
+"clean_margin": 11.7608,
+"factor_to_change": 66.846,
+"applied_factor": 0.998,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 5.94,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 7,
+"feasible_targets": [
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.6975,
+"first_intrusion_in_s": 0.48,
+"max_depth": 0.08286,
+"soft_cost": 0.2014,
+"soft_cost_r1": 0.1786,
+"total_cost": -3.0267,
+"clean_margin": 11.4463,
+"factor_to_change": 65.215,
+"applied_factor": 1.128,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 6.0,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.6862,
+"first_intrusion_in_s": 0.42,
+"max_depth": 0.08286,
+"soft_cost": 0.2276,
+"soft_cost_r1": 0.1786,
+"total_cost": -3.2033,
+"clean_margin": 3.2705,
+"factor_to_change": 19.586,
+"applied_factor": 1.274,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 6.06,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.6602,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.08286,
+"soft_cost": 0.2572,
+"soft_cost_r1": 0.1786,
+"total_cost": -3.3776,
+"clean_margin": 9.6173,
+"factor_to_change": 20.73,
+"applied_factor": 1.44,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 6.12,
+"target_d": 0.6,
+"speed_limit": 5.27,
+"no_feasible": false,
+"feasible": 3,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.6276,
+"first_intrusion_in_s": 0.38,
+"max_depth": 0.06188,
+"soft_cost": 0.1396,
+"soft_cost_r1": 0.0984,
+"total_cost": -1.9172,
+"clean_margin": 7.2882,
+"factor_to_change": 20.696,
+"applied_factor": 1.418,
+"r1_choice": [
+0.6,
+5.27442
+]
+},
+{
+"t": 6.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.5477,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.00712,
+"soft_cost": 0.001,
+"soft_cost_r1": 0.0006,
+"total_cost": -3.9606,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.793,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 6.24,
+"target_d": 0.6,
+"speed_limit": 1.27,
+"no_feasible": false,
+"feasible": 1,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.4487,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.08131,
+"soft_cost": 0.4327,
+"soft_cost_r1": 0.3566,
+"total_cost": 5.366,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": 1.213,
+"r1_choice": [
+0.6,
+1.27451
+]
+},
+{
+"t": 6.3,
+"target_d": 0.6,
+"speed_limit": 1.27,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.3292,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+}
+],
+"r8": [
+{
+"episode": "pv-004",
+"no_feasible_t": 3.24,
+"risk_accepted_from_s": 2.1,
+"warning_s": 1.14,
+"first_seen_intrusion_in_s": 0.98,
+"depth_first_seen": 0.04699,
+"commit": {
+"t": 2.76,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.18838,
+"soft_cost": 0.8743,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": 5.25,
+"no_feasible": false,
+"feasible": 9,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9293,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.16346,
+"soft_cost": 2.7609,
+"soft_cost_r1": 1.887,
+"total_cost": 1.4173,
+"clean_margin": 4.4352,
+"factor_to_change": 3.813,
+"applied_factor": 1.463,
+"r1_choice": [
+0.6,
+5.24951
+]
+},
+"accepted_decisions": 19,
+"timeline": [
+{
+"t": 2.04,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.6209,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9602,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 2.1,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.5695,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.04699,
+"soft_cost": 0.0048,
+"soft_cost_r1": 0.0162,
+"total_cost": 2.7489,
+"clean_margin": 0.2029,
+"factor_to_change": 2.226,
+"applied_factor": 0.298,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 2.16,
+"target_d": 0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.517,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.11147,
+"soft_cost": 0.0466,
+"soft_cost_r1": 0.1509,
+"total_cost": 2.6218,
+"clean_margin": 0.2523,
+"factor_to_change": 0.464,
+"applied_factor": 0.309,
+"r1_choice": [
+0.0,
+null
+]
+},
+{
+"t": 2.22,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4648,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.12014,
+"soft_cost": 0.0565,
+"soft_cost_r1": 0.1822,
+"total_cost": 2.4359,
+"clean_margin": 2.0823,
+"factor_to_change": 1.104,
+"applied_factor": 0.31,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 2.28,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4142,
+"first_intrusion_in_s": 0.92,
+"max_depth": 0.10769,
+"soft_cost": 0.0453,
+"soft_cost_r1": 0.1462,
+"total_cost": 2.1594,
+"clean_margin": 1.9973,
+"factor_to_change": 13.971,
+"applied_factor": 0.31,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.34,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.367,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.15725,
+"soft_cost": 0.1687,
+"soft_cost_r1": 0.5145,
+"total_cost": 2.1579,
+"clean_margin": 1.5773,
+"factor_to_change": 3.394,
+"applied_factor": 0.328,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.4,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3252,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.17521,
+"soft_cost": 0.3697,
+"soft_cost_r1": 1.0488,
+"total_cost": 2.2527,
+"clean_margin": 1.2833,
+"factor_to_change": 1.576,
+"applied_factor": 0.352,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.46,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2906,
+"first_intrusion_in_s": 0.74,
+"max_depth": 0.17521,
+"soft_cost": 0.5865,
+"soft_cost_r1": 1.5004,
+"total_cost": 2.2643,
+"clean_margin": 1.0582,
+"factor_to_change": 1.096,
+"applied_factor": 0.391,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 2.52,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2626,
+"first_intrusion_in_s": 0.68,
+"max_depth": 0.17521,
+"soft_cost": 0.7548,
+"soft_cost_r1": 1.6565,
+"total_cost": 2.3758,
+"clean_margin": 0.7808,
+"factor_to_change": 0.927,
+"applied_factor": 0.456,
+"r1_choice": [
+-0.4,
+5.16671
+]
+},
+{
+"t": 2.58,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2375,
+"first_intrusion_in_s": 0.62,
+"max_depth": 0.17521,
+"soft_cost": 0.9076,
+"soft_cost_r1": 1.6592,
+"total_cost": 2.408,
+"clean_margin": 0.6481,
+"factor_to_change": 0.938,
+"applied_factor": 0.547,
+"r1_choice": [
+-0.2,
+5.17811
+]
+},
+{
+"t": 2.64,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2099,
+"first_intrusion_in_s": 0.56,
+"max_depth": 0.17521,
+"soft_cost": 1.0904,
+"soft_cost_r1": 1.6592,
+"total_cost": 2.5801,
+"clean_margin": 0.2445,
+"factor_to_change": 0.805,
+"applied_factor": 0.657,
+"r1_choice": [
+-0.4,
+5.18852
+]
+},
+{
+"t": 2.7,
+"target_d": -0.2,
+"speed_limit": 5.2,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1733,
+"first_intrusion_in_s": 0.88,
+"max_depth": 0.02909,
+"soft_cost": 0.0054,
+"soft_cost_r1": 0.0165,
+"total_cost": 2.5991,
+"clean_margin": 0.0476,
+"factor_to_change": 3.216,
+"applied_factor": 0.326,
+"r1_choice": [
+-0.2,
+5.19802
+]
+},
+{
+"t": 2.76,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1235,
+"first_intrusion_in_s": 0.72,
+"max_depth": 0.18838,
+"soft_cost": 0.8743,
+"soft_cost_r1": 1.8603,
+"total_cost": 0.0376,
+"clean_margin": 2.5831,
+"factor_to_change": 1.859,
+"applied_factor": 0.47,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.82,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0672,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.18838,
+"soft_cost": 1.0504,
+"soft_cost_r1": 1.8603,
+"total_cost": -0.309,
+"clean_margin": 3.1053,
+"factor_to_change": 2.178,
+"applied_factor": 0.565,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.88,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0165,
+"first_intrusion_in_s": 0.6,
+"max_depth": 0.18838,
+"soft_cost": 1.2619,
+"soft_cost_r1": 1.8603,
+"total_cost": -0.6355,
+"clean_margin": 2.6224,
+"factor_to_change": 1.977,
+"applied_factor": 0.678,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 2.94,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9804,
+"first_intrusion_in_s": 0.54,
+"max_depth": 0.18838,
+"soft_cost": 1.5161,
+"soft_cost_r1": 1.8603,
+"total_cost": -0.8834,
+"clean_margin": 2.8893,
+"factor_to_change": 2.368,
+"applied_factor": 0.815,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.0,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9627,
+"first_intrusion_in_s": 0.48,
+"max_depth": 0.18838,
+"soft_cost": 1.8214,
+"soft_cost_r1": 1.8603,
+"total_cost": -0.7929,
+"clean_margin": 3.7845,
+"factor_to_change": 2.462,
+"applied_factor": 0.979,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9585,
+"first_intrusion_in_s": 0.42,
+"max_depth": 0.18838,
+"soft_cost": 2.1882,
+"soft_cost_r1": 1.8603,
+"total_cost": -0.6513,
+"clean_margin": 3.4109,
+"factor_to_change": 2.901,
+"applied_factor": 1.176,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 19,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9534,
+"first_intrusion_in_s": 0.36,
+"max_depth": 0.18838,
+"soft_cost": 2.6289,
+"soft_cost_r1": 1.8603,
+"total_cost": -0.4285,
+"clean_margin": 3.8448,
+"factor_to_change": 2.892,
+"applied_factor": 1.413,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": 5.25,
+"no_feasible": false,
+"feasible": 9,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9293,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.16346,
+"soft_cost": 2.7609,
+"soft_cost_r1": 1.887,
+"total_cost": 1.4173,
+"clean_margin": 4.4352,
+"factor_to_change": 3.813,
+"applied_factor": 1.463,
+"r1_choice": [
+0.6,
+5.24951
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": 1.25,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.8784,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+},
+{
+"episode": "pv-018",
+"no_feasible_t": 3.78,
+"risk_accepted_from_s": 2.94,
+"warning_s": 0.84,
+"first_seen_intrusion_in_s": 0.66,
+"depth_first_seen": 0.15795,
+"commit": {
+"t": 3.06,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.16123,
+"soft_cost": 0.2655,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 3.72,
+"target_d": 0.6,
+"speed_limit": 3.89,
+"no_feasible": false,
+"feasible": 2,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.5785,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.12461,
+"soft_cost": 1.1101,
+"soft_cost_r1": 0.7279,
+"total_cost": 0.4302,
+"clean_margin": null,
+"factor_to_change": 8.38,
+"applied_factor": 1.525,
+"r1_choice": [
+0.6,
+3.8913
+]
+},
+"accepted_decisions": 14,
+"timeline": [
+{
+"t": 2.58,
+"target_d": -0.2,
+"speed_limit": 4.8,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2852,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.3674,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.80403
+]
+},
+{
+"t": 2.64,
+"target_d": -0.2,
+"speed_limit": 4.81,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2305,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.3258,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.81328
+]
+},
+{
+"t": 2.7,
+"target_d": -0.2,
+"speed_limit": 4.82,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1851,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.2709,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+4.82173
+]
+},
+{
+"t": 2.76,
+"target_d": -0.4,
+"speed_limit": 4.83,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1405,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.1156,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.82943
+]
+},
+{
+"t": 2.82,
+"target_d": -0.4,
+"speed_limit": 4.84,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0975,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9649,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.83646
+]
+},
+{
+"t": 2.88,
+"target_d": -0.4,
+"speed_limit": 4.84,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0591,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.8494,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+4.84288
+]
+},
+{
+"t": 2.94,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.026,
+"first_intrusion_in_s": 0.66,
+"max_depth": 0.15795,
+"soft_cost": 0.6961,
+"soft_cost_r1": 1.294,
+"total_cost": 2.0958,
+"clean_margin": 0.7263,
+"factor_to_change": 1.099,
+"applied_factor": 0.538,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.0,
+"target_d": -0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9948,
+"first_intrusion_in_s": 0.6,
+"max_depth": 0.15795,
+"soft_cost": 0.8363,
+"soft_cost_r1": 1.294,
+"total_cost": 2.1665,
+"clean_margin": 0.5449,
+"factor_to_change": 1.067,
+"applied_factor": 0.646,
+"r1_choice": [
+-0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9612,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.16123,
+"soft_cost": 0.2655,
+"soft_cost_r1": 0.7656,
+"total_cost": 0.3335,
+"clean_margin": 2.3353,
+"factor_to_change": 3.263,
+"applied_factor": 0.347,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": 0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 27,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9243,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.12584,
+"soft_cost": 0.2013,
+"soft_cost_r1": 0.568,
+"total_cost": -0.3074,
+"clean_margin": 2.912,
+"factor_to_change": 5.481,
+"applied_factor": 0.354,
+"r1_choice": [
+0.4,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 25,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8863,
+"first_intrusion_in_s": 0.82,
+"max_depth": 0.11225,
+"soft_cost": 0.1381,
+"soft_cost_r1": 0.3693,
+"total_cost": -1.0702,
+"clean_margin": 3.6716,
+"factor_to_change": 9.855,
+"applied_factor": 0.374,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.24,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 22,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8501,
+"first_intrusion_in_s": 0.76,
+"max_depth": 0.11225,
+"soft_cost": 0.166,
+"soft_cost_r1": 0.3693,
+"total_cost": -1.4647,
+"clean_margin": 4.0245,
+"factor_to_change": 11.346,
+"applied_factor": 0.449,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.3,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 18,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.8165,
+"first_intrusion_in_s": 0.7,
+"max_depth": 0.11225,
+"soft_cost": 0.1994,
+"soft_cost_r1": 0.3693,
+"total_cost": -1.9777,
+"clean_margin": 5.571,
+"factor_to_change": 15.623,
+"applied_factor": 0.54,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.36,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 14,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7868,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.11225,
+"soft_cost": 0.2396,
+"soft_cost_r1": 0.3693,
+"total_cost": -2.4768,
+"clean_margin": 11.2383,
+"factor_to_change": 31.076,
+"applied_factor": 0.649,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.42,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 12,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7606,
+"first_intrusion_in_s": 0.58,
+"max_depth": 0.11225,
+"soft_cost": 0.2878,
+"soft_cost_r1": 0.3693,
+"total_cost": -2.8933,
+"clean_margin": 11.7709,
+"factor_to_change": 32.649,
+"applied_factor": 0.779,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.48,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 10,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.7353,
+"first_intrusion_in_s": 0.52,
+"max_depth": 0.11225,
+"soft_cost": 0.3458,
+"soft_cost_r1": 0.3693,
+"total_cost": -3.2694,
+"clean_margin": 12.0213,
+"factor_to_change": 33.483,
+"applied_factor": 0.936,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.54,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 5,
+"feasible_targets": [
+0.4,
+0.6
+],
+"center_gap": 0.7081,
+"first_intrusion_in_s": 0.46,
+"max_depth": 0.11225,
+"soft_cost": 0.4154,
+"soft_cost_r1": 0.3693,
+"total_cost": -3.4238,
+"clean_margin": 12.2859,
+"factor_to_change": 34.389,
+"applied_factor": 1.125,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.6,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.6748,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.11225,
+"soft_cost": 0.4991,
+"soft_cost_r1": 0.3693,
+"total_cost": -3.5732,
+"clean_margin": null,
+"factor_to_change": 27.244,
+"applied_factor": 1.351,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.66,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.6316,
+"first_intrusion_in_s": 0.34,
+"max_depth": 0.11225,
+"soft_cost": 0.5996,
+"soft_cost_r1": 0.3693,
+"total_cost": -3.7097,
+"clean_margin": 10.057,
+"factor_to_change": 28.852,
+"applied_factor": 1.623,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.72,
+"target_d": 0.6,
+"speed_limit": 3.89,
+"no_feasible": false,
+"feasible": 2,
+"feasible_targets": [
+0.6
+],
+"center_gap": 0.5785,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.12461,
+"soft_cost": 1.1101,
+"soft_cost_r1": 0.7279,
+"total_cost": 0.4302,
+"clean_margin": null,
+"factor_to_change": 8.38,
+"applied_factor": 1.525,
+"r1_choice": [
+0.6,
+3.8913
+]
+},
+{
+"t": 3.78,
+"target_d": 0.6,
+"speed_limit": 0.89,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.541,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+}
+],
+"r16": [
+{
+"episode": "pv-011",
+"no_feasible_t": 4.2,
+"risk_accepted_from_s": 3.42,
+"warning_s": 0.78,
+"first_seen_intrusion_in_s": 0.98,
+"depth_first_seen": 0.02292,
+"commit": {
+"t": 3.78,
+"target_d": 0.6,
+"speed_limit": null,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.13942,
+"soft_cost": 0.497,
+"feasible": 28,
+"r1_choice": [
+0.6,
+null
+]
+},
+"last_change": {
+"t": 4.14,
+"target_d": 0.6,
+"speed_limit": 4.3,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+-0.6,
+-0.4,
+0.6
+],
+"center_gap": 0.9025,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.06809,
+"soft_cost": 0.3252,
+"soft_cost_r1": 0.1571,
+"total_cost": 1.2879,
+"clean_margin": 9.0352,
+"factor_to_change": 59.581,
+"applied_factor": 2.07,
+"r1_choice": [
+0.6,
+4.29933
+]
+},
+"accepted_decisions": 13,
+"timeline": [
+{
+"t": 3.0,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4867,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.5123,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.06,
+"target_d": 0.0,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4502,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.479,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+0.0,
+null
+]
+},
+{
+"t": 3.12,
+"target_d": -0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.4138,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 3.2308,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.2,
+null
+]
+},
+{
+"t": 3.18,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3796,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.9718,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.24,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3485,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.8796,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.3,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.322,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.7262,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.36,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.3018,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": 0.0,
+"soft_cost_r1": 0.0,
+"total_cost": 2.5989,
+"clean_margin": 0.0,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.42,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2876,
+"first_intrusion_in_s": 0.98,
+"max_depth": 0.02292,
+"soft_cost": 0.0007,
+"soft_cost_r1": 0.0037,
+"total_cost": 2.5043,
+"clean_margin": 0.3203,
+"factor_to_change": 87.662,
+"applied_factor": 0.183,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.48,
+"target_d": -0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2763,
+"first_intrusion_in_s": 0.86,
+"max_depth": 0.13948,
+"soft_cost": 0.0752,
+"soft_cost_r1": 0.361,
+"total_cost": 2.3764,
+"clean_margin": 0.3619,
+"factor_to_change": 0.297,
+"applied_factor": 0.208,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.54,
+"target_d": -0.2,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2555,
+"first_intrusion_in_s": 0.8,
+"max_depth": 0.19255,
+"soft_cost": 0.2045,
+"soft_cost_r1": 0.9156,
+"total_cost": 2.3883,
+"clean_margin": 0.202,
+"factor_to_change": 0.444,
+"applied_factor": 0.223,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.6,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.2178,
+"first_intrusion_in_s": 1.0,
+"max_depth": 0.00668,
+"soft_cost": 0.0001,
+"soft_cost_r1": 0.0003,
+"total_cost": 2.4723,
+"clean_margin": 0.2216,
+"factor_to_change": 826.866,
+"applied_factor": 0.187,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.66,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1752,
+"first_intrusion_in_s": 0.94,
+"max_depth": 0.0541,
+"soft_cost": 0.0056,
+"soft_cost_r1": 0.0296,
+"total_cost": 2.4074,
+"clean_margin": 0.3243,
+"factor_to_change": 11.135,
+"applied_factor": 0.19,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.72,
+"target_d": -0.4,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.1307,
+"first_intrusion_in_s": 0.88,
+"max_depth": 0.10189,
+"soft_cost": 0.0335,
+"soft_cost_r1": 0.1656,
+"total_cost": 2.3509,
+"clean_margin": 0.2523,
+"factor_to_change": 1.727,
+"applied_factor": 0.203,
+"r1_choice": [
+-0.4,
+null
+]
+},
+{
+"t": 3.78,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0846,
+"first_intrusion_in_s": 0.64,
+"max_depth": 0.13942,
+"soft_cost": 0.497,
+"soft_cost_r1": 1.053,
+"total_cost": -0.4839,
+"clean_margin": 3.0124,
+"factor_to_change": 3.333,
+"applied_factor": 0.472,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.84,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 1.0377,
+"first_intrusion_in_s": 0.58,
+"max_depth": 0.13942,
+"soft_cost": 0.6347,
+"soft_cost_r1": 1.053,
+"total_cost": -0.6738,
+"clean_margin": 3.1229,
+"factor_to_change": 3.569,
+"applied_factor": 0.603,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.9,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.997,
+"first_intrusion_in_s": 0.52,
+"max_depth": 0.13942,
+"soft_cost": 0.8106,
+"soft_cost_r1": 1.053,
+"total_cost": -0.6447,
+"clean_margin": 3.3365,
+"factor_to_change": 3.017,
+"applied_factor": 0.77,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 3.96,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 28,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9702,
+"first_intrusion_in_s": 0.46,
+"max_depth": 0.13942,
+"soft_cost": 1.0353,
+"soft_cost_r1": 1.053,
+"total_cost": -0.5748,
+"clean_margin": 3.4224,
+"factor_to_change": 1.633,
+"applied_factor": 0.983,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.02,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 26,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.9463,
+"first_intrusion_in_s": 0.4,
+"max_depth": 0.13942,
+"soft_cost": 1.3223,
+"soft_cost_r1": 1.053,
+"total_cost": -0.4371,
+"clean_margin": 3.4517,
+"factor_to_change": 3.644,
+"applied_factor": 1.256,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.08,
+"target_d": 0.6,
+"speed_limit": null,
+"no_feasible": false,
+"feasible": 16,
+"feasible_targets": [
+-0.6,
+-0.4,
+-0.2,
+0.0,
+0.2,
+0.4,
+0.6
+],
+"center_gap": 0.926,
+"first_intrusion_in_s": 0.34,
+"max_depth": 0.13942,
+"soft_cost": 1.6887,
+"soft_cost_r1": 1.053,
+"total_cost": -0.2185,
+"clean_margin": 3.6445,
+"factor_to_change": 5.065,
+"applied_factor": 1.604,
+"r1_choice": [
+0.6,
+null
+]
+},
+{
+"t": 4.14,
+"target_d": 0.6,
+"speed_limit": 4.3,
+"no_feasible": false,
+"feasible": 4,
+"feasible_targets": [
+-0.6,
+-0.4,
+0.6
+],
+"center_gap": 0.9025,
+"first_intrusion_in_s": 0.32,
+"max_depth": 0.06809,
+"soft_cost": 0.3252,
+"soft_cost_r1": 0.1571,
+"total_cost": 1.2879,
+"clean_margin": 9.0352,
+"factor_to_change": 59.581,
+"applied_factor": 2.07,
+"r1_choice": [
+0.6,
+4.29933
+]
+},
+{
+"t": 4.2,
+"target_d": 0.6,
+"speed_limit": 1.3,
+"no_feasible": true,
+"feasible": 0,
+"feasible_targets": [],
+"center_gap": 0.8576,
+"first_intrusion_in_s": null,
+"max_depth": null,
+"soft_cost": null,
+"soft_cost_r1": null,
+"total_cost": null,
+"clean_margin": null,
+"factor_to_change": null,
+"applied_factor": null,
+"r1_choice": null
+}
+]
+}
+]
+}
