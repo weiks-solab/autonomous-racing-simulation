@@ -1,0 +1,39 @@
+{
+  "runs": {
+    "A": 21,
+    "B": 21,
+    "C": 21,
+    "D": 21,
+    "E": 21,
+    "F": 21,
+    "G": 21
+  },
+  "A_vs_soft_time_weight_r1": {
+    "compared": 21,
+    "identical": 21
+  },
+  "settings_differences": [],
+  "soft_grid": {
+    "points": 35,
+    "first_s": 0.32,
+    "last_s": 1.0
+  },
+  "mean_gamma": {
+    "r4": 2.173933,
+    "r8": 3.399699,
+    "r16": 5.501301
+  },
+  "weights": {
+    "A": 300.0,
+    "B": 300.0,
+    "C": 300.0,
+    "D": 300.0,
+    "E": 652.1798,
+    "F": 1019.9098,
+    "G": 1650.3903
+  },
+  "replay_without_oracle": {
+    "compared": 147,
+    "identical": 147
+  }
+}

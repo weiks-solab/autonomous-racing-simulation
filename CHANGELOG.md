@@ -1,5 +1,14 @@
 # 變更紀錄
 
+## 2027-01-01
+
+### 軟懲罰的時間加權可不做平均正規化（預設維持正規化，既有行為不變）
+
+- `RelativeOvertakingConfig` 新增 `soft_time_normalized`（預設 `True`）。設為 `False` 時權重為 r^(1−τ)：最遠點維持 1、最近點為 `soft_time_ratio`，只加重近期、不減輕遠期。main.py ⑤-4 可直接修改。
+- `soft_time_weights()`、`staged_violation()`、`evaluate_responsibility()` 增加對應參數；硬剔除不變，`soft_time_ratio=1` 時兩種形式都與原版相同。
+- 核對：倍率 1 的閉迴路 21 場與原版逐步相同。20 組實驗與等平均的固定權重沒有可判定的差異，見[紀錄](reports/experiments/2027-01-01_soft_time_unnormalized/README.md)。
+- `tests/test_responsibility.py` 新增 3 項並擴充既有檢查。全套 554 項，9 項失敗，與修改前相同。
+
 ## 2026-12-31
 
 ### 分段避撞的軟懲罰可依時間加權（預設不加權，既有行為不變）

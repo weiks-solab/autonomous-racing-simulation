@@ -400,11 +400,73 @@ class SoftTimeWeightTests(unittest.TestCase):
         staged = evaluate_responsibility(times, own, GEOMETRY, (other,), OVERLAP, hard_horizon=0.2, soft_time_ratio=4.0)
         self.assertAlmostEqual(staged.soft_penalty, 0.041)
 
+    def test_unnormalized_weights_keep_the_far_end_at_one(self) -> None:
+        for horizon, step, hard in self.GRIDS:
+            soft = np.array([time for time in rollout_times(horizon, step) if time > hard + 1e-9])
+            for ratio in self.RATIOS:
+                with self.subTest(horizon=horizon, step=step, hard=hard, ratio=ratio):
+                    weights = soft_time_weights(soft, ratio, normalized=False)
+                    self.assertAlmostEqual(float(weights[0]), ratio, places=12)
+                    self.assertEqual(float(weights[-1]), 1.0)
+                    if ratio == 1.0:
+                        self.assertTrue(np.all(weights == 1.0))
+                        continue
+                    self.assertTrue(np.all(np.diff(weights) < 0.0))
+                    # 與正規化形式只差一個常數倍：自己的平均。
+                    np.testing.assert_allclose(weights, soft_time_weights(soft, ratio) * weights.mean())
+        # 手算：τ = 0、0.8、1，r = 4；單一時間點與沒有軟段同正規化形式。
+        np.testing.assert_allclose(soft_time_weights((0.4, 0.8, 0.9), 4.0, False), (4.0, 4.0**0.2, 1.0))
+        self.assertEqual(soft_time_weights((), 8.0, False).shape, (0,))
+        np.testing.assert_array_equal(soft_time_weights((0.7,), 8.0, False), (1.0,))
+
+    def test_unnormalized_penalty_never_drops_below_the_original(self) -> None:
+        # 硬段拉開；軟段只在一點侵入，最遠點與原版相同，越近越重。
+        times = rollout_times(1.0, 0.1)
+
+        def result(hit: int, ratio: float, normalized: bool = False) -> ResponsibilityResult:
+            gaps = np.full(len(times), 2.0)
+            gaps[hit] = 0.48                       # ρ=0.8，e=0.2
+            other = PairPrediction("front", GEOMETRY, tuple(VehicleState(x, 0.0, 0.0, 0.0) for x in gaps), gaps)
+            return evaluate_responsibility(times, straight_states(0.0, 0.0, len(times)), GEOMETRY, (other,), OVERLAP,
+                                           hard_horizon=0.3, soft_time_ratio=ratio, soft_time_normalized=normalized)
+
+        plain = 0.2**2 / (len(times) - 1)
+        for ratio in self.RATIOS:
+            with self.subTest(ratio=ratio):
+                penalties = [result(hit, ratio).soft_penalty for hit in range(4, len(times))]
+                self.assertAlmostEqual(penalties[-1], plain)
+                self.assertAlmostEqual(penalties[0], ratio * plain)
+                self.assertTrue(all(value >= plain - 1e-15 for value in penalties))
+                # 硬段不受影響。
+                self.assertEqual(result(2, ratio), result(2, 1.0, True))
+                self.assertIsNotNone(result(2, ratio).violation)
+        # r=1 兩種形式都與沒有時間加權完全相同。
+        for hit in range(4, len(times)):
+            self.assertEqual(result(hit, 1.0, False), result(hit, 1.0, True))
+
+    def test_constant_intrusion_equals_the_mean_scaled_fixed_weight(self) -> None:
+        # 整段同樣侵入時，非正規化的總懲罰＝固定權重 × 平均 γ（實驗的等平均對照組）。
+        for horizon, step, hard in self.GRIDS:
+            times = rollout_times(horizon, step)
+            soft = np.array([time for time in times if time > hard + 1e-9])
+            other = PairPrediction("front", GEOMETRY, tuple(
+                VehicleState(2.0 if time <= hard + 1e-9 else 0.48, 0.0, 0.0, 0.0) for time in times), np.ones(len(times)))
+            values = [evaluate_responsibility(times, straight_states(0.0, 0.0, len(times)), GEOMETRY, (other,), OVERLAP,
+                                              hard_horizon=hard, soft_time_ratio=ratio, soft_time_normalized=False).soft_penalty
+                      for ratio in (1.0, 8.0)]
+            with self.subTest(horizon=horizon, step=step, hard=hard):
+                self.assertAlmostEqual(values[1], values[0] * float(soft_time_weights(soft, 8.0, False).mean()))
+
     def test_invalid_inputs_are_rejected(self) -> None:
+        for value in (1, None, "yes"):
+            with self.subTest(normalized=value), self.assertRaises(ValueError):
+                RelativeOvertakingConfig(soft_time_normalized=value)
         for ratio in (0.0, 0.5, -2.0, math.nan, math.inf):
             with self.subTest(ratio=ratio):
                 with self.assertRaises(ValueError):
                     soft_time_weights((0.4, 0.5), ratio)
+                with self.assertRaises(ValueError):
+                    soft_time_weights((0.4, 0.5), ratio, normalized=False)
                 with self.assertRaises(ValueError):
                     RelativeOvertakingConfig(soft_time_ratio=ratio)
         for times in ((0.5, 0.4), (0.4, 0.4), ((0.4, 0.5),)):
@@ -562,6 +624,14 @@ class RelativeOvertakingResponsibilityTests(unittest.TestCase):
                     self.assertTrue(center.feasible)
                     costs[ratio] = center.soft_violation_cost
                 self.assertEqual(costs[None], costs[1.0])
+                plain = self.strategy(replace(config, prediction_horizon=horizon, hard_horizon=hard, soft_time_ratio=8.0,
+                                              soft_time_normalized=False))
+                plain.update(ego, (front,), self.track, 0.0)
+                unnormalized = next(item for item in plain.last_candidates if item.maneuver.target_d == 0.0)
+                grid = np.asarray(unnormalized.prediction.times)
+                mean = soft_time_weights(grid[grid > hard + 1e-9], 8.0, normalized=False).mean()
+                self.assertAlmostEqual(unnormalized.soft_violation_cost, costs[8.0] * float(mean))
+                self.assertGreater(unnormalized.soft_violation_cost, costs[1.0])
                 # 前車越來越近，侵入集中在時域後段：加權後比原版輕，但不為 0。
                 self.assertGreater(costs[8.0], 0.0)
                 self.assertLess(costs[8.0], costs[1.0])

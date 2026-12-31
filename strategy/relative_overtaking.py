@@ -67,8 +67,10 @@ class RelativeOvertakingConfig:
     hard_horizon: float | None = None
     # m；分段避撞的侵入成本權重，hard_horizon 為 None 時不使用。
     soft_violation_weight: float = 0.0
-    # 無單位，≥1；軟段最近與最遠時間點的懲罰倍率 r，侵入平方乘上平均為 1 的指數時間權重。1 表示不分遠近（原本的作法）。
+    # 無單位，≥1；軟段最近與最遠時間點的懲罰倍率 r，侵入平方乘上指數時間權重。1 表示不分遠近（原本的作法）。
     soft_time_ratio: float = 1.0
+    # True：時間權重的平均為 1（近期加重、遠期減輕）。False：最遠點維持 1、最近點為 r（只加重近期）。r=1 時沒有差別。
+    soft_time_normalized: bool = True
 
     def __post_init__(self) -> None:
         if self.responsibility is not None and not isinstance(
@@ -83,6 +85,8 @@ class RelativeOvertakingConfig:
         if self.hard_horizon is not None:
             require_positive(self, "hard_horizon")
         require_at_least_one(self, "soft_time_ratio")
+        if not isinstance(self.soft_time_normalized, bool):
+            raise ValueError("soft_time_normalized must be a bool")
         require_finite_values(self, "candidate_offsets")
         require_nonnegative_values(self, "extra_speed_candidate_deltas")
         check_target_count(self.lateral_target_count)
@@ -342,6 +346,7 @@ class RelativeOvertakingStrategy:
         return evaluate_responsibility(
             prediction.times, prediction.states, vehicle.geometry, pairs, config,
             hard_horizon=self.config.hard_horizon, soft_time_ratio=self.config.soft_time_ratio,
+            soft_time_normalized=self.config.soft_time_normalized,
         )
 
     def _pair_uncertainty(

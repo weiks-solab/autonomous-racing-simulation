@@ -43,6 +43,8 @@ N 為 k≥1 的點數，等於 ∫e²dt / T；由策略乘上權重加入成本�
     τ_k = (t_k − t_first)/(t_last − t_first)，γ(t_k) = r^(−τ_k) / mean(r^(−τ))
 t_first、t_last 是軟段實際的第一個與最後一個時間點，平均取整個軟段（含未侵入的點），所以 γ 的平均為 1、
 首尾倍率為 r，整段都同樣侵入時總懲罰與 r=1 相同。
+soft_time_normalized=False 時不除以平均：γ(t_k) = r^(1−τ_k)，最遠點維持 1、最近點為 r，只加重近期；
+總懲罰因此不小於 r=1。r=1 時兩種形式都與原式相同。
 """
 
 from dataclasses import dataclass
@@ -259,9 +261,10 @@ def intrusion(values: NDArray[np.float64], config: ResponsibilityConfig) -> NDAr
     return np.maximum(1.0 - rho, 0.0)
 
 
-def soft_time_weights(times: ArrayLike, ratio: float) -> NDArray[np.float64]:
-    """軟段各時間點（遞增）的權重 γ：指數遞減、平均為 1、首尾倍率為 ratio。
+def soft_time_weights(times: ArrayLike, ratio: float, normalized: bool = True) -> NDArray[np.float64]:
+    """軟段各時間點（遞增）的權重 γ：指數遞減、首尾倍率為 ratio。
 
+    normalized=True 時平均為 1；False 時最遠點為 1、最近點為 ratio。
     只看傳入的實際時間，最後一步較短時也正確。沒有軟段時回傳空陣列；只有一個時間點時沒有遠近之分，權重為 1。
     """
     times = np.asarray(times, dtype=float)
@@ -271,7 +274,10 @@ def soft_time_weights(times: ArrayLike, ratio: float) -> NDArray[np.float64]:
         raise ValueError("soft time weights require one-dimensional, strictly increasing times")
     if ratio == 1.0 or len(times) < 2:
         return np.ones(len(times))
-    raw = ratio ** -((times - times[0]) / (times[-1] - times[0]))
+    tau = (times - times[0]) / (times[-1] - times[0])
+    if not normalized:
+        return ratio ** (1.0 - tau)
+    raw = ratio ** -tau
     return raw / raw.mean()
 
 
@@ -283,10 +289,11 @@ def staged_violation(
     config: ResponsibilityConfig,
     hard_horizon: float,
     soft_time_ratio: float = 1.0,
+    soft_time_normalized: bool = True,
 ) -> tuple[PredictedCollision | None, float]:
     """負責的對象：0 < t ≤ hard_horizon 違反即剔除（最早者，同時間依 ID）；之後累計侵入平方。不套 ℓ。
 
-    soft_time_ratio 為軟段最近與最遠時間點的懲罰倍率，1 表示不分遠近。
+    soft_time_ratio 為軟段最近與最遠時間點的懲罰倍率，1 表示不分遠近；soft_time_normalized 見 soft_time_weights。
     """
     if len(times) != len(own_states):
         raise ValueError("times and own_states must have the same length")
@@ -296,7 +303,7 @@ def staged_violation(
     soft = future & ~hard
     count = int(np.sum(future))
     weights = np.zeros(len(times))
-    weights[soft] = soft_time_weights(times[soft], soft_time_ratio)
+    weights[soft] = soft_time_weights(times[soft], soft_time_ratio, soft_time_normalized)
     earliest: PredictedCollision | None = None
     penalty = 0.0
     for other in sorted(others, key=lambda item: item.vehicle_id):
@@ -320,16 +327,18 @@ def evaluate_responsibility(
     config: ResponsibilityConfig,
     hard_horizon: float | None = None,
     soft_time_ratio: float = 1.0,
+    soft_time_normalized: bool = True,
 ) -> ResponsibilityResult:
     """依設定分配責任：負責的對象硬剔除，不負責的對象只計 leader 懲罰。
 
     hard_horizon 不為 None 時（需 overlap_rule），負責的對象只在 hard_horizon 內硬剔除，之後改計 soft_penalty；
-    soft_time_ratio 只影響 soft_penalty 的時間權重。
+    soft_time_ratio 與 soft_time_normalized 只影響 soft_penalty 的時間權重。
     """
     if hard_horizon is not None and not config.overlap_rule:
         raise ValueError("hard_horizon requires ResponsibilityConfig.overlap_rule=True")
     if config.overlap_rule:
-        return _evaluate_overlap_rule(times, own_states, own_geometry, others, config, hard_horizon, soft_time_ratio)
+        return _evaluate_overlap_rule(times, own_states, own_geometry, others, config, hard_horizon,
+                                      soft_time_ratio, soft_time_normalized)
     if not config.leader_soft:
         return ResponsibilityResult(first_responsibility_violation(
             times, own_states, own_geometry, others, config,
@@ -362,6 +371,7 @@ def _evaluate_overlap_rule(
     config: ResponsibilityConfig,
     hard_horizon: float | None = None,
     soft_time_ratio: float = 1.0,
+    soft_time_normalized: bool = True,
 ) -> ResponsibilityResult:
     """重疊中或自車在後：負責（‖Δc‖≥r_col，不套 ℓ）；自車完全在前：只計懲罰。"""
     responsible, free = [], []
@@ -378,5 +388,5 @@ def _evaluate_overlap_rule(
             leader,
         )
     violation, soft = staged_violation(
-        times, own_states, own_geometry, responsible, config, hard_horizon, soft_time_ratio)
+        times, own_states, own_geometry, responsible, config, hard_horizon, soft_time_ratio, soft_time_normalized)
     return ResponsibilityResult(violation, leader, soft)

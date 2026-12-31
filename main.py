@@ -295,9 +295,12 @@ PAPER_ROLLOUT_OVERTAKING_CONFIG = PaperRolloutOvertakingConfig(
         # 權重越小，換邊越少、但越常接受預測中的重疊（reports/experiments/2026-12-28_staged_responsibility）。
         hard_horizon=None,
         soft_violation_weight=300.0,  # m；只在 hard_horizon 不為 None 時使用；實驗測過 50、300、3000
-        # 軟段的時間加權：最近與最遠時間點的懲罰倍率 r（≥1），平均權重固定為 1。1.0＝不分遠近（原本的作法）。
-        # 20 組實驗（Oracle 逐條，2～16）：沒有提前避讓，遠期侵入反而較常被接受（2026-12-31_soft_time_weight）。
+        # 軟段的時間加權：最近與最遠時間點的懲罰倍率 r（≥1）。1.0＝不分遠近（原本的作法）。
+        # 20 組實驗（Oracle 逐條，2～16，平均固定為 1）：沒有提前避讓，遠期侵入反而較常被接受（2026-12-31_soft_time_weight）。
         soft_time_ratio=1.0,
+        # True：平均權重固定為 1（近期加重、遠期減輕）；False：最遠維持 1、最近為 r（只加重近期）。soft_time_ratio=1 時沒有差別。
+        # 20 組實驗（False，r=4～16）：只在部分狀態提前避讓，與等平均的固定權重沒有可判定的差異（2027-01-01_soft_time_unnormalized）。
+        soft_time_normalized=True,
     ),
     # 20 組 GP 實驗：per_candidate 單用時換邊增加、成功率略降（2026-12-09）；搭配分段避撞時首次領先最早，
     # 接觸與成功率依設定起伏、沒有一致差異（2026-12-29）。兩者執行時間相近。
@@ -529,7 +532,8 @@ def _print_paper_settings() -> None:
     rollout += f", {paper.rollout} rollout"
     staged = ("hard over the whole horizon" if paper.relative.hard_horizon is None
               else f"hard 0-{paper.relative.hard_horizon:g} s, then soft w={paper.relative.soft_violation_weight:g}"
-              + ("" if paper.relative.soft_time_ratio == 1.0 else f", time ratio {paper.relative.soft_time_ratio:g}"))
+              + ("" if paper.relative.soft_time_ratio == 1.0 else f", time ratio {paper.relative.soft_time_ratio:g}"
+                 + (" (mean 1)" if paper.relative.soft_time_normalized else " (far weight 1)")))
     print(f"  paper_rollout_overtake: {rollout}; period {paper.relative.decision_period:g} s; "
           f"collision avoidance {staged}")
 
