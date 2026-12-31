@@ -1,0 +1,25 @@
+{
+  "runs": {
+    "gp_shared": 21,
+    "gp_per_candidate": 21,
+    "oracle_shared": 21,
+    "oracle_per_candidate": 21
+  },
+  "repeat_shared": {
+    "gp/main": true,
+    "gp/pv-000": true,
+    "gp/pv-003": true,
+    "gp/pv-007": true,
+    "gp/pv-012": true,
+    "oracle/main": true,
+    "oracle/pv-000": true,
+    "oracle/pv-003": true,
+    "oracle/pv-007": true,
+    "oracle/pv-012": true
+  },
+  "settings_differences": [],
+  "oracle_per_candidate_replay": {
+    "compared": 21,
+    "identical": 21
+  }
+}
