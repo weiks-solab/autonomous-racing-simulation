@@ -1,0 +1,88 @@
+{
+  "conditions": {
+    "cpus": [
+      0,
+      11,
+      12,
+      1
+    ],
+    "processes": 4,
+    "blas_threads": 1,
+    "episodes": [
+      "hv-000",
+      "hv-020",
+      "hv-040",
+      "hv-060",
+      "hv-080"
+    ],
+    "seconds": 6.0,
+    "counted": "decisions with all 28 candidates and the opponent model in use"
+  },
+  "groups": {
+    "A1": {
+      "decisions": 426,
+      "median_ms": 309.7,
+      "p90_ms": 332.6
+    },
+    "A2": {
+      "decisions": 420,
+      "median_ms": 306.2,
+      "p90_ms": 336.4
+    },
+    "A3": {
+      "decisions": 416,
+      "median_ms": 303.7,
+      "p90_ms": 336.7
+    },
+    "B1": {
+      "decisions": 458,
+      "median_ms": 197.7,
+      "p90_ms": 222.5
+    },
+    "B2": {
+      "decisions": 417,
+      "median_ms": 198.8,
+      "p90_ms": 215.9
+    },
+    "B3": {
+      "decisions": 461,
+      "median_ms": 199.2,
+      "p90_ms": 213.3
+    },
+    "C1": {
+      "decisions": 419,
+      "median_ms": 171.0,
+      "p90_ms": 187.3
+    },
+    "C2": {
+      "decisions": 419,
+      "median_ms": 171.2,
+      "p90_ms": 187.3
+    },
+    "C3": {
+      "decisions": 478,
+      "median_ms": 169.5,
+      "p90_ms": 187.5
+    },
+    "D1": {
+      "decisions": 432,
+      "median_ms": 931.1,
+      "p90_ms": 1055.9
+    },
+    "D2": {
+      "decisions": 441,
+      "median_ms": 925.9,
+      "p90_ms": 1065.7
+    },
+    "D3": {
+      "decisions": 467,
+      "median_ms": 905.5,
+      "p90_ms": 1002.4
+    },
+    "E1": {
+      "decisions": 480,
+      "median_ms": 68.6,
+      "p90_ms": 71.7
+    }
+  }
+}

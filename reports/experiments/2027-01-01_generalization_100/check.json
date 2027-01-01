@@ -1,0 +1,254 @@
+{
+  "runs": {
+    "A1": 100,
+    "A2": 100,
+    "A3": 100,
+    "B1": 100,
+    "B2": 100,
+    "B3": 100,
+    "C1": 100,
+    "C2": 100,
+    "C3": 100,
+    "D1": 100,
+    "D2": 100,
+    "D3": 100,
+    "E1": 100
+  },
+  "total": 1300,
+  "bad_problem": [],
+  "bad_scenario": [],
+  "bad_states": [],
+  "bad_body": [],
+  "bad_defender": [],
+  "settings_differences": [],
+  "rerun_identical": {
+    "A1/hv-005": true,
+    "A2/hv-022": true,
+    "A3/hv-039": true,
+    "B1/hv-056": true,
+    "B2/hv-073": true,
+    "B3/hv-090": true,
+    "C1/hv-007": true,
+    "C2/hv-024": true,
+    "C3/hv-041": true,
+    "D1/hv-058": true,
+    "D2/hv-075": true,
+    "D3/hv-092": true,
+    "E1/hv-009": true
+  },
+  "code": "82f9552f34ea0dbd",
+  "defender_ellipse": [
+    0.65,
+    0.45
+  ],
+  "settings": {
+    "A1": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "shared",
+      "model": "gp",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "A2": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 8.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "shared",
+      "model": "gp",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "A3": {
+      "soft_violation_weight": 1019.9098375399825,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "shared",
+      "model": "gp",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "B1": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "per_candidate",
+      "model": "gp",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "B2": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 8.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "per_candidate",
+      "model": "gp",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "B3": {
+      "soft_violation_weight": 1019.9098375399825,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "per_candidate",
+      "model": "gp",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "C1": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "shared",
+      "model": "oracle",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "C2": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 8.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "shared",
+      "model": "oracle",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "C3": {
+      "soft_violation_weight": 1019.9098375399825,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "shared",
+      "model": "oracle",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "D1": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "per_candidate",
+      "model": "oracle",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "D2": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 8.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "per_candidate",
+      "model": "oracle",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "D3": {
+      "soft_violation_weight": 1019.9098375399825,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": "per_candidate",
+      "model": "oracle",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    },
+    "E1": {
+      "soft_violation_weight": 300.0,
+      "soft_time_ratio": 1.0,
+      "soft_time_normalized": false,
+      "hard_horizon": 0.3,
+      "progress_weight": 4.0,
+      "switch_weight": 0.0,
+      "prediction_horizon": 1.0,
+      "decision_period": 0.05,
+      "rollout": null,
+      "model": "constant",
+      "ellipse": [
+        0.72,
+        0.5
+      ]
+    }
+  }
+}

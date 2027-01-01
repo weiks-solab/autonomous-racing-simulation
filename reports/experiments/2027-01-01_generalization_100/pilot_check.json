@@ -1,0 +1,433 @@
+{
+  "compared": 21,
+  "identical": 21,
+  "code": "82f9552f34ea0dbd",
+  "rows": [
+    {
+      "group": "A1",
+      "episode": "main",
+      "compared_with": "2026-12-31_ellipse_size/gp_0.72",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "settings": true
+    },
+    {
+      "group": "B1",
+      "episode": "main",
+      "compared_with": "2026-12-31_rollout_2x2/gp_per_candidate",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "C1",
+      "episode": "main",
+      "compared_with": "2026-12-31_ellipse_size/oracle_0.72",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "settings": true
+    },
+    {
+      "group": "D1",
+      "episode": "main",
+      "compared_with": "2026-12-31_rollout_2x2/oracle_per_candidate",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "D2",
+      "episode": "main",
+      "compared_with": "2027-01-01_soft_time_unnormalized/C",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "D3",
+      "episode": "main",
+      "compared_with": "2027-01-01_soft_time_unnormalized/F",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "E1",
+      "episode": "main",
+      "compared_with": "2026-12-31_oracle_shared/constant",
+      "ellipse": "0.65",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count"
+      ],
+      "settings": true
+    },
+    {
+      "group": "A1",
+      "episode": "pv-003",
+      "compared_with": "2026-12-31_ellipse_size/gp_0.72",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "settings": true
+    },
+    {
+      "group": "B1",
+      "episode": "pv-003",
+      "compared_with": "2026-12-31_rollout_2x2/gp_per_candidate",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "C1",
+      "episode": "pv-003",
+      "compared_with": "2026-12-31_ellipse_size/oracle_0.72",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "settings": true
+    },
+    {
+      "group": "D1",
+      "episode": "pv-003",
+      "compared_with": "2026-12-31_rollout_2x2/oracle_per_candidate",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "D2",
+      "episode": "pv-003",
+      "compared_with": "2027-01-01_soft_time_unnormalized/C",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "D3",
+      "episode": "pv-003",
+      "compared_with": "2027-01-01_soft_time_unnormalized/F",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "E1",
+      "episode": "pv-003",
+      "compared_with": "2026-12-31_oracle_shared/constant",
+      "ellipse": "0.65",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count"
+      ],
+      "settings": true
+    },
+    {
+      "group": "A1",
+      "episode": "pv-018",
+      "compared_with": "2026-12-31_ellipse_size/gp_0.72",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "settings": true
+    },
+    {
+      "group": "B1",
+      "episode": "pv-018",
+      "compared_with": "2026-12-31_rollout_2x2/gp_per_candidate",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "C1",
+      "episode": "pv-018",
+      "compared_with": "2026-12-31_ellipse_size/oracle_0.72",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "settings": true
+    },
+    {
+      "group": "D1",
+      "episode": "pv-018",
+      "compared_with": "2026-12-31_rollout_2x2/oracle_per_candidate",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "D2",
+      "episode": "pv-018",
+      "compared_with": "2027-01-01_soft_time_unnormalized/C",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "D3",
+      "episode": "pv-018",
+      "compared_with": "2027-01-01_soft_time_unnormalized/F",
+      "ellipse": "0.72",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count",
+        "plan",
+        "center_gap"
+      ],
+      "candidate_table": true,
+      "settings": true
+    },
+    {
+      "group": "E1",
+      "episode": "pv-018",
+      "compared_with": "2026-12-31_oracle_shared/constant",
+      "ellipse": "0.65",
+      "states": true,
+      "body": true,
+      "decisions": true,
+      "compared_decision_fields": [
+        "t",
+        "target_d",
+        "speed_limit",
+        "mode",
+        "candidates",
+        "feasible_count"
+      ],
+      "settings": true
+    }
+  ]
+}

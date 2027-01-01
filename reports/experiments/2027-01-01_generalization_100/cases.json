@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "success",
+  "group": "D1",
+  "episode": "hv-021",
+  "center": 6.02,
+  "of": 8
+ },
+ {
+  "kind": "model",
+  "group": "A1",
+  "episode": "hv-070",
+  "of": 24,
+  "center": 17.44
+ },
+ {
+  "kind": "model",
+  "group": "C1",
+  "episode": "hv-070",
+  "of": 24,
+  "center": 13.38
+ },
+ {
+  "kind": "planning",
+  "group": "D1",
+  "episode": "hv-023",
+  "center": 5.28,
+  "of": 75
+ },
+ {
+  "kind": "oracle_fail",
+  "group": "D1",
+  "episode": "hv-019",
+  "center": 5.54,
+  "of": 33
+ }
+]

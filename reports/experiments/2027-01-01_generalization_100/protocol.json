@@ -1,0 +1,140 @@
+{
+  "fixed_before_running": true,
+  "seed": 20270101,
+  "episodes": 100,
+  "ratio": 8.0,
+  "mean_gamma": 3.3996994584666083,
+  "fixed_weight": 1019.9098375399825,
+  "groups": {
+    "A1": {
+      "model": "gp",
+      "rollout": "shared",
+      "cost": "base"
+    },
+    "A2": {
+      "model": "gp",
+      "rollout": "shared",
+      "cost": "time"
+    },
+    "A3": {
+      "model": "gp",
+      "rollout": "shared",
+      "cost": "fixed"
+    },
+    "B1": {
+      "model": "gp",
+      "rollout": "per_candidate",
+      "cost": "base"
+    },
+    "B2": {
+      "model": "gp",
+      "rollout": "per_candidate",
+      "cost": "time"
+    },
+    "B3": {
+      "model": "gp",
+      "rollout": "per_candidate",
+      "cost": "fixed"
+    },
+    "C1": {
+      "model": "oracle",
+      "rollout": "shared",
+      "cost": "base"
+    },
+    "C2": {
+      "model": "oracle",
+      "rollout": "shared",
+      "cost": "time"
+    },
+    "C3": {
+      "model": "oracle",
+      "rollout": "shared",
+      "cost": "fixed"
+    },
+    "D1": {
+      "model": "oracle",
+      "rollout": "per_candidate",
+      "cost": "base"
+    },
+    "D2": {
+      "model": "oracle",
+      "rollout": "per_candidate",
+      "cost": "time"
+    },
+    "D3": {
+      "model": "oracle",
+      "rollout": "per_candidate",
+      "cost": "fixed"
+    },
+    "E1": {
+      "model": "constant",
+      "rollout": null,
+      "cost": "base"
+    }
+  },
+  "unit_of_analysis": "scenario",
+  "primary_endpoint": "success",
+  "secondary_endpoints": [
+    "first_lead_censored",
+    "contact_steps",
+    "no_feasible_decisions",
+    "no_feasible_runs",
+    "switches_per_s",
+    "slow_share",
+    "min_gap_m"
+  ],
+  "families": {
+    "model": [
+      "C1-A1",
+      "C2-A2",
+      "C3-A3",
+      "D1-B1",
+      "D2-B2",
+      "D3-B3"
+    ],
+    "rollout": [
+      "B1-A1",
+      "B2-A2",
+      "B3-A3",
+      "D1-C1",
+      "D2-C2",
+      "D3-C3"
+    ],
+    "cost": [
+      "A2-A1",
+      "A3-A1",
+      "A2-A3",
+      "B2-B1",
+      "B3-B1",
+      "B2-B3",
+      "C2-C1",
+      "C3-C1",
+      "C2-C3",
+      "D2-D1",
+      "D3-D1",
+      "D2-D3"
+    ],
+    "baseline": [
+      "A1-E1",
+      "A2-E1",
+      "A3-E1",
+      "B1-E1",
+      "B2-E1",
+      "B3-E1",
+      "C1-E1",
+      "C2-E1",
+      "C3-E1",
+      "D1-E1",
+      "D2-E1",
+      "D3-E1"
+    ]
+  },
+  "tests": {
+    "success": "exact McNemar",
+    "secondary": "Wilcoxon signed-rank on per-scenario differences",
+    "pooled_effects_and_interactions": "sign-flip permutation on per-scenario contrasts",
+    "intervals": "paired bootstrap over scenarios (10000), 95% percentile; Wilson for single rates",
+    "multiplicity": "Holm within each family and endpoint; success also Holm over all families"
+  },
+  "no_lead": "first lead counted as 21 s; also listed separately"
+}
